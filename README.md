@@ -35,6 +35,12 @@ The easiest way to deploy your Next.js app is to use the [Vercel Platform](https
 
 Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
 
+## Entrance reveal
+
+Pages fade their content in with a short stagger: `Stagger` in `src/components/AnimateIn.tsx`, with the rules in `src/app/globals.css`. The reveal decorates content and never gates it. Each element is fully visible in its own style, and the hidden look exists only inside the running animation. Only opacity and transform animate, so browsers run the reveal on the compositor and a busy main thread cannot freeze it. Delays come from CSS rather than scripts, and every reveal ends within a second. Reveal containers never nest.
+
+`node scripts/check-reveal.mjs [base URL]` checks these rules in Chrome on the home page, the writing index and every post. CI runs it against the production build. Run it against `npm run dev` with `http://localhost:3000/`.
+
 ## Return of the King
 
 The website serves the game at `/return-of-the-king`. The website commit pins a SHA-256-verified, self-contained HTTP distribution. All player requests stay on the website origin.

@@ -269,53 +269,58 @@ pre [data-theme*=' '] span {
   padding: 1rem 0;
 }
 
-/* Page entrance animations */
-@keyframes animate-in {
+/*
+ * Entrance reveal: direct children of [data-animate-stagger] fade and rise in, top to bottom.
+ *
+ * The reveal decorates content; it never gates it. Content keeps its natural, fully visible
+ * style except while its own reveal animation is running, so nothing can strand it hidden or
+ * blurred:
+ *
+ * - No base style hides anything. The hidden look lives only in the `from` keyframe, and
+ *   `backwards` fill paints it during the stagger delay and nothing after the end. A
+ *   cancelled, restarted, replaced or never-started animation leaves the element visible,
+ *   and no opacity, transform or filter lingers once the reveal has played.
+ * - Only opacity and transform animate, so browsers run the reveal on the compositor.
+ *   Animating `filter: blur()` pins the whole animation to the main thread in Chrome, where
+ *   hydration, WebGL setup or a dev-server reload freezes content on a blurred frame.
+ * - Delays come from :nth-child, fixed when the browser first styles the page. No script
+ *   re-times a reveal after it starts, and the last one starts at 300ms.
+ *
+ * Never nest reveal containers. scripts/check-reveal.mjs enforces these rules in CI.
+ */
+@keyframes reveal {
   from {
     opacity: 0;
-    filter: blur(4px);
     transform: translateY(10px);
   }
-  to {
-    opacity: 1;
-    filter: blur(0);
-    transform: translateY(0);
-  }
 }
 
-/*
- * Auto-stagger: animates direct children in sequence
- *
- * IMPORTANT: Set initial state explicitly to prevent FOUC on mobile.
- * Without this, content flashes visible before animation applies opacity: 0.
- * The animation-fill-mode: forwards then animates to visible state.
- */
 [data-animate-stagger] > * {
-  --stagger: 0;
-  /* Explicit initial state - prevents flash before animation starts */
-  opacity: 0;
-  filter: blur(4px);
-  transform: translateY(10px);
-  /* Use 'forwards' since initial state is set explicitly above */
-  animation: animate-in 0.4s ease-out forwards;
-  animation-delay: calc(var(--stagger) * 60ms);
+  animation: reveal 400ms ease-out backwards;
 }
 
-/* Respect reduced motion preferences */
+[data-animate-stagger] > :nth-child(2) {
+  animation-delay: 60ms;
+}
+
+[data-animate-stagger] > :nth-child(3) {
+  animation-delay: 120ms;
+}
+
+[data-animate-stagger] > :nth-child(4) {
+  animation-delay: 180ms;
+}
+
+[data-animate-stagger] > :nth-child(5) {
+  animation-delay: 240ms;
+}
+
+[data-animate-stagger] > :nth-child(n + 6) {
+  animation-delay: 300ms;
+}
+
 @media (prefers-reduced-motion: reduce) {
   [data-animate-stagger] > * {
-    /* Reset to visible state - no animation */
-    opacity: 1;
-    filter: none;
-    transform: none;
     animation: none;
   }
-}
-
-/* Fallback for no-js environments (added via noscript in layout) */
-.no-js [data-animate-stagger] > * {
-  opacity: 1;
-  filter: none;
-  transform: none;
-  animation: none;
 }
