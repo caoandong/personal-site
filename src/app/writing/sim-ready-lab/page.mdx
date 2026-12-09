@@ -1,0 +1,122 @@
+import { LabBench3D } from '@/components/sim-ready-lab/LabBench3D'
+import { PhotoTwinWipe } from '@/components/sim-ready-lab/PhotoTwinWipe'
+import {
+  OemComparison,
+  CadWalkthroughGallery,
+} from '@/components/sim-ready-lab/OemComparison'
+import {
+  PowerRailChart,
+  BiologyDataExplorer,
+} from '@/components/sim-ready-lab/PowerAndBiologyExplorer'
+import {
+  RoomExplorer,
+  VideoFigure,
+} from '@/components/sim-ready-lab/RoomAndVideoShowcase'
+
+# Building a Simulation-Ready Wet Lab
+
+Most robotics simulators treat a wet lab as rigid furniture with scripted outcomes. A microplate teleports from a bench into a reader, an actuator runs without power, and an assay returns a hard-coded number. Policies trained in that setting learn shortcuts that break immediately on real hardware.
+
+We built articulated digital twins for 101 wet-lab instruments packaged in OpenUSD, MuJoCo 3.6, URDF, and GLB. Across the catalog there are 670 physical joints, 381 torque motors, 278 manual doors and latches, and 2,894 watertight collision meshes with zero weld constraints and zero gravity compensation. Each instrument pairs physical contact mechanics with simulated electrical rails, real wire protocols, an offline multi-touch interface, and biophysical models fitted to real data.
+
+<PhotoTwinWipe />
+
+## Operate the instruments
+
+Static renders only show how hardware looks at rest. Below are four representative flagship models running live in WebGL straight from their articulated B-Rep geometry: an analytical balance with motorized borosilicate draft shields, an 8-channel liquid handler with a hall-effect door interlock, a monochromator plate reader with a CNC carrier and internal fluidics bay, and a refrigerated centrifuge with four passive swing-out buckets.
+
+Try opening the XPR205 draft shields to watch airflow draft noise destabilize the weighing pan, or cutting wall mains to 0 V to watch the 24 V rail decay past undervoltage lockout in 68 ms. Switch to the Opentrons Flex and open the polycarbonate front door to trip the safety interlock, or switch to the Eppendorf 5810 R with X-Ray enabled to watch the passive buckets swing out horizontally at 4,000 rpm.
+
+<LabBench3D />
+
+## How the models are built
+
+Hand-sculpted 3D assets look soft up close and rarely hold exact physical dimensions for robotic manipulation. Every flagship instrument starts from manufacturer drawings and mechanical datasheets, then moves through four deterministic stages:
+
+1. **Parametric OpenCASCADE B-Rep solids.** Chassis chamfers, beveled borosilicate glass panels, anodized rails, and molded recesses are constructed mathematically as ISO STEP solids and tessellated with analytical split normals per kinematic link.
+2. **Working internal sub-assemblies.** Openable lids and hoods are not hollow shells. Inside the BMG CLARIOstar Plus are dual glass reagent syringes, PTFE tubing, reagent bottles, gas struts, and linear variable filter slides. Inside the Eppendorf 5810 R are the stainless chamber bowl, brass lid latch, refrigeration condenser, and four-arm S-4-104 rotor.
+3. **Watertight collision geometry.** Every visual link pairs with closed convex and decomposed STL collision hulls that keep recessed pockets and microplate nests open, allowing physical robot grippers to seat labware with contact friction. Across 500-step rest tests on all 101 instruments, worst static contact penetration is 0.24 mm and worst drift is 0.45 mm.
+4. **Physically based materials and side-by-side verification.** Borosilicate glass, clear optical polystyrene, brushed 316L stainless steel, satin ABS, and anti-reflective emissive screens are rendered in Cycles and checked directly side by side against manufacturer photographs.
+
+<CadWalkthroughGallery />
+
+Comparing our Cycles B-Rep renders directly against real manufacturer photographs catches silhouette proportion errors, lens geometry drift, and material roughness mismatches before an asset ever enters a training scene.
+
+<OemComparison />
+
+Once collision hulls and contact friction are verified, a dual-arm robot can physically place a 96-well microplate onto a carrier nest, trigger a thermal seal cycle, and retrieve the sealed plate with zero software handoff shortcuts.
+
+<VideoFigure
+  src="/writing/sim-ready-lab/videos/plate-sealer-cycle.mp4"
+  caption="Dual-arm RB-Y1 robot placing a 96-well microplate onto the Agilent PlateLoc sealer nest, running a thermal seal cycle, and withdrawing the plate under pure rigid-body contact."
+/>
+
+## One controller, real electrical rails, and touchscreens
+
+Real laboratory instruments are operated two ways: touching their front display or sending commands over HTTP, serial, or OPC UA. Both paths here execute against a single zero-dependency Rust behavioral core compiled both to WebAssembly (164.3 KB) for browser touchscreens and to FMI 3.0 (412.7 KB) for simulator co-simulation, verified bit-for-bit across 532 operations with zero mismatches.
+
+Every motor and sensor also sits behind a shared electrical bus running on the same clock as MuJoCo. Pulling a NEMA 5-15P wall plug past 2.0 mm or cutting mains AC discharges the 24 V and 5 V bus capacitors along their measured RC time constants (45 ms and 75 ms). At 68 ms the controller hits undervoltage lockout, actuator torque drops to 0.0 N, displays go dark, and wire commands stop responding. Instruments on the lab UPS transfer smoothly onto battery.
+
+<PowerRailChart />
+
+<VideoFigure
+  src="/writing/sim-ready-lab/videos/power-interruptions.mp4"
+  caption="RB-Y1 operating live simulated instrument touchscreens alongside the rendered WebAssembly display while wall power circuits cycle and recover."
+/>
+
+## Biophysical models fitted to real data
+
+An instrument twin is incomplete if its measurements are random numbers. Rather than hard-coding assay readouts, we fit parametric physical response curves to real laboratory data and integrate mechanistic kinetics when simulating reactions.
+
+For colorimetric BCA protein quantitation, the plate reader saturation curve fits real CC-BY-4.0 absorbance data to 7.1 % RMS residual and holds at 7.5 % RMS across 29 held-out datasets without refitting shape parameters (90 % of readings within 10 %, cross-run gain log SD 0.132, replicate CV 2.61 %). For cell-free protein synthesis, raw FASTA nucleotide sequences drive coupled RK4 ODEs covering transcription, translation, folding, chromophore maturation, substrate depletion, thermal denaturation, and evaporation.
+
+<BiologyDataExplorer />
+
+## Procedural rooms, routed utilities, and live walkthrough
+
+Training on a single fixed bench overfits policies to one footprint, one lighting rig, and one reach geometry. We built a typed SI-unit TOML layout grammar that compiles rectangular, L, U, and T-shaped laboratories with window openings, troffer grids in Kelvin and lumens, 29 PBR material palettes, casework drawers, and instrument placements.
+
+Before compiling deterministic MuJoCo and Blender scenes, the solver validates robot reachability around wing corners, 1.80 m balance-to-centrifuge vibration separation, 80 % electrical circuit load limits, power cord reach, and 2 % minimum gravity drain fall. Seven physical building services (power, protective earth, network, cold water, hot water, gravity drains, and VAV exhaust) are routed in 3D and coupled directly to rigid-body joints.
+
+<RoomExplorer />
+
+<figure className="not-prose my-12 space-y-2.5">
+  <div className="overflow-hidden rounded-xl bg-[#0d0d0c]">
+    <img
+      src="/writing/sim-ready-lab/images/cover-mosaic.webp"
+      alt="Orthographic mosaic of all 101 simulation-ready laboratory instruments"
+      className="block w-full"
+    />
+  </div>
+  <figcaption className="text-sm text-muted-foreground">
+    All 101 articulated instruments rendered through one orthographic pass, ordered alphabetically from the Agilent 1290 Infinity II to the Wyatt DynaPro plate reader.
+  </figcaption>
+</figure>
+
+Putting all of these layers together produces a single compiled room where physical contact mechanics, articulated hardware, and photorealistic rendering stay locked 1:1. Below is a walkthrough of the compiled lab moving through the aisle, benches, routed power and plumbing, and a dual-arm RB-Y1 navigating and operating stations across the room with all 86 rigid bodies synced frame-for-frame from MuJoCo into Cycles.
+
+<VideoFigure
+  src="/writing/sim-ready-lab/videos/compiled-lab-walkthrough.mp4"
+  poster="/writing/sim-ready-lab/images/compiled-lab-walkthrough-poster.webp"
+  caption="Path-traced walkthrough of the compiled single-aisle lab with 86 MuJoCo rigid bodies synced 1:1 into Cycles, moving from the fume hood and sink to the Opentrons Flex, CLARIOstar Plus, and XPR205 bench."
+/>
+
+## Running a device locally
+
+Every instrument exposes the same Python interface for stepping MuJoCo contact physics alongside the compiled Rust controller, real wire protocols, and wall mains voltage:
+
+```python
+from bio_lab_simready import list_devices, load_device
+
+print(len(list_devices()))  # 101
+
+bridge = load_device(
+    "mettler-toledo-xpr205-balance",
+    simulator="mujoco",
+    backend="wasm",
+)
+bridge.command("mt_sics", {"cmd": "WS 1"}, settle_steps=200)
+out = bridge.step(5, mains_voltage_v=0.0)  # ABSENT at 68 ms, 0.0 N motor torque
+```
+
+All 101 instruments currently pass automated geometry, collision, zero-gravcomp rest stability, WASM/FMI parity, and headless browser touchscreen checks in simulation. Nine flagship instruments are already rebuilt as full OpenCASCADE STEP B-Rep assemblies with internal harnesses; upgrading the remaining catalog models and validating sim-to-real transfer on a physical wet-lab bench are what come next.

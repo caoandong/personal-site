@@ -12,6 +12,7 @@ const eslintConfig = defineConfig([
     "out/**",
     "build/**",
     "public/return-of-the-king/releases/**",
+    "public/draco/**",
     "next-env.d.ts",
   ]),
 ]);

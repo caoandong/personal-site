@@ -22,9 +22,10 @@ jobs:
       - run: python3 scripts/import-game.py
       - run: npm run lint
       - run: npm run build
-      - name: Test gameplay in Chrome
+      - name: Test the site and gameplay in Chrome
         run: |
           npm run start -- --hostname 127.0.0.1 > /tmp/next-game.log 2>&1 &
           trap 'kill $!' EXIT
           curl --retry 20 --retry-all-errors --retry-delay 1 -fsS http://127.0.0.1:3000/ > /dev/null
+          node scripts/check-reveal.mjs
           node scripts/check-game.mjs

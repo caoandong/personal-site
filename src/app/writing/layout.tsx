@@ -1,8 +1,9 @@
 import { ThemeToggle } from '@/components/ThemeToggle'
 import { BackButton } from '@/components/BackButton'
-import { Stagger } from '@/components/AnimateIn'
 import { layout } from '@/lib/typography'
 
+// Each page owns its reveal. Posts reveal inside their <article>, so wrapping children in a
+// Stagger here would put every post element behind two reveals.
 export default function BlogLayout({
   children,
 }: {
@@ -14,7 +15,7 @@ export default function BlogLayout({
         <BackButton fallback="/" />
         <ThemeToggle />
       </header>
-      <Stagger className={layout.sectionSpacing}>{children}</Stagger>
+      {children}
     </div>
   )
 }
