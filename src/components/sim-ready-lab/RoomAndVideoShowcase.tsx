@@ -164,10 +164,10 @@ export function RoomExplorer() {
 
       <p className="text-sm text-muted-foreground">
         {tab === 'services'
-          ? 'Seven physical building services routed in 3D and coupled to rigid-body joints: 15 cords, 5.63 % gravity drain fall, blended 16 °C / 48 °C faucet lines, and −14.69 Pa negative exhaust pressure.'
+          ? 'Seven building services routed in 3D and coupled to the physics joints: power cords, earth, network, hot and cold water lines, gravity drains, and VAV exhaust.'
           : tab === 'topologies'
-            ? 'One typed SI-unit TOML layout grammar compiles rectangular, L, U, and T-shaped rooms while rejecting infeasible plans for aisle clearance, 1.80 m balance-to-centrifuge isolation, cord reach, and drain slope.'
-            : 'The same compiled geometry drives both headless MuJoCo contact simulation and photorealistic Cycles rendering.'}
+            ? 'One TOML layout grammar compiles rectangular, L, U, and T-shaped rooms while checking aisle clearance, balance-to-centrifuge spacing, cord reach, and drain slope.'
+            : 'The same compiled room drives both MuJoCo contact physics and Cycles path-traced rendering.'}
       </p>
     </div>
   )

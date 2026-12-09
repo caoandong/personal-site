@@ -10,14 +10,14 @@ const MODES: Array<{ id: Mode; label: string; src: string; caption: string }> = 
     label: 'Matched twin',
     src: '/writing/sim-ready-lab/images/tc-twin.webp',
     caption:
-      'Real tissue-culture room photograph (left) calibrated to 1.25 px RMS against the Cycles path-traced twin (right).',
+      'Real tissue-culture room photo (left) reconstructed into a path-traced 3D twin (right).',
   },
   {
     id: 'actuated',
     label: 'Actuated physics',
     src: '/writing/sim-ready-lab/images/tc-actuated.webp',
     caption:
-      'Same lens with the centrifuge lid, casework drawers, biohazard bin, and stacked CO₂ incubator doors opened under MuJoCo 3.6.',
+      'Same camera angle with the centrifuge lid, drawers, biohazard bin, and stacked CO₂ incubator doors opened in MuJoCo.',
   },
 ]
 

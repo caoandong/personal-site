@@ -983,8 +983,8 @@ export function LabBench3D() {
       </div>
 
       <p className="text-sm text-muted-foreground">
-        Articulated OpenCASCADE B-Rep models running live in WebGL. Orbit directly, actuate doors
-        and rotors, or toggle X-Ray to inspect internal assemblies.
+        Four of the 101 articulated CAD models running live in WebGL, with working doors, power
+        interlocks, rotors, and internal assemblies.
       </p>
     </div>
   )
