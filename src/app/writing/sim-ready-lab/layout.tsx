@@ -3,13 +3,13 @@ import { Stagger } from '@/components/AnimateIn'
 import { prose } from '@/lib/typography'
 
 export const metadata: Metadata = {
-  title: 'Building a Simulation-Ready Wet Lab - Antonio Cao',
+  title: 'Building a realistic wet lab simulation with agents - Antonio Cao',
   description:
-    'Interactive articulated 3D lab instruments built from OpenCASCADE B-Rep CAD, compiled Rust firmware, routed building utilities, and biophysical models fitted to real data.',
+    'Using agent swarms to build a realistic biology wet lab simulation with 101 articulated instruments, working electronics and touchscreens, biophysical models fitted to real data, and procedural lab rooms.',
   openGraph: {
-    title: 'Building a Simulation-Ready Wet Lab - Antonio Cao',
+    title: 'Building a realistic wet lab simulation with agents - Antonio Cao',
     description:
-      'Interactive articulated 3D lab instruments built from OpenCASCADE B-Rep CAD, compiled Rust firmware, routed building utilities, and biophysical models fitted to real data.',
+      'Using agent swarms to build a realistic biology wet lab simulation with 101 articulated instruments, working electronics and touchscreens, biophysical models fitted to real data, and procedural lab rooms.',
     type: 'article',
   },
 }

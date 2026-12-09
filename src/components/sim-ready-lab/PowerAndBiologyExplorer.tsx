@@ -231,9 +231,9 @@ export function PowerRailChart() {
       )}
 
       <p className="text-sm text-muted-foreground">
-        Cutting mains AC at 60 ms discharges the 24 V and 5 V rails along their RC time constants.
-        At 68 ms the controller hits undervoltage lockout, clamping motor effort to 0.0 N while
-        UPS-backed instruments hold 24.0 V on battery.
+        Cutting mains power at 60 ms discharges the 24 V and 5 V rails along their RC curves. At
+        68 ms the controller hits undervoltage lockout and motor torque drops to zero, while
+        UPS-backed instruments stay on battery.
       </p>
     </div>
   )
@@ -506,8 +506,8 @@ export function BiologyDataExplorer() {
 
       <p className="text-sm text-muted-foreground">
         {mode === 'bca'
-          ? 'Real BCA absorbance data (amber, doi:10.5281/zenodo.21363720) fitted to 7.1 % RMS and validated without refitting shape parameters at 7.5 % RMS across 29 held-out datasets.'
-          : 'Coupled RK4 ODE trajectories integrated directly from raw FASTA sequences. Forgetting a thermal seal evaporates volume from 50 µL to 25.9 µL and drops final sfGFP yield from 12.5 µM to 7.8 µM.'}
+          ? 'Real BCA absorbance data (amber) fitted to a saturation curve (7.1% RMS error), holding at 7.5% RMS across 29 held-out datasets without refitting.'
+          : 'Coupled RK4 ODE trajectories driven directly by raw FASTA sequences. Forgetting to seal a plate evaporates volume from 50 µL to 25.9 µL and drops final sfGFP yield from 12.5 µM to 7.8 µM.'}
       </p>
     </div>
   )

@@ -7,7 +7,7 @@ export interface Post {
 export const posts: Post[] = [
   {
     slug: 'sim-ready-lab',
-    title: 'Building a Simulation-Ready Wet Lab',
+    title: 'Building a realistic wet lab simulation with agents',
     date: '2026-12-08',
   },
   {
