@@ -1,0 +1,166 @@
+{
+  "total": 178.52,
+  "rows": [
+    {
+      "name": "手指电路板",
+      "spec": "双面柔性板，厚 0.11 mm",
+      "qty": "5 片",
+      "yuan": 0.0,
+      "link": "https://www.jlc.com/portal/server_guide_65083.html"
+    },
+    {
+      "name": "手掌电路板",
+      "spec": "双面柔性板，厚 0.11 mm",
+      "qty": "2 片",
+      "yuan": 0.0,
+      "link": "https://www.jlc.com/portal/server_guide_65083.html"
+    },
+    {
+      "name": "读出板",
+      "spec": "四层，100×100 mm，厚 1.6 mm",
+      "qty": "1 片",
+      "yuan": 0.0,
+      "link": "https://www.jlc.com/portal/server_guide_65083.html"
+    },
+    {
+      "name": "模拟开关 RS2251",
+      "spec": "8 选 1，SOIC-16",
+      "qty": "22 个",
+      "yuan": 38.55,
+      "link": "https://www.lcsc.com/product-detail/C237024.html"
+    },
+    {
+      "name": "移位寄存器 74HC595D",
+      "spec": "8 路输出，SO-16",
+      "qty": "5 个",
+      "yuan": 3.14,
+      "link": "https://www.lcsc.com/product-detail/C5947.html"
+    },
+    {
+      "name": "排线插座",
+      "spec": "60 针，间距 0.5 mm，上下双面接触",
+      "qty": "7 个",
+      "yuan": 14.43,
+      "link": "https://www.lcsc.com/product-detail/C53223221.html"
+    },
+    {
+      "name": "运放 LMV324",
+      "spec": "四路，TSSOP-14",
+      "qty": "2 个",
+      "yuan": 3.14,
+      "link": "https://www.lcsc.com/product-detail/C49451909.html"
+    },
+    {
+      "name": "排阻",
+      "spec": "4×2.2 kΩ，0603×4",
+      "qty": "42 个",
+      "yuan": 5.1,
+      "link": "https://www.lcsc.com/product-detail/C52175185.html"
+    },
+    {
+      "name": "电容",
+      "spec": "100 nF，0603",
+      "qty": "39 个",
+      "yuan": 2.1,
+      "link": "https://www.lcsc.com/product-detail/C3012381.html"
+    },
+    {
+      "name": "电阻",
+      "spec": "1 MΩ，0603",
+      "qty": "7 个",
+      "yuan": 0.9,
+      "link": "https://www.lcsc.com/product-detail/C2907115.html"
+    },
+    {
+      "name": "电阻",
+      "spec": "100 kΩ，0603",
+      "qty": "7 个",
+      "yuan": 0.6,
+      "link": "https://www.lcsc.com/product-detail/C2907088.html"
+    },
+    {
+      "name": "电阻",
+      "spec": "10 kΩ，0603",
+      "qty": "16 个",
+      "yuan": 1.0,
+      "link": "https://www.lcsc.com/product-detail/C2930027.html"
+    },
+    {
+      "name": "STM32 小板",
+      "spec": "STM32F103C8T6，Micro USB 口，不焊排针",
+      "qty": "1 块",
+      "yuan": 8.8,
+      "link": "https://detail.1688.com/offer/1013999497018.html"
+    },
+    {
+      "name": "USB 数据线",
+      "spec": "USB-A 转 Micro USB，80 cm",
+      "qty": "1 条",
+      "yuan": 0.8,
+      "link": "https://detail.1688.com/offer/1060241646729.html"
+    },
+    {
+      "name": "ST-LINK V2 下载器",
+      "spec": "用来写入程序",
+      "qty": "1 个",
+      "yuan": 7.0,
+      "link": "https://detail.1688.com/offer/1072042397596.html"
+    },
+    {
+      "name": "陶瓷片",
+      "spec": "压电蜂鸣片，直径 12 mm，不带线",
+      "qty": "7 片",
+      "yuan": 1.2,
+      "link": "https://detail.1688.com/offer/1002723982691.html"
+    },
+    {
+      "name": "漆包线",
+      "spec": "0.1 mm，可以直接焊",
+      "qty": "4 m",
+      "yuan": 0.6,
+      "link": "https://detail.1688.com/offer/1066961301853.html"
+    },
+    {
+      "name": "黑色导电袋",
+      "spec": "厚 0.05 mm，剪开当压敏膜",
+      "qty": "1 个",
+      "yuan": 10.9,
+      "link": "https://detail.1688.com/offer/736238009835.html"
+    },
+    {
+      "name": "液体硅胶",
+      "spec": "A、B 胶各 50 g",
+      "qty": "1 套",
+      "yuan": 8.5,
+      "link": "https://detail.1688.com/offer/701322201899.html"
+    },
+    {
+      "name": "双面胶 3M 467MP",
+      "spec": "无基材，宽 15 mm",
+      "qty": "1 卷",
+      "yuan": 9.9,
+      "link": "https://detail.1688.com/offer/706294625362.html"
+    },
+    {
+      "name": "尼龙手套",
+      "spec": "13 针，灰色，没有涂胶",
+      "qty": "1 副",
+      "yuan": 0.66,
+      "link": "https://detail.1688.com/offer/661846716774.html"
+    },
+    {
+      "name": "3D 打印件",
+      "spec": "PETG，约 146 g，找店家代打印",
+      "qty": "1 套",
+      "yuan": 29.2,
+      "link": "https://detail.1688.com/offer/1013750264703.html"
+    },
+    {
+      "name": "运费",
+      "spec": "5 家店，不含打印件",
+      "qty": "",
+      "yuan": 32.0,
+      "link": ""
+    }
+  ]
+}
