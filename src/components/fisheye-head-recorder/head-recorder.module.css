@@ -1,0 +1,534 @@
+.page {
+  --bar: 64px;
+  --edge: max(24px, calc((100vw - max(1240px, 60vw)) / 2));
+  --text: 20.5em;
+  --gap: 40px;
+  --hanzi:
+    'PingFang SC', 'HarmonyOS Sans SC', MiSans, 'Microsoft YaHei',
+    'Noto Sans SC', 'Noto Sans CJK SC', system-ui, sans-serif;
+  font-family: var(--font-sans), var(--hanzi);
+  font-size: clamp(18px, 12px + 0.42vw, 21px);
+  line-height: 1.85;
+  text-autospace: normal;
+  line-break: strict;
+}
+
+.page :is(h1, h2, h3) {
+  font-weight: 300;
+  line-height: 1.3;
+  text-wrap: balance;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+  color: var(--heading);
+}
+
+.page h1 {
+  font-size: var(--font-size-h1-md);
+}
+
+.page h2 {
+  font-size: clamp(28px, 2.5vw, 36px);
+}
+
+.page h3 {
+  font-size: clamp(24px, 2vw, 28px);
+}
+
+.page :is(h1, h2, h3) + p {
+  margin-top: 0.8em;
+}
+
+/* Chinese lines end after a comma or a space, not within a word */
+.page p {
+  text-wrap: pretty;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+
+.page a {
+  text-decoration: underline;
+  text-decoration-color: var(--grey-2);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.3em;
+}
+
+.page a:hover {
+  text-decoration-color: currentColor;
+}
+
+/* easy to hit with a finger */
+.page a,
+.bar button {
+  position: relative;
+}
+
+.page a::after,
+.bar button::after {
+  content: '';
+  position: absolute;
+  inset: -9px;
+}
+
+.list tbody a::after {
+  inset: -12px -9px;
+}
+
+.page .note {
+  margin-top: 1.2em;
+  font-size: 0.84em;
+  color: var(--grey-1);
+}
+
+.page thead {
+  position: absolute;
+  overflow: hidden;
+  width: 1px;
+  height: 1px;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.keep {
+  white-space: nowrap;
+}
+
+/* back, light or dark */
+
+.bar {
+  position: sticky;
+  z-index: 3;
+  top: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: var(--bar);
+  padding: 0 var(--edge);
+  background: var(--background);
+}
+
+/* picture that stays while its text passes */
+
+.stage {
+  display: grid;
+  margin-top: calc(-1 * var(--bar));
+}
+
+.view,
+.story {
+  grid-area: 1 / 1;
+}
+
+/* What reaches past the room beside the text fades out */
+.view {
+  --from: calc(var(--edge) + var(--text) - 16px);
+  position: sticky;
+  top: 0;
+  overflow: hidden;
+  height: 100vh;
+  height: 100svh;
+  mask-image:
+    linear-gradient(
+      to right,
+      transparent var(--from),
+      #000 calc(var(--from) + var(--gap) + 16px),
+      #000 calc(100% - var(--edge)),
+      transparent calc(100% - 0.4 * var(--edge))
+    ),
+    linear-gradient(
+      transparent var(--bar),
+      #000 calc(var(--bar) + 40px),
+      #000 calc(100% - 28px),
+      transparent
+    );
+  mask-composite: intersect;
+}
+
+/* still picture until the model is there, on the very same place. It has a rim of 12 % on every side */
+.still {
+  position: absolute;
+  --room: calc(100vw - 2 * var(--edge) - var(--text) - var(--gap));
+  top: 5.12%;
+  right: calc(var(--edge) - 0.12 * var(--room));
+  width: calc(1.24 * var(--room));
+  height: 91.76%;
+  background: url('./still.webp') center / contain no-repeat;
+  transition: opacity 0.4s;
+}
+
+:global(.dark) .still {
+  background-image: url('./still-dark.webp');
+}
+
+.view[data-ready] .still {
+  opacity: 0;
+}
+
+.view canvas {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  cursor: grab;
+  touch-action: pan-y;
+  transition: opacity 0.5s;
+}
+
+.view[data-ready] canvas {
+  opacity: 1;
+}
+
+.story {
+  z-index: 1;
+  padding: 0 var(--edge) 40vh;
+  pointer-events: none;
+}
+
+/* --rest: where the top of a text comes to rest. --play: how far the page scrolls while it stands there */
+.beat {
+  --rest: 40vh;
+  --play: 64vh;
+  scroll-margin-top: var(--rest);
+  /* room between a text and the next one that pushes it away */
+  padding-bottom: 96px;
+}
+
+/* the page opens with this text at rest already */
+.opening {
+  --play: 100vh;
+}
+
+/* short texts have lines of like length */
+.story > .beat p {
+  text-wrap: balance;
+}
+
+.beat::after {
+  content: '';
+  display: block;
+  height: var(--play);
+}
+
+/* a text that is too long (--tall, set by the player) moves on until its end is on the screen */
+.beat > * {
+  position: sticky;
+  top: min(var(--rest), 100svh - var(--tall, 0px) - 48px);
+  max-width: var(--text);
+  pointer-events: auto;
+}
+
+/* words of a step */
+
+.number {
+  margin-right: 0.6em;
+  color: var(--grey-1);
+}
+
+.words p + p {
+  margin-top: 0.7em;
+}
+
+.page .need {
+  color: var(--grey-1);
+}
+
+.page strong {
+  font-weight: inherit;
+  color: var(--heading);
+}
+
+/* the page's own font has one weight only */
+.page .words .care {
+  margin-top: 1.2em;
+  font-family: var(--hanzi);
+  font-weight: 500;
+  color: var(--heading);
+}
+
+.words .wires {
+  width: 100%;
+  margin-top: 1em;
+  border-collapse: collapse;
+  font-size: 0.89em;
+  line-height: 1.6;
+}
+
+.wires tr {
+  border-top: 1px solid var(--stroke);
+}
+
+.wires tr:last-child {
+  border-bottom: 1px solid var(--stroke);
+}
+
+.wires td {
+  padding: 7px 0 7px 16px;
+  vertical-align: baseline;
+}
+
+.wires td:first-child {
+  padding-left: 0;
+  white-space: nowrap;
+}
+
+/* parts list */
+
+.list,
+.before,
+.foot {
+  position: relative;
+  z-index: 2;
+  background: var(--background);
+}
+
+.list {
+  display: grid;
+  grid-template-columns: var(--text) minmax(0, 1fr);
+  gap: 48px clamp(48px, 9vw, 128px);
+  padding: 16vh var(--edge) 22vh;
+}
+
+.list table,
+.pair table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.89em;
+  line-height: 1.6;
+}
+
+.list tr,
+.pair tr {
+  border-bottom: 1px solid var(--stroke);
+}
+
+.list tfoot tr {
+  border: 0;
+}
+
+.list tbody th,
+.list td,
+.list tfoot th,
+.pair tbody th,
+.pair td {
+  padding: 11px 0;
+  text-align: left;
+  vertical-align: baseline;
+  font-weight: inherit;
+}
+
+.list tbody th,
+.pair tbody th {
+  padding-right: 24px;
+  white-space: nowrap;
+}
+
+.spec {
+  color: var(--grey-1);
+}
+
+.list .count,
+.list .price,
+.pair .price {
+  padding-left: 24px;
+  text-align: right;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+.list tfoot :is(th, td) {
+  padding-top: 18px;
+  color: var(--heading);
+}
+
+/* before the build: words left, drawing right */
+
+.before {
+  padding: 0 var(--edge) 22vh;
+}
+
+.pair {
+  display: grid;
+  grid-template-columns: var(--text) minmax(0, 1fr);
+  gap: 40px clamp(48px, 9vw, 128px);
+  align-items: start;
+  margin-top: 112px;
+}
+
+.before h2 + .pair {
+  margin-top: 56px;
+}
+
+.draw {
+  justify-self: center;
+  width: 100%;
+  max-width: 480px;
+  height: auto;
+  overflow: visible;
+  fill: none;
+  stroke: var(--grey-2);
+  stroke-width: 1.25;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.draw text {
+  font-size: 18px;
+  fill: var(--body);
+  stroke: none;
+}
+
+.draw .solid {
+  fill: var(--stroke);
+}
+
+.draw .metal {
+  fill: var(--grey-1);
+  stroke: none;
+}
+
+.draw .length {
+  stroke: #ff5a1f;
+  stroke-width: 2;
+}
+
+.draw .wire {
+  stroke-width: 2.5;
+}
+
+.draw .wire:not([stroke]) {
+  stroke: var(--heading);
+}
+
+.draw .cable {
+  stroke: var(--heading);
+  stroke-width: 5;
+}
+
+.draw .pins {
+  stroke-width: 4;
+}
+
+.foot {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 8px 32px;
+  padding: 40px var(--edge) 56px;
+  font-size: 0.84em;
+  color: var(--grey-1);
+}
+
+@media (max-width: 899px) {
+  .page {
+    --bar: 56px;
+    --text: none;
+    --picture: 55svh;
+    font-size: 17px;
+    line-height: 1.8;
+  }
+
+  .page h1 {
+    font-size: 36px;
+  }
+
+  .page h2 {
+    font-size: clamp(25px, 7.6vw, 28px);
+  }
+
+  .page h3 {
+    font-size: 24px;
+  }
+
+  .stage {
+    display: block;
+    margin-top: 0;
+  }
+
+  .view {
+    top: var(--bar);
+    z-index: 2;
+    height: var(--picture);
+    background: var(--background);
+    mask-image: none;
+  }
+
+  .view canvas {
+    mask-image:
+      linear-gradient(
+        to right,
+        transparent,
+        #000 16px calc(100% - 16px),
+        transparent
+      ),
+      linear-gradient(transparent, #000 24px calc(100% - 24px), transparent);
+    mask-composite: intersect;
+  }
+
+  .story {
+    padding-bottom: 20vh;
+  }
+
+  .still {
+    top: -7.04%;
+    right: -4.56%;
+    width: 109.12%;
+    height: 114.08%;
+  }
+
+  .beat {
+    --rest: calc(var(--bar) + var(--picture) + 20px);
+    padding-bottom: 72px;
+  }
+
+  .beat > * {
+    top: min(var(--rest), 100svh - var(--tall, 0px) - 24px);
+  }
+
+  .list {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .list {
+    padding: 12vh var(--edge) 14vh;
+  }
+
+  .before {
+    padding-bottom: 14vh;
+  }
+
+  .pair {
+    grid-template-columns: minmax(0, 1fr);
+    margin-top: 80px;
+  }
+
+  .draw text {
+    font-size: 20px;
+  }
+
+  .list :is(table, tbody, tfoot) {
+    display: block;
+  }
+
+  .list tbody tr,
+  .list tfoot tr {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto auto;
+    align-items: baseline;
+    padding: 11px 0;
+  }
+
+  .list tbody th,
+  .list td,
+  .list tfoot th {
+    padding-block: 0;
+  }
+
+  .list .spec {
+    grid-row: 2;
+    grid-column: 1 / -1;
+    font-size: 0.94em;
+  }
+
+  .list tfoot th {
+    grid-column: 1 / 3;
+  }
+}
