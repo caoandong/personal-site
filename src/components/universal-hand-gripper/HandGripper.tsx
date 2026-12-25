@@ -131,12 +131,17 @@ export function HandGripper() {
       <section className={css.list}>
         <div>
           <h2>物料清单</h2>
-          <p>{`一套 ${yuan(list.total)}，打印约 ${list.hours} 小时。`}</p>
+          <p>{`一套 ${yuan(list.total)}，含打印费。`}</p>
           <p className={css.note}>
-            {`价格按实际用量计算，2026\u00a0年 12\u00a0月 23\u00a0日查自淘宝、天猫和 1688，不含运费。螺丝和耗材按整包卖，第一套共需 ${yuan(list.packs)}。`}
+            {`价格按实际用量计算，2026\u00a0年 12\u00a0月 23\u00a0日和 24\u00a0日查自淘宝、天猫和 1688，不含运费。螺丝按整包卖，第一套共需 ${yuan(list.packs)}。`}
           </p>
           <p className={css.note}>
-            {`机械臂上要装同款相机，另需 ${yuan(list.kit)}。`}
+            {
+              '塑料件找代打店打印，不用自己买耗材。打印费按每克 0.20\u00a0元的标价估算，还没有店家报价。'
+            }
+          </p>
+          <p className={css.note}>
+            {`机械臂上也要装同款相机和夹指，两边读到的力才能对上。另需 ${yuan(list.kit)}。`}
           </p>
           <p className={css.note}>
             {'换成 '}
@@ -197,7 +202,7 @@ export function HandGripper() {
               <h2>装配</h2>
               <p>
                 {
-                  '需要 1.5、2、2.5\u00a0mm 内六角扳手，斜口钳，细砂纸，剪刀，以及少量快干胶、硅脂和白色 PETG 耗材。'
+                  '需要 1.5、2、2.5\u00a0mm 内六角扳手，1.8\u00a0mm 钻头，斜口钳，细砂纸，剪刀，以及少量快干胶、硅脂和 50\u00a0cm 白色 1.75\u00a0mm 耗材（请代打店附送）。'
                 }
               </p>
             </div>
