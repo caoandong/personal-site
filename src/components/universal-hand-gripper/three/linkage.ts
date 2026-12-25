@@ -157,11 +157,11 @@ export const pose = (tool: Tool, open: number): Pose => {
 
 const MOVERS: readonly (readonly [RegExp, Mover])[] = [
   [
-    /^(carriage_0|pad_0|plate_0|jaw_0|pin_[01]|(finger|finger_screw|plate_screw|jaw_screw)_a(_\d)?)$/,
+    /^(carriage_0|pad_0|plate_0|jaw_0|pin_[0-4]|(finger|finger_screw|plate_screw|jaw_screw)_a(_\d)?)$/,
     'jaw0',
   ],
   [
-    /^(carriage_1|pad_1|plate_1|jaw_1|pin_[23]|(finger|finger_screw|plate_screw|jaw_screw)_b(_\d)?)$/,
+    /^(carriage_1|pad_1|plate_1|jaw_1|pin_[5-9]|(finger|finger_screw|plate_screw|jaw_screw)_b(_\d)?)$/,
     'jaw1',
   ],
   [/^(crank|crank_screw_\d|crank_pin|bearing)$/, 'crank'],

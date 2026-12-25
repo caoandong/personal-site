@@ -25,7 +25,7 @@ export const TOUR: readonly Scene[] = [
   {
     title: '一个相机记录全部数据',
     text: () =>
-      '鱼眼相机拍下画面，同时测出夹爪的位置、开合和夹持力。夹指上的白点随受力移动，夹持力由此读出。',
+      '鱼眼相机拍下画面，同时测出夹爪的位置、开合和夹持力。每根夹指上有五个白点，受力时会移动，夹持力由此读出。',
   },
   {
     title: 'AI 眼镜能找到它',
@@ -104,7 +104,8 @@ const tags = (build: number): Step => ({
   title: '贴定位码',
   text: '按原尺寸打印在哑面不干胶纸上。0\u00a0贴外壳背面，1\u00a0贴左侧，2\u00a0贴右侧，3\u00a0贴顶部，4\u00a0贴手柄背面。',
 })
-const DOTS = '四个小孔里滴一点快干胶，插入白色 PETG 耗材，干后剪平、磨光。'
+const DOTS =
+  '每根夹指有五个小孔。手拿 1.8 mm 钻头清孔，滴一点快干胶，插入白色 1.75 mm 耗材，干后剪平、磨光。'
 
 export const STEPS: Readonly<Record<Tool, readonly Step[]>> = {
   piper: [

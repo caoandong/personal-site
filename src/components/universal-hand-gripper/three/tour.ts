@@ -31,7 +31,8 @@ export const tour = (kit: Kit, stage: Stage, calm: boolean): Story => {
   const front = body.filter((name) => !HANDLE.test(name) && !INSIDE.test(name))
 
   const views = [
-    view([0.5, 0.78, 0.44], [1, 0, 0], whole),
+    // the YAM's far fingertip would touch the window's edge
+    view([0.5, 0.78, 0.44], [1, 0, 0], whole, kit.tool === 'yam' ? 1.1 : 1),
     view([0.3, 0.92, 0.32], [1, 0, 0], whole, 1.14),
     view([-0.3, 0.8, 0.56], [1, 0, 0], all),
     view([0.5, 0.4, 0.77], [1, 0, 0], eye, 1.08, whole),
