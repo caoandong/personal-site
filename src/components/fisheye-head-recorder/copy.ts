@@ -33,7 +33,7 @@ export const TOUR: readonly {
 }[] = [
   {
     title: '四个镜头都对着双手',
-    text: '镜头朝斜下方，左右合起来约 180°。',
+    text: '四颗迪视安 DS52M56 摄像头配 180° 鱼眼镜头，朝斜下方覆盖双手。',
   },
   {
     title: '四个镜头拍到的画面',
@@ -42,8 +42,8 @@ export const TOUR: readonly {
   },
   {
     title: '推入充电宝就开机',
-    text: '一块充电宝大约录 2.5\u00a0小时，录像存在设备里。用手机\u00a0App 开始、停止和查看。',
-    note: '录像程序和 App 只在电脑上模拟过，还没有放出来。',
+    text: '推入电池约 40\u00a0秒开机，用 Android 或 iPhone\u00a0App 通过蓝牙控制录停、通过 5\u00a0GHz Wi-\u2060Fi 实时看画面和传录像。',
+    note: '128\u00a0GB 卡按 MJPEG 约录 1 到 2.5\u00a0小时。固件与 App 已在仿真和虚拟 Linux 中跑通，待真机首测。',
   },
   {
     title: '一个尺寸，拉紧就能戴',
@@ -51,6 +51,6 @@ export const TOUR: readonly {
   },
   {
     title: '只打印四个零件',
-    text: '两个盒子，各有一个底和一个盖。其余都能直接买到。',
+    text: '两个盒子，各有一个底和一个盖，直接配套 DS52M56 摄像头。其余零件都能直接买到。',
   },
 ]

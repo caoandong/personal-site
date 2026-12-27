@@ -17,9 +17,17 @@ import { ThemeToggle } from '@/components/ThemeToggle'
 import { BEFORE, DONE, GROUPS, STEPS, TOOLS, TOUR, type Work } from './copy'
 import motion from './data/motion.json'
 import parts from './data/parts.json'
-import { Camera, Plug, PlugBoard, Ports, Wiring } from './drawings'
+import {
+  Camera,
+  Plug,
+  PlugBoard,
+  Ports,
+  SystemFlow,
+  Wiring,
+} from './drawings'
 import css from './head-recorder.module.css'
 import type { Player } from './player'
+import { SoftwareGuide } from './SoftwareGuide'
 
 const FILES = '/writing/fisheye-head-recorder/files'
 
@@ -29,17 +37,29 @@ const yuan = (value: number, digits = 0): string =>
     maximumFractionDigits: digits,
   })}`
 
-/** key sizes stand between stars in the text */
+/** a line may end after a comma or a space, and before a bracket */
+const PHRASES = /（?[^ \u200b，。、；：？！（）]*[，。、；：？！）]*[ \u200b]*/g
+
+/** Keeps every phrase on one line. Safari's own keep-all also splits after a bracket and before a comma.
+ *  Key sizes stand between stars in the text */
 const rich = (text: string): ReactNode =>
-  text
-    .split('*')
-    .map((piece, i) =>
-      i % 2 ? (
-        <strong key={i}>{piece}</strong>
-      ) : (
-        <Fragment key={i}>{piece}</Fragment>
-      )
+  [...text.matchAll(PHRASES)].map(({ 0: found, index }) => {
+    const phrase = found.replace(/[ \u200b]+$/, '')
+    if (!phrase) return null
+    const stars = text.slice(0, index).split('*').length - 1
+    return (
+      <Fragment key={index}>
+        <span className={phrase.length > 12 ? css.long : css.keep}>
+          {phrase
+            .split('*')
+            .map((piece, i) =>
+              (stars + i) % 2 ? <strong key={i}>{piece}</strong> : piece
+            )}
+        </span>
+        {found.endsWith(' ') ? ' ' : <wbr />}
+      </Fragment>
     )
+  })
 
 function Words({ work }: { readonly work: Work }) {
   const { do: lines, table, care, note } = work
@@ -124,6 +144,14 @@ export function HeadRecorder() {
           <span>←</span>
           <span>返回</span>
         </BackButton>
+        <nav className={css.jumpNav} aria-label="章节跳转">
+          <a href="#parts">物料</a>
+          <a href="#before">准备</a>
+          <a href="#step-1">29 步装配</a>
+          <a href="#firmware">写固件</a>
+          <a href="#mobile-app">手机 App</a>
+          <a href="#verify">联机验收</a>
+        </nav>
         <ThemeToggle />
       </header>
 
@@ -147,35 +175,56 @@ export function HeadRecorder() {
                 <wbr />
                 录下双手干活的画面。
               </p>
+              <p className={css.note}>
+                DS52M56 完整版：含三维硬件装配、一键写固件、Android / iPhone
+                App 与蓝牙 Wi-Fi 端到端验收。
+              </p>
             </Stagger>
           </div>
           {TOUR.map(({ title, text, note }) => (
             <div key={title} className={css.beat} data-beat="">
               <div>
                 <h2>{title}</h2>
-                <p>{text}</p>
-                {note && <p className={css.note}>{note}</p>}
+                <p>{rich(text)}</p>
+                {note && <p className={css.note}>{rich(note)}</p>}
               </div>
             </div>
           ))}
         </div>
       </section>
 
-      <section className={css.list}>
+      <section className={css.overviewBand}>
+        <div className={css.softHeader}>
+          <h2>整机怎么一起工作</h2>
+          <p>
+            前面四个摄像头通过一根 505&nbsp;mm USB-C 线接到后脑的单板电脑，充电宝负责供电；手机只用蓝牙发启停指令，用记录仪自带的{' '}
+            5&nbsp;GHz Wi-Fi 看画面和拷视频。
+          </p>
+        </div>
+        <SystemFlow />
+      </section>
+
+      <section id="parts" className={css.list}>
         <div>
           <h2>物料清单</h2>
-          <p>{`一台 ${yuan(parts.total)}。`}</p>
+          <p>{`一台 ${yuan(parts.total)}（DS52M56 完整版）。`}</p>
           <p className={css.note}>
-            {`价格按实际用量计算，2026\u00a0年 12\u00a0月 23\u00a0日查到，不含运费。螺丝和耗材按整包卖，第一台共需 ${yuan(parts.first)}，运费约 ${yuan(parts.shipping[0])} 到 ${yuan(parts.shipping[1])}。`}
+            {rich(
+              `价格按实际用量计算，2026\u00a0年 12\u00a0月 26\u00a0日核对，不含运费。螺丝和耗材按整包卖，第一台共需 ${yuan(parts.first)}，运费约 ${yuan(parts.shipping[0])} 到 ${yuan(parts.shipping[1])}。`
+            )}
           </p>
           <p className={css.note}>
-            摄像头的价格是估计的，还没有问到。先只买一个摄像头和一个镜头，试过、量过，再买其余的。
+            {rich(
+              '摄像头（迪视安 DS52M56）、ZH 1.5\u00a0mm 端子线与四个打印外壳已经完全对齐，可以直接成套下单与制作。'
+            )}
           </p>
           <p className={css.note}>
             <a href={`${FILES}/shopping-list.csv`} download="采购清单.csv">
               完整清单
             </a>
-            里有每样东西的厂家全名、详细规格和搜索词。
+            {rich(
+              '里有厂家全名、详细规格和搜索词。松紧带、日字扣和海绵不指定批发店铺，用搜索词找零售店即可。'
+            )}
           </p>
         </div>
         <table>
@@ -216,7 +265,7 @@ export function HeadRecorder() {
         </table>
       </section>
 
-      <section className={css.before}>
+      <section id="before" className={css.before}>
         <h2>开始之前</h2>
         {BEFORE.map((work, i) => (
           <div key={work.title} className={css.pair}>
@@ -231,27 +280,29 @@ export function HeadRecorder() {
           <div className={css.words}>
             <h3>打印</h3>
             <p>
-              量过、试过以后再打印。
               <a
                 href={`${FILES}/drawings.zip`}
                 download="四鱼眼头戴记录仪_图纸.zip"
               >
                 图纸包
               </a>
-              里有 STL、STEP 和源文件。
+              里有 STL、STEP 和源文件，直接配套迪视安 DS52M56 摄像头。
             </p>
             <p>
-              四个零件都用 PETG，平的一面朝下，不用支撑。层高 0.2&nbsp;mm，墙 4
-              圈，填充 100%，一共约 {parts.print.hours} 小时。
+              {rich(
+                `自行打印用 PETG，平的一面朝下，不用支撑。层高 0.2\u00a0mm，墙 4\u00a0圈，填充 100%，一共约 ${parts.print.hours}\u00a0小时。`
+              )}
             </p>
             <p>
-              打好以后，每个 M3
-              螺丝孔试插一颗螺丝，每个螺母槽试放一个螺母。螺丝插不进，就手拿
-              3&nbsp;mm 钻头转着扩一下。
+              {rich(
+                '打好以后，每个 M3 螺丝孔试插一颗螺丝，每个螺母槽试放一个螺母。螺丝插不进，就手拿 3\u00a0mm 钻头转着扩一下。'
+              )}
             </p>
-            <p>固定电路板的小孔不要扩，扩大了螺丝就咬不住。</p>
+            <p>{rich('固定电路板的小孔不要扩，扩大了螺丝就咬不住。')}</p>
             <p className={css.note}>
-              要天天戴，改用 PA12 尼龙更结实，找打印店做一套估计 ¥340。
+              {rich(
+                '要天天戴，改用白色 PA12 尼龙更结实（托架和后底座染黑），找打印店做一套约 ¥186 到 ¥340。'
+              )}
             </p>
           </div>
           <table>
@@ -277,9 +328,13 @@ export function HeadRecorder() {
           <div className={css.words}>
             <h3>接线</h3>
             <p>
-              四个摄像头和指示灯都接到集线器小板，再用一根数据线接到后面的单板电脑。充电宝经转接板供电。
+              {rich(
+                '四个摄像头和指示灯都接到集线器小板，再用一根 505\u00a0mm 数据线接到后面的单板电脑。充电宝经转接板供电。'
+              )}
             </p>
-            <p>同名的焊在一起。买来的线颜色不统一，只认板子上印的字母。</p>
+            <p>
+              {rich('同名的焊在一起。买来的线颜色不统一，只认板子上印的字母。')}
+            </p>
           </div>
           <Wiring />
         </div>
@@ -310,9 +365,11 @@ export function HeadRecorder() {
                 {'，一共 29 步。'}
               </p>
               <p>
-                新装的零件是彩色的，螺丝和螺母是橙色的。左右都以佩戴者为准。
+                {rich(
+                  '新装的零件是彩色的，螺丝和螺母是橙色的。左右都以佩戴者为准。第 17 步插卡前，请先跳到下方完成写固件。'
+                )}
               </p>
-              <p className={css.note}>{`需要${TOOLS.join('、')}。`}</p>
+              <p className={css.note}>{rich(`需要${TOOLS.join('、')}。`)}</p>
             </div>
           </div>
           <ol>
@@ -329,8 +386,20 @@ export function HeadRecorder() {
                     <span className={css.number}>{i + 1}</span>
                     {work.title}
                   </h3>
-                  {work.need && <p className={css.need}>{work.need}</p>}
+                  {work.need && <p className={css.need}>{rich(work.need)}</p>}
                   <Words work={work} />
+                  {i === 16 && (
+                    <p className={css.inlineJump}>
+                      <a href="#firmware">→ 先跳去完成“写入系统与录像固件”</a>
+                    </p>
+                  )}
+                  {i === 27 && (
+                    <p className={css.inlineJump}>
+                      <a href="#mobile-app">
+                        → 接着装手机 App 并完成蓝牙 / Wi-Fi 联机验收
+                      </a>
+                    </p>
+                  )}
                 </div>
               </li>
             ))}
@@ -344,8 +413,13 @@ export function HeadRecorder() {
         </div>
       </section>
 
+      <SoftwareGuide />
+
       <footer className={css.foot}>
-        <p>目前只完成了设计和仿真，还没有打印和实测。</p>
+        <p>
+          DS52M56 完整版（2026 年 12 月 26 日更新）：固件与手机 App 已在仿真与虚拟
+          Linux 下验证，待真机首测。
+        </p>
         <a href="/writing/fisheye-head-recorder/licenses.txt">开源许可</a>
       </footer>
     </article>

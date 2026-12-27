@@ -7,7 +7,7 @@ import { HeadRecorder } from '@/components/fisheye-head-recorder/HeadRecorder'
 const path = '/writing/fisheye-head-recorder'
 const title = '四鱼眼头戴记录仪'
 const description =
-  '戴在头上，用四个鱼眼镜头录下双手干活的画面。三维模型、物料清单、接线图和 29 步装配。'
+  'DS52M56 完整版零基础指南：三维装配动画、物料清单、接线图、单板电脑固件一键安装、Android / iPhone App 配置与蓝牙 Wi-Fi 端到端验收。'
 const images = [
   { url: `${path}/preview.jpg`, width: 1200, height: 630, alt: title },
 ]
