@@ -59,6 +59,10 @@ const knotsOf = (section: HTMLElement): readonly number[] =>
     return [start, Math.max(start + 1, end)]
   })
 
+/** A jump across the page does not play all that lies between. The picture only comes in from one scene away */
+const near = (q: number, goal: number): number =>
+  Math.abs(goal - q) > 3 ? goal - Math.sign(goal - q) : q
+
 export const play = (
   tourSection: HTMLElement,
   buildSection: HTMLElement
@@ -105,7 +109,7 @@ export const play = (
         theatre.q = goal
         continue
       }
-      const last = theatre.q
+      const last = near(theatre.q, goal)
       const rest = goal - last
       theatre.q =
         calm || Math.abs(rest) < 0.0008

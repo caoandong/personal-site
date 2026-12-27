@@ -214,7 +214,7 @@ export const Wiring = () => (
       蓝线（CC）到 GND
     </text>
     <text x="394" y="440" textAnchor="end">
-      数据线 480 mm，走头带左侧
+      数据线 505 mm，走头带左侧
     </text>
 
     <rect x="240" y="476" width="232" height="176" rx="6" />
@@ -254,4 +254,187 @@ export const Wiring = () => (
     <path className={css.wire} d="M430 652V712" />
     <Middle at={[430, 736]}>WiFi 天线</Middle>
   </Figure>
+)
+
+/** whole-system architecture: cameras -> hub -> Cubie A7Z -> Bluetooth + 5 GHz Wi-Fi -> phone app */
+export const SystemFlow = () => (
+  <svg
+    className={css.wideDraw}
+    viewBox="0 0 780 250"
+    role="img"
+    aria-label="整机系统框图：四个 DS52M56 摄像头接集线器小板，经 505 mm 数据线连到单板电脑，充电宝供电，蓝牙控制、Wi-Fi 传画面到手机 App"
+  >
+    <rect className={css.solid} x="8" y="14" width="176" height="162" rx="8" />
+    <text x="96" y="42" textAnchor="middle" className={css.drawBold}>
+      前盒（额头）
+    </text>
+    <rect className={css.card} x="20" y="54" width="152" height="34" rx="4" />
+    <Middle at={[96, 77]}>4 × DS52M56</Middle>
+    <rect className={css.card} x="20" y="96" width="152" height="32" rx="4" />
+    <Middle at={[96, 118]}>FE1.1s 集线器</Middle>
+    <rect className={css.card} x="20" y="136" width="152" height="28" rx="4" />
+    <Middle at={[96, 156]}>5 V 白色 LED</Middle>
+
+    <path className={css.cable} d="M184 96H276" />
+    <Middle at={[230, 82]}>505 mm</Middle>
+    <Middle at={[230, 120]}>USB-C 线</Middle>
+
+    <rect className={css.solid} x="276" y="14" width="212" height="222" rx="8" />
+    <text x="382" y="42" textAnchor="middle" className={css.drawBold}>
+      后盒（后脑）
+    </text>
+    <rect className={css.card} x="296" y="54" width="178" height="48" rx="4" />
+    <Middle at={[385, 76]}>瑞莎 Cubie A7Z</Middle>
+    <text x="385" y="96" textAnchor="middle" className={css.drawMuted}>
+      Linux + recorder
+    </text>
+    <rect className={css.card} x="296" y="112" width="178" height="36" rx="4" />
+    <Middle at={[385, 136]}>128 GB microSD 卡</Middle>
+    <rect className={css.card} x="296" y="166" width="178" height="56" rx="4" />
+    <Middle at={[385, 190]}>奈特科尔 NB Air</Middle>
+    <text x="385" y="212" textAnchor="middle" className={css.drawMuted}>
+      4900 mAh 供电
+    </text>
+    <path className={css.wire} stroke={RED} d="M296 194H284V78H296" />
+
+    <path
+      className={css.wire}
+      stroke={BLUE}
+      strokeDasharray="6 4"
+      d="M488 76H600"
+    />
+    <Middle at={[544, 62]}>蓝牙 BLE</Middle>
+    <Middle at={[544, 98]}>配对 · 启停</Middle>
+
+    <path className={css.wire} stroke="#ff5a1f" d="M488 152H600" />
+    <Middle at={[544, 138]}>5 GHz Wi-Fi</Middle>
+    <Middle at={[544, 174]}>预览 · 传视频</Middle>
+
+    <rect
+      className={css.solid}
+      x="600"
+      y="34"
+      width="172"
+      height="170"
+      rx="14"
+    />
+    <rect className={css.card} x="612" y="48" width="148" height="142" rx="6" />
+    <text x="686" y="84" textAnchor="middle" className={css.drawBold}>
+      手机 App
+    </text>
+    <Middle at={[686, 114]}>Android 10+</Middle>
+    <Middle at={[686, 142]}>iPhone iOS 18+</Middle>
+    <text x="686" y="172" textAnchor="middle" className={css.drawMuted}>
+      四路预览与回放
+    </text>
+  </svg>
+)
+
+/** four-step firmware flashing & turnkey setup flow before step 17 */
+export const FirmwareFlow = () => (
+  <svg
+    className={css.wideDraw}
+    viewBox="0 0 780 194"
+    role="img"
+    aria-label="四步写卡与安装固件流程：写 Debian 系统卡、拷入安装包、运行一键脚本并扫描 4 路摄像头、安全关机回到第 17 步"
+  >
+    {(
+      [
+        [
+          8,
+          '第 A 步 · 写系统卡',
+          '读卡器插电脑',
+          'BalenaEtcher',
+          '写入瑞莎 Debian',
+          '128 GB microSD',
+        ],
+        [
+          206,
+          '第 B 步 · 拷安装包',
+          '插卡开机联网',
+          '拷入 recorder',
+          'head-ds52m56',
+          '与一键安装脚本',
+        ],
+        [
+          404,
+          '第 C 步 · 一键安装',
+          'setup-recorder',
+          '自动配热点蓝牙',
+          'recorder look',
+          '填入 4 路 USB 口',
+        ],
+        [
+          602,
+          '第 D 步 · 确认封盒',
+          '重启服务并验机',
+          'sudo poweroff',
+          '再回到第 17 步',
+          '装入后盒封盖',
+        ],
+      ] as const
+    ).map(([x, head, l1, l2, l3, l4], idx) => (
+      <g key={head}>
+        <rect
+          className={css.solid}
+          x={x}
+          y="14"
+          width={idx === 3 ? 170 : 172}
+          height="166"
+          rx="8"
+        />
+        <text
+          x={x + (idx === 3 ? 85 : 86)}
+          y="42"
+          textAnchor="middle"
+          className={css.drawBold}
+        >
+          {head}
+        </text>
+        <Middle at={[x + (idx === 3 ? 85 : 86), 76]}>{l1}</Middle>
+        <Middle at={[x + (idx === 3 ? 85 : 86), 104]}>{l2}</Middle>
+        <Middle at={[x + (idx === 3 ? 85 : 86), 132]}>{l3}</Middle>
+        <text
+          x={x + (idx === 3 ? 85 : 86)}
+          y="160"
+          textAnchor="middle"
+          className={css.drawMuted}
+        >
+          {l4}
+        </text>
+        {idx < 3 && (
+          <path
+            className={css.length}
+            d={`M${x + 172} 97H${x + 196}M${x + 190} 91L${x + 196} 97L${x + 190} 103`}
+          />
+        )}
+      </g>
+    ))}
+  </svg>
+)
+
+/** two ways to add a second phone */
+export const PairingFlow = () => (
+  <svg
+    className={css.wideDraw}
+    viewBox="0 0 780 184"
+    role="img"
+    aria-label="换新手机或连接第二台手机的两种方法：原手机点再连一台手机，或原手机不在身边时连续拔插充电宝两次"
+  >
+    <rect className={css.solid} x="8" y="14" width="370" height="156" rx="8" />
+    <text x="193" y="44" textAnchor="middle" className={css.drawBold}>
+      方法一 · 原手机在身边（推荐）
+    </text>
+    <Middle at={[193, 80]}>1. 打开已配对手机的 App</Middle>
+    <Middle at={[193, 110]}>2. 点底部“设备”→ 点记录仪</Middle>
+    <Middle at={[193, 140]}>3. 点“再连一台手机”→ 新手机连接</Middle>
+
+    <rect className={css.solid} x="402" y="14" width="370" height="156" rx="8" />
+    <text x="587" y="44" textAnchor="middle" className={css.drawBold}>
+      方法二 · 原手机不在身边
+    </text>
+    <Middle at={[587, 80]}>1. 新手机打开 App 点“同意并连接”</Middle>
+    <Middle at={[587, 110]}>2. 拔出充电宝再推入，等页面变化</Middle>
+    <Middle at={[587, 140]}>3. 看到提示后，再拔插充电宝一次</Middle>
+  </svg>
 )

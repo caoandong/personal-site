@@ -88,7 +88,9 @@
   white-space: nowrap;
 }
 
-.keep {
+/* a phrase, and one that is longer than the line of a phone */
+.keep,
+.long {
   white-space: nowrap;
 }
 
@@ -274,6 +276,8 @@
 
 .list,
 .before,
+.overviewBand,
+.softWrap,
 .foot {
   position: relative;
   z-index: 2;
@@ -426,6 +430,15 @@
     line-height: 1.8;
   }
 
+  /* goes to the next line as a whole, and breaks inside only if a whole line is too short for it */
+  .long {
+    display: inline-block;
+    max-width: 100%;
+    white-space: normal;
+    text-wrap: balance;
+    word-break: normal;
+  }
+
   .page h1 {
     font-size: 36px;
   }
@@ -530,5 +543,525 @@
 
   .list tfoot th {
     grid-column: 1 / 3;
+  }
+}
+
+/* chapter jump bar */
+
+.jumpNav {
+  display: flex;
+  gap: 20px;
+  align-items: center;
+  font-size: 0.78em;
+  color: var(--grey-1);
+}
+
+.jumpNav a {
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.jumpNav a:hover {
+  color: var(--heading);
+}
+
+.inlineJump {
+  margin-top: 1em;
+  font-size: 0.88em;
+}
+
+/* system overview & software/firmware/app guide */
+
+.overviewBand {
+  padding: 10vh var(--edge) 6vh;
+}
+
+.softWrap {
+  padding: 6vh var(--edge) 16vh;
+}
+
+.softSection {
+  scroll-margin-top: calc(var(--bar) + 24px);
+  padding-top: 12vh;
+  border-top: 1px solid var(--stroke);
+}
+
+.softSection:first-child {
+  padding-top: 8vh;
+}
+
+.softHeader {
+  max-width: 38em;
+  margin-bottom: 40px;
+}
+
+.wideDraw {
+  display: block;
+  width: 100%;
+  max-width: 860px;
+  height: auto;
+  margin: 0 auto 48px;
+  overflow: visible;
+  fill: none;
+  stroke: var(--grey-2);
+  stroke-width: 1.25;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.wideDraw text {
+  font-size: 16px;
+  fill: var(--body);
+  stroke: none;
+}
+
+.wideDraw .solid {
+  fill: var(--stroke);
+}
+
+.wideDraw .card {
+  fill: var(--background);
+  stroke: var(--grey-2);
+}
+
+.wideDraw .drawBold {
+  font-weight: 500;
+  fill: var(--heading);
+}
+
+.wideDraw .drawMuted {
+  fill: var(--grey-1);
+}
+
+.wideDraw .wire {
+  stroke-width: 2.5;
+}
+
+.wideDraw .cable {
+  stroke: var(--heading);
+  stroke-width: 5;
+}
+
+.wideDraw .length {
+  stroke: #ff5a1f;
+  stroke-width: 2;
+}
+
+.softGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 28px;
+  margin-bottom: 32px;
+}
+
+.softCard {
+  padding: 26px 28px;
+  border: 1px solid var(--stroke);
+  border-radius: 10px;
+}
+
+.softCard h3 {
+  font-size: clamp(20px, 1.5vw, 23px);
+  margin: 6px 0 14px;
+}
+
+.softCard code,
+.tabPanel code,
+.devBody code,
+.faqItem code {
+  padding: 1px 6px;
+  border-radius: 4px;
+  background: var(--stroke);
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.84em;
+  word-break: break-word;
+}
+
+.stepTag {
+  display: inline-block;
+  font-size: 0.76em;
+  letter-spacing: 0.04em;
+  color: var(--grey-1);
+}
+
+.numList {
+  padding-left: 1.3em;
+  display: grid;
+  gap: 10px;
+}
+
+.cmdBox {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  margin: 14px 0;
+  padding: 12px 14px;
+  border: 1px solid var(--stroke);
+  border-radius: 8px;
+  background: color-mix(in srgb, var(--stroke) 38%, var(--background));
+}
+
+.cmdPre {
+  margin: 0;
+  overflow-x: auto;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.78em;
+  line-height: 1.55;
+  color: var(--heading);
+}
+
+.cmdPre code {
+  padding: 0;
+  background: transparent;
+  font-size: inherit;
+}
+
+.copyBtn {
+  flex-shrink: 0;
+  padding: 4px 10px;
+  border: 1px solid var(--grey-2);
+  border-radius: 6px;
+  background: var(--background);
+  color: var(--heading);
+  font-size: 0.74em;
+  cursor: pointer;
+}
+
+.copyBtn:hover {
+  border-color: var(--heading);
+}
+
+.devDetails {
+  margin-top: 24px;
+  padding: 16px 20px;
+  border: 1px solid var(--stroke);
+  border-radius: 8px;
+}
+
+.devDetails summary {
+  cursor: pointer;
+  font-size: 0.9em;
+  color: var(--grey-1);
+}
+
+.devDetails[open] summary {
+  color: var(--heading);
+  margin-bottom: 12px;
+}
+
+.devBody p + p {
+  margin-top: 10px;
+}
+
+/* Android / iOS tabs */
+
+.tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 20px;
+}
+
+.tab {
+  padding: 9px 18px;
+  border: 1px solid var(--stroke);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--grey-1);
+  font-size: 0.86em;
+  cursor: pointer;
+}
+
+.tabActive {
+  border-color: var(--heading);
+  background: var(--heading);
+  color: var(--background);
+}
+
+.tabPanel {
+  padding: 24px 28px;
+  border: 1px solid var(--stroke);
+  border-radius: 10px;
+  margin-bottom: 48px;
+}
+
+/* interactive phone screen walkthrough */
+
+.simWrap {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 290px;
+  gap: 40px;
+  align-items: center;
+  padding: 32px;
+  border: 1px solid var(--stroke);
+  border-radius: 12px;
+}
+
+.simSteps {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 18px 0 22px;
+}
+
+.simStepBtn {
+  padding: 7px 13px;
+  border: 1px solid var(--stroke);
+  border-radius: 8px;
+  background: transparent;
+  color: var(--grey-1);
+  font-size: 0.8em;
+  cursor: pointer;
+}
+
+.simStepActive {
+  border-color: var(--heading);
+  color: var(--heading);
+  background: color-mix(in srgb, var(--stroke) 55%, var(--background));
+}
+
+.simExplain p + p {
+  margin-top: 10px;
+}
+
+.phoneMock {
+  width: 270px;
+  justify-self: center;
+  padding: 12px;
+  border: 2px solid var(--grey-2);
+  border-radius: 30px;
+  background: var(--background);
+}
+
+.phoneNotch {
+  width: 72px;
+  height: 6px;
+  margin: 2px auto 12px;
+  border-radius: 99px;
+  background: var(--stroke);
+}
+
+.phoneScreen {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-height: 360px;
+  padding: 14px;
+  border: 1px solid var(--stroke);
+  border-radius: 20px;
+}
+
+.phoneStatus {
+  display: flex;
+  justify-content: space-between;
+  font-size: 12px;
+  color: var(--grey-1);
+}
+
+.phoneMain {
+  text-align: center;
+  margin: 18px 0;
+}
+
+.phoneMain h4 {
+  font-size: 18px;
+  font-weight: 500;
+  color: var(--heading);
+  margin-bottom: 6px;
+}
+
+.phoneMain p {
+  font-size: 13px;
+  color: var(--grey-1);
+  line-height: 1.5;
+}
+
+.lensGrid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  margin-top: 14px;
+}
+
+.lensGrid span {
+  padding: 18px 6px;
+  border-radius: 6px;
+  background: var(--stroke);
+  font-size: 13px;
+  color: var(--heading);
+}
+
+.clipCard {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 16px;
+  padding: 12px;
+  border-radius: 8px;
+  background: var(--stroke);
+  font-size: 13px;
+  color: var(--heading);
+}
+
+.clipBadge {
+  padding: 2px 8px;
+  border-radius: 99px;
+  background: #2f7fe0;
+  color: #fff;
+  font-size: 11px;
+}
+
+.phoneAction {
+  padding: 10px 14px;
+  border-radius: 999px;
+  text-align: center;
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.actBlue {
+  background: #2f7fe0;
+  color: #fff;
+}
+
+.actRed {
+  background: #d0342c;
+  color: #fff;
+}
+
+.actStop {
+  background: #1a1a1a;
+  color: #fff;
+  border: 1px solid var(--grey-2);
+}
+
+.actNeutral {
+  background: var(--stroke);
+  color: var(--heading);
+}
+
+/* interactive verification checklist & troubleshooting */
+
+.checkHeader {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+  margin: 36px 0 20px;
+}
+
+.progressPill {
+  padding: 6px 14px;
+  border: 1px solid var(--heading);
+  border-radius: 999px;
+  font-size: 0.84em;
+  color: var(--heading);
+  font-variant-numeric: tabular-nums;
+}
+
+.checkList {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+  margin: 0 0 56px;
+  padding: 0;
+}
+
+.checkItem {
+  border: 1px solid var(--stroke);
+  border-radius: 10px;
+  transition: border-color 0.2s, opacity 0.2s;
+}
+
+.checkDone {
+  border-color: var(--grey-1);
+  opacity: 0.72;
+}
+
+.checkLabel {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 16px 18px;
+  cursor: pointer;
+}
+
+.checkLabel input {
+  margin-top: 6px;
+  width: 18px;
+  height: 18px;
+  accent-color: var(--heading);
+  flex-shrink: 0;
+}
+
+.checkBody {
+  display: grid;
+  gap: 4px;
+}
+
+.checkTitle {
+  font-weight: 500;
+  color: var(--heading);
+}
+
+.checkMeta,
+.checkPass {
+  font-size: 0.82em;
+  line-height: 1.55;
+  color: var(--grey-1);
+}
+
+.checkPass {
+  color: var(--body);
+}
+
+.faqWrap {
+  display: grid;
+  gap: 10px;
+}
+
+.faqWrap h3 {
+  margin-bottom: 8px;
+}
+
+.faqItem {
+  border: 1px solid var(--stroke);
+  border-radius: 8px;
+  padding: 14px 18px;
+}
+
+.faqItem summary {
+  cursor: pointer;
+  font-weight: 500;
+  color: var(--heading);
+}
+
+.faqItem p {
+  margin-top: 10px;
+  font-size: 0.9em;
+  color: var(--body);
+}
+
+@media (max-width: 899px) {
+  .jumpNav {
+    display: none;
+  }
+
+  .softGrid,
+  .simWrap,
+  .checkList {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .simWrap {
+    padding: 20px;
+  }
+
+  .softCard,
+  .tabPanel {
+    padding: 20px;
   }
 }
