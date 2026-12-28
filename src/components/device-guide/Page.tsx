@@ -6,10 +6,13 @@ import css from './page.module.css'
 /** The frame of a page about one device: bar with back and light or dark, sizes of the type, foot */
 export function Page({
   licenses,
+  bar,
   children,
 }: {
   /** address of the texts of the licences */
   licenses: string
+  /** what else stands in the bar */
+  bar?: ReactNode
   children: ReactNode
 }) {
   return (
@@ -19,6 +22,7 @@ export function Page({
           <span>←</span>
           <span>返回</span>
         </BackButton>
+        {bar}
         <ThemeToggle />
       </header>
       {children}
