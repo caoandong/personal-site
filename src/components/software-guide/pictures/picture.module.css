@@ -1,0 +1,116 @@
+.figure {
+  position: relative;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  color: #1c1c1e;
+  background: #e6e3dd;
+  border-radius: 18px;
+}
+:global(.dark) .figure {
+  color: #ececec;
+  background: #1d1d1f;
+}
+.scene {
+  display: block;
+  width: 100%;
+  height: 100%;
+  font-family:
+    -apple-system, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei UI',
+    'Microsoft YaHei', 'Noto Sans SC', sans-serif;
+  user-select: none;
+}
+.mono {
+  font-family:
+    ui-monospace, Menlo, Consolas, 'PingFang SC', 'Microsoft YaHei', monospace;
+  white-space: pre;
+}
+.out {
+  color: inherit;
+}
+.window {
+  filter: drop-shadow(0 10px 22px rgb(0 0 0 / 0.2));
+}
+.near {
+  filter: drop-shadow(0 3px 7px rgb(0 0 0 / 0.16));
+}
+
+/* The parts of a picture come one after the other. Before, and without motion, it looks as it does at the end. */
+.pop,
+.ring,
+.press {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .figure[data-play='wait'] :is(.late, .pop, .ring, .arrow, .glide) {
+    opacity: 0;
+  }
+  .figure[data-play='go'] .late {
+    animation: late 0.5s var(--at, 0ms) both ease-out;
+  }
+  .figure[data-play='go'] .pop {
+    animation: pop 0.42s var(--at, 0ms) both cubic-bezier(0.2, 1.5, 0.5, 1);
+  }
+  .figure[data-play='go'] .ring {
+    animation: ring 0.5s var(--at, 0ms) both ease-out;
+  }
+  .figure[data-play='go'] .glide {
+    animation: glide 0.8s var(--at, 0ms) both cubic-bezier(0.3, 0, 0.1, 1);
+  }
+  .figure[data-play='go'] .arrow {
+    animation: late 0.3s var(--at, 0ms) both;
+  }
+  .figure[data-play='go'] .arrow path:first-child {
+    stroke-dasharray: 1.02;
+    animation: draw 0.6s var(--at, 0ms) both ease-in-out;
+  }
+  /* the tip waits until the line is there */
+  .figure[data-play='go'] .arrow path:last-child {
+    animation: late 0.15s calc(var(--at, 0ms) + 450ms) both;
+  }
+  .figure[data-play='go'] .press {
+    animation: press 0.9s 0.3s 2;
+  }
+  .figure[data-play='go'] .glow {
+    animation: late 1.2s 0.2s both;
+  }
+}
+@keyframes late {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes pop {
+  from {
+    opacity: 0;
+    transform: scale(0.5);
+  }
+}
+@keyframes ring {
+  from {
+    opacity: 0;
+    transform: scale(1.12);
+  }
+}
+@keyframes glide {
+  from {
+    opacity: 0;
+    transform: translate(90px, 80px);
+  }
+  30% {
+    opacity: 1;
+  }
+}
+@keyframes draw {
+  from {
+    stroke-dashoffset: 1.02;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+@keyframes press {
+  50% {
+    opacity: 0.25;
+  }
+}

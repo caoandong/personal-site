@@ -1,25 +1,42 @@
 import { Stagger } from '@/components/AnimateIn'
 import { Chapters } from '@/components/device-guide/Chapters'
 import { Contents } from '@/components/device-guide/Contents'
-import data from '@/components/device-guide/data/recorder.json'
 import { download } from '@/components/device-guide/download'
-import { byTitle, divide, type Guide } from '@/components/device-guide/guide'
+import { byTitle, divide } from '@/components/device-guide/guide'
 import { Note, Page } from '@/components/device-guide/Page'
 import { Beat, Stage, Steps } from '@/components/device-guide/Stage'
+import { chapterOf } from '@/components/software-guide/guide'
+import {
+  ChapterView,
+  SoftwareOpening,
+  SoftwareStart,
+} from '@/components/software-guide/SoftwareGuide'
+import { Bar } from './Bar'
 import { TOUR } from './copy'
+import { guide } from './guide'
 import { Model } from './Model'
 import { STEPS } from './steps'
 import night from './still-dark.webp'
 import day from './still.webp'
 
-const guide: Guide = data
 const { before, assembly, after } = divide(guide)
+const [first, ...prepare] = before
+/** what somebody needs every day, and after it what to look up */
+const daily = after.findIndex(({ id }) => id === 'data') + 1
+
+/** chapters of small steps with a picture each, for the contents */
+const drawn = (letters: string) =>
+  [...letters].map(chapterOf).map(({ id, letter, title }) => ({
+    id,
+    title: `${letter} ${title}`,
+  }))
+
 if (byTitle(guide, STEPS).some((motion, i) => motion !== i))
   throw new Error(`${guide.title}: the steps have changed their order`)
 
 export function HeadRecorder() {
   return (
-    <Page licenses="/writing/fisheye-head-recorder/licenses.txt">
+    <Page licenses="/writing/fisheye-head-recorder/licenses.txt" bar={<Bar />}>
       <Stage
         name="tour"
         label="头戴记录仪的三维模型，可以拖动旋转"
@@ -33,6 +50,7 @@ export function HeadRecorder() {
               头戴记录仪
             </h1>
             <p>戴在头上，用四个鱼眼镜头录下双手干活的画面。</p>
+            <SoftwareOpening />
             <Note>{guide.state.join('')}</Note>
           </Stagger>
         </Beat>
@@ -46,7 +64,18 @@ export function HeadRecorder() {
       </Stage>
 
       <Contents
-        chapters={guide.chapters}
+        chapters={[
+          first,
+          { id: 'software', title: '先装软件' },
+          ...drawn('ABCDE'),
+          ...prepare,
+          ...assembly,
+          ...drawn('F'),
+          ...after.slice(0, daily),
+          ...drawn('G'),
+          ...after.slice(daily),
+          ...drawn('H'),
+        ]}
         pdf={download('/writing/fisheye-head-recorder/guide.pdf')}
         more={[
           {
@@ -61,7 +90,14 @@ export function HeadRecorder() {
           },
         ]}
       />
-      <Chapters chapters={before} />
+      <Chapters chapters={[first]} />
+
+      <SoftwareStart />
+      {[...'ABCDE'].map((letter) => (
+        <ChapterView key={letter} letter={letter} />
+      ))}
+
+      <Chapters chapters={prepare} />
 
       <Stage name="assembly" label="组装动画，可以拖动旋转">
         <Beat>
@@ -71,12 +107,16 @@ export function HeadRecorder() {
         <Steps chapters={assembly} steps={guide.steps} />
         <Beat>
           <h2>装好了</h2>
-          <p>接着连手机，录一分钟试试。</p>
+          <p>接着验收：开机，看画面，录一分钟。</p>
           <Note>它不防水。从 1.2 m 高摔到硬地上，前盒很可能会坏。</Note>
         </Beat>
       </Stage>
 
-      <Chapters chapters={after} />
+      <ChapterView letter="F" />
+      <Chapters chapters={after.slice(0, daily)} />
+      <ChapterView letter="G" />
+      <Chapters chapters={after.slice(daily)} />
+      <ChapterView letter="H" />
       <Model />
     </Page>
   )
