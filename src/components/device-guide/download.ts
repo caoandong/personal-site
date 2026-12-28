@@ -1,11 +1,8 @@
-import { statSync } from 'node:fs'
-import { join } from 'node:path'
 import type { Download } from './Contents'
+import SIZES from './data/files.json'
 
-/** Looks up the size of a file of public/ while the page is built. Only for server components */
-export const download = (href: string): Download => ({
+/** A file of public/ to download. Its size comes with the texts, so that a page doesn't have to read files */
+export const download = (href: keyof typeof SIZES): Download => ({
   href,
-  size: statSync(join(process.cwd(), 'public', href), {
-    throwIfNoEntry: false,
-  })?.size,
+  size: SIZES[href],
 })

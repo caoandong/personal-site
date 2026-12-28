@@ -106,11 +106,11 @@ export function HandGripper() {
             key={tool}
             of={tool}
             chapters={GUIDES[tool].chapters}
-            pdf={download(`${FILES}/${tool}.pdf`)}
+            pdf={download(`${FILES}/${tool}.pdf` as const)}
             more={[
               {
                 label: '零件清单（表格）',
-                file: download(`${FILES}/${tool}-parts.csv`),
+                file: download(`${FILES}/${tool}-parts.csv` as const),
               },
             ]}
           />
