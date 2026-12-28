@@ -25,6 +25,8 @@ export interface Body {
   readonly pale: (amount: number) => void
   /** 1: orange, for screws and nuts that are easy to miss */
   readonly mark: (amount: number) => void
+  /** For wires that hold a part which still moves. 0: as they lie in the finished device. Up to 1: the other shapes that the 3D file has for them, one after the other */
+  readonly bend: (amount: number) => void
 }
 
 export interface Kit {
@@ -65,6 +67,8 @@ const pointsOf = (group: Group): number[] => {
 const makeBody = (node: Object3D, page: Page): Body => {
   const own: Own = { pale: { value: 0 }, mark: { value: 0 } }
   const materials: Material[] = []
+  /** how much of every other shape there is */
+  const shapes: number[][] = []
   const keep = <M extends Material>(material: M): M => {
     materials.push(material)
     return material
@@ -92,6 +96,7 @@ const makeBody = (node: Object3D, page: Page): Body => {
         )
       )
       item.castShadow = item.receiveShadow = true
+      if (item.morphTargetInfluences) shapes.push(item.morphTargetInfluences)
     }
   })
   const group = new Group().add(copy)
@@ -118,6 +123,12 @@ const makeBody = (node: Object3D, page: Page): Body => {
     },
     mark: (amount) => {
       own.mark.value = amount
+    },
+    bend: (amount) => {
+      for (const shares of shapes)
+        shares.forEach((_, i) => {
+          shares[i] = Math.max(0, 1 - Math.abs(amount * shares.length - 1 - i))
+        })
     },
   }
 }

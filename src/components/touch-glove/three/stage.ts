@@ -3,7 +3,10 @@ import {
   Group,
   MathUtils,
   Matrix4,
+  Mesh,
+  MeshStandardMaterial,
   NeutralToneMapping,
+  type Object3D,
   PCFShadowMap,
   PerspectiveCamera,
   PMREMGenerator,
@@ -96,6 +99,8 @@ export interface Stage {
   readonly frame: (area: Area) => void
   readonly resize: () => void
   readonly draw: () => void
+  /** the graphics card learns how to draw something before it is seen for the first time */
+  readonly prepare: (part: Object3D) => void
   readonly night: (on: boolean) => void
   readonly stop: () => void
 }
@@ -124,7 +129,7 @@ export const makeStage = (place: HTMLElement, wake: () => void): Stage => {
   key.castShadow = true
   key.shadow.mapSize.set(2048, 2048)
   key.shadow.radius = 5
-  key.shadow.bias = -0.0004
+  key.shadow.bias = -0.0009
   scene.add(key, key.target)
 
   const holder = new Group()
@@ -265,6 +270,15 @@ export const makeStage = (place: HTMLElement, wake: () => void): Stage => {
     },
     resize,
     draw,
+    prepare: (part) => {
+      renderer.compile(part, camera, scene)
+      part.traverse((item) => {
+        if (!(item instanceof Mesh)) return
+        const { material } = item
+        if (material instanceof MeshStandardMaterial && material.map)
+          renderer.initTexture(material.map)
+      })
+    },
     night: (on) => {
       scene.environmentIntensity = on ? 0.56 : 0.62
       key.intensity = on ? 1.25 : 1.55

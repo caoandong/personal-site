@@ -7,7 +7,7 @@ import { TouchGlove } from '@/components/touch-glove/TouchGlove'
 const path = '/writing/touch-glove'
 const title = '触觉手套'
 const description =
-  '记录手碰到了哪里，用了多大的力。三维模型、物料清单和装配步骤。'
+  '戴在手上，记录手碰到了哪里，压得多重。零件清单、焊接、装配步骤、测试和日常使用。'
 const images = [
   { url: `${path}/preview.jpg`, width: 1200, height: 630, alt: title },
 ]

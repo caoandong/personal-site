@@ -1,70 +1,192 @@
 import { Vector3 } from 'three'
-import type { Kit } from './kit'
-import { moverOf, pose, type Mover } from './linkage'
+import type { Stand } from './acts'
+import { blend } from './blend'
+import { clamp, mix, smooth, span } from './ease'
+import type { Rig, Turn } from './rig'
+import { between, type Stage, type View } from './stage'
 
-/** A story is a row of scenes. Scene i plays while q runs from 2i to 2i + 1, and turns into the next one until 2i + 2. */
-export interface Story {
-  readonly scenes: number
-  /** puts everything where it belongs. True: the picture keeps moving on its own */
-  readonly show: (q: number, seconds: number) => boolean
+/** How everything stands and looks at one moment. All by the names of the parts */
+export interface State {
+  readonly stand: Stand
+  /** how far a part is from its place */
+  readonly off?: (name: string) => Vector3 | undefined
+  readonly turned?: (name: string) => Turn | undefined
+  /** how much of a part is seen */
+  readonly alpha: (name: string) => number
+  /** 0: its own colour, 1: paler */
+  readonly pale?: (name: string) => number
+  /** 1: orange */
+  readonly mark?: (name: string) => number
 }
 
-/** progress inside scene i */
-export const playing = (q: number, i: number): number =>
-  Math.min(1, Math.max(0, q - 2 * i))
+/** What is seen while one text stands beside the picture */
+export interface Scene {
+  /** p: how far it has gone, 0 to 1. What moves by itself moves by `seconds`, and only as far as `share` says: it comes and goes with its scene */
+  readonly state: (p: number, seconds: number, share: number) => State
+  /** from where it is seen. Without it nothing is there to see */
+  readonly look?: () => View
+  /** something moves by itself */
+  readonly live?: boolean
+  /** these don't travel here from the scene before: they vanish there and appear here */
+  readonly fresh?: (name: string) => boolean
+}
 
-/** the scene that q lies in and how far it has turned into the next one */
-export const place = (
+/** A row of scenes. Scene i plays while q runs from 2i to 2i + 1, and turns into the next one until 2i + 2 */
+export interface Story {
+  /** puts everything where it is at q. True: the picture goes on moving by itself */
+  readonly show: (q: number, seconds: number) => boolean
+  /** works out from where every scene is seen, one after another. Each takes a moment */
+  readonly views: Iterable<View | undefined>
+}
+
+/** nothing to see: a drawing stands in the place of the model */
+export const BLANK: Scene = { state: () => ({ stand: {}, alpha: () => 0 }) }
+
+/** the scene that q lies in, how far it has played, and how far it has turned into the next one */
+export const at = (
   q: number,
   scenes: number
-): { readonly scene: number; readonly next: number; readonly pass: number } => {
-  const scene = Math.min(scenes - 1, Math.max(0, Math.floor(q / 2)))
-  const next = Math.min(scenes - 1, scene + 1)
+): {
+  readonly scene: number
+  readonly p: number
+  readonly pass: number
+} => {
+  const scene = clamp(Math.floor(q / 2), 0, scenes - 1)
+  const on = q - 2 * scene
   return {
     scene,
-    next,
-    pass: next === scene ? 0 : Math.min(1, Math.max(0, q - 2 * scene - 1)),
+    p: clamp(on),
+    pass: scene === scenes - 1 ? 0 : clamp(on - 1),
   }
 }
 
-/** writes into `out` how far a part is moved away from its place */
-export type Move3 = (name: string, out: Vector3) => Vector3
+/** the wires of the joint boards leave the camera box in one step to the front and in the next one to the sides */
+const ON_WIRES = /^(inner_|joint_[ab]$|lead_plug_)/
 
-/** all points of some parts (x, y, z, x, ...) with the jaws at the given opening */
-export const pointsOf = (
-  kit: Kit,
-  list: readonly string[],
-  open: number,
-  move?: Move3
-): number[] => {
-  const now = pose(kit.tool, open)
-  const by = new Vector3()
-  const point = new Vector3()
-  return list.flatMap((name) => {
-    const points = kit.parts.get(name)?.points ?? []
-    const mover = moverOf(name)
-    const out: number[] = []
-    move?.(name, by)
-    for (let i = 0; i < points.length; i += 3) {
-      point.set(points[i] ?? 0, points[i + 1] ?? 0, points[i + 2] ?? 0)
-      if (mover) point.applyMatrix4(now[mover])
-      point.add(by).toArray(out, i)
-    }
-    return out
-  })
+/** how a part looks: how much of it is seen, how much paler it is, how much orange */
+interface Seen {
+  readonly alpha: number
+  readonly pale: number
+  readonly mark: number
 }
+const lookIn = ({ alpha, pale, mark }: State, name: string): Seen => ({
+  alpha: alpha(name),
+  pale: pale?.(name) ?? 0,
+  mark: mark?.(name) ?? 0,
+})
+/** which of two scenes puts a part in its place while one turns into the other */
+type Whose = 'here' | 'there' | 'both'
 
-/** moves lever, crank, links and jaws. Displacements of single parts come on top, see the callers */
-export const setOpening = (
-  kit: Kit,
-  open: number
-): ((name: string) => void) => {
-  const now = pose(kit.tool, open)
-  return (name) => {
-    const part = kit.parts.get(name)
-    const mover: Mover | undefined = moverOf(name)
-    if (!part) return
-    if (mover) part.group.matrix.copy(now[mover])
-    else part.group.matrix.identity()
+/** Everything at q: puts the parts in their places and says how they look */
+export const pose = (
+  rig: Rig,
+  scenes: readonly Scene[],
+  q: number,
+  seconds = 0
+): ReadonlyMap<string, Seen> => {
+  const { scene, p, pass } = at(q, scenes.length)
+  const there = pass > 0 ? scenes[scene + 1] : undefined
+  const s = smooth(pass)
+  const a = scenes[scene].state(p, seconds, 1 - s)
+  const b = there?.state(0, seconds, s)
+  if (!there || !b) {
+    const looks = new Map(rig.names.map((name) => [name, lookIn(a, name)]))
+    rig.arrange(a.stand, a.off, a.turned, (name) => {
+      const look = looks.get(name)
+      return !!look && look.alpha > 0
+    })
+    return looks
+  }
+
+  const [out, next] = [a.stand.lie?.through, b.stand.lie?.through]
+  const turnsOver = !!out && !!next && out !== next
+  const all = new Map(
+    rig.names.map((name): readonly [string, Seen & { whose: Whose }] => {
+      const [now, then] = [lookIn(a, name), lookIn(b, name)]
+      const stays = now.alpha > 0 && then.alpha > 0
+      const jumps = there.fresh?.(name) || (turnsOver && ON_WIRES.test(name))
+      if (stays && !jumps)
+        return [
+          name,
+          {
+            whose: 'both',
+            alpha: mix(now.alpha, then.alpha, s),
+            pale: mix(now.pale, then.pale, s),
+            mark: mix(now.mark, then.mark, s),
+          },
+        ]
+      // it vanishes where it is, or appears where it will be
+      const old = stays ? s < 0.5 : now.alpha > 0
+      const look = old ? now : then
+      const seen = smooth(old ? 1 - span(s, 0, 0.5) : span(s, 0.5, 1))
+      return [
+        name,
+        { ...look, alpha: look.alpha * seen, whose: old ? 'here' : 'there' },
+      ]
+    })
+  )
+  const put = (whose: Whose, { stand, off, turned }: Omit<State, 'alpha'>) => {
+    const mine = (name: string): boolean => {
+      const part = all.get(name)
+      return part?.whose === whose && part.alpha > 0
+    }
+    if (rig.names.some(mine)) rig.arrange(stand, off, turned, mine)
+  }
+  put('here', a)
+  put('there', b)
+  put('both', {
+    stand: blend(rig, a.stand, b.stand, s),
+    off: (name) => {
+      const [from, to] = [a.off?.(name), b.off?.(name)]
+      return from || to
+        ? new Vector3().lerpVectors(from ?? NOWHERE, to ?? NOWHERE, s)
+        : undefined
+    },
+  })
+  return all
+}
+const NOWHERE = new Vector3()
+
+/** Draws the scene at q */
+export const tell = (
+  rig: Rig,
+  stage: Stage,
+  scenes: readonly Scene[]
+): Story => {
+  const views = new Map<number, View | undefined>()
+  const viewOf = (i: number): View | undefined => {
+    if (!views.has(i)) views.set(i, scenes[i]?.look?.())
+    return views.get(i)
+  }
+  return {
+    show: (q, seconds) => {
+      const { scene, pass } = at(q, scenes.length)
+      const [from, to] = [
+        viewOf(scene),
+        pass > 0 ? viewOf(scene + 1) : undefined,
+      ]
+      const eye = from && to ? between(from, to, smooth(pass)) : (from ?? to)
+      if (eye) stage.look(eye)
+      for (const [name, { alpha, pale, mark }] of pose(
+        rig,
+        scenes,
+        q,
+        seconds
+      )) {
+        const look = rig.look(name)
+        look?.fade(alpha)
+        look?.pale(pale)
+        look?.mark(mark)
+      }
+      return (
+        (scenes[scene]?.live ?? false) ||
+        (pass > 0 && (scenes[scene + 1]?.live ?? false))
+      )
+    },
+    views: {
+      *[Symbol.iterator]() {
+        for (const i of scenes.keys()) yield viewOf(i)
+      },
+    },
   }
 }

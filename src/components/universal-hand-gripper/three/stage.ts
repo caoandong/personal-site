@@ -4,6 +4,7 @@ import {
   MathUtils,
   Matrix4,
   NeutralToneMapping,
+  type Object3D,
   PCFShadowMap,
   PerspectiveCamera,
   PMREMGenerator,
@@ -25,8 +26,10 @@ export interface View {
 }
 
 const FIELD = 22
+/** how far the camera is away, measured by half the size of what it sees. Nearly the same in every window, see draw */
+const FAR = 6.4
 
-/** Looks from the direction `from` with `up` at the top, so close that all points (x, y, z, x, ...) just fit. room > 1 leaves space.
+/** Looks from the direction `from` with `up` at the top, so close that all points (x, y, z, x, ...) just fit: what is nearer looks larger and needs more room. room > 1 leaves space.
  *  `beside`: other points that must stay inside to the left and right, but may leave the picture above and below */
 export const view = (
   from: Triple,
@@ -38,35 +41,63 @@ export const view = (
   const z = new Vector3(...from).normalize()
   const x = new Vector3(...up).cross(z).normalize()
   const y = z.clone().cross(x)
-  const low = [Infinity, Infinity, Infinity] as [number, number, number]
-  const high = [-Infinity, -Infinity, -Infinity] as [number, number, number]
-  const stretch = (
+  /** along x, y and z of the picture */
+  const seen = (list: readonly number[]): number[] =>
+    list.map((_, i) => {
+      const [a, b, c] = [0, 1, 2].map((k) => list[i - (i % 3) + k])
+      const axis = [x, y, z][i % 3]
+      return a * axis.x + b * axis.y + c * axis.z
+    })
+  const all = seen(points)
+  const wide = seen(beside)
+  /** smallest and largest value on one axis. shrink: how much larger something near looks, by its depth */
+  const range = (
     list: readonly number[],
-    axes: readonly (0 | 1 | 2)[]
-  ): void => {
+    axis: 0 | 1 | 2,
+    middle = 0,
+    far = Infinity,
+    depth = 0
+  ): readonly [number, number] => {
+    let [low, high] = [Infinity, -Infinity]
     for (let i = 0; i < list.length; i += 3) {
-      const [a, b, c] = [list[i] ?? 0, list[i + 1] ?? 0, list[i + 2] ?? 0]
-      for (const k of axes) {
-        const axis = [x, y, z][k] ?? x
-        const v = a * axis.x + b * axis.y + c * axis.z
-        low[k] = Math.min(low[k], v)
-        high[k] = Math.max(high[k], v)
-      }
+      const near = Math.max(0.1, 1 - (list[i + 2] - depth) / far)
+      const v = (list[i + axis] - middle) / near
+      low = Math.min(low, v)
+      high = Math.max(high, v)
     }
+    return [low, high]
   }
-  stretch(points, [0, 1, 2])
-  stretch(beside, [0])
-  const middle = (k: 0 | 1 | 2): number => (low[k] + high[k]) / 2
+  const half = ([low, high]: readonly [number, number]): number =>
+    (high - low) / 2
+  const mean = ([low, high]: readonly [number, number]): number =>
+    (high + low) / 2
+  const depth = mean(range(all, 2))
+  let [across, tall] = [half(range(all, 0)), half(range(all, 1))]
+  let [right, up_] = [mean(range(all, 0)), mean(range(all, 1))]
+  for (let i = 0; i < 10; i++) {
+    const far = FAR * Math.max(across, tall)
+    const flat = range(all, 0, right, far, depth)
+    const more = range(wide, 0, right, far, depth)
+    const sides = [
+      Math.min(flat[0], more[0]),
+      Math.max(flat[1], more[1]),
+    ] as const
+    const ends = range(all, 1, up_, far, depth)
+    right += mean(sides)
+    up_ += mean(ends)
+    across = half(sides)
+    tall = half(ends)
+  }
   return {
     turn: new Quaternion()
       .setFromRotationMatrix(new Matrix4().makeBasis(x, y, z))
       .invert(),
     centre: new Vector3()
-      .addScaledVector(x, middle(0))
-      .addScaledVector(y, middle(1))
-      .addScaledVector(z, middle(2)),
-    across: ((high[0] - low[0]) / 2) * room,
-    tall: ((high[1] - low[1]) / 2) * room,
+      .addScaledVector(x, right)
+      .addScaledVector(y, up_)
+      .addScaledVector(z, depth),
+    across: across * room,
+    tall: tall * room,
   }
 }
 
@@ -96,6 +127,8 @@ export interface Stage {
   readonly frame: (area: Area) => void
   readonly resize: () => void
   readonly draw: () => void
+  /** the graphics card learns how to draw something before it is seen for the first time */
+  readonly prepare: (part: Object3D) => void
   readonly night: (on: boolean) => void
   readonly stop: () => void
 }
@@ -170,7 +203,7 @@ export const makeStage = (place: HTMLElement, wake: () => void): Stage => {
     const far = high / (2 * scale * Math.tan(MathUtils.degToRad(FIELD / 2)))
     const size = Math.hypot(aim.across, aim.tall)
     camera.position.set(0, 0, far)
-    camera.near = Math.max(4, far - size * 5)
+    camera.near = Math.max(2, far - size * 5)
     camera.far = far + size * 6
     camera.setViewOffset(
       wide,
@@ -264,6 +297,9 @@ export const makeStage = (place: HTMLElement, wake: () => void): Stage => {
     },
     resize,
     draw,
+    prepare: (part) => {
+      renderer.compile(part, camera, scene)
+    },
     night: (on) => {
       scene.environmentIntensity = on ? 0.56 : 0.62
       key.intensity = on ? 1.25 : 1.55

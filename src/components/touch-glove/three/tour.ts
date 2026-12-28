@@ -1,167 +1,107 @@
-import { Matrix4, Quaternion, Vector3 } from 'three'
-import { ease } from './ease'
-import { SHELLS, type Kit, type Model } from './kit'
-import { drawingOf, STRIPS } from './sheet'
-import { view, type Stage, type Triple } from './stage'
-import {
-  cloudOf,
-  GONE,
-  HERE,
-  perform,
-  share,
-  stripCloud,
-  type Put,
-  type Scene,
-  type Story,
-} from './story'
-import { DONE } from './strip'
-import { makeBall, makeSample, tipOf } from './touch'
+import { ease, span } from './ease'
+import type { Kit } from './kit'
+import type { Model } from './model'
+import { SIDE } from './pad'
+import { GONE, HERE, type Id, type Put, type Scene, sight } from './story'
+import { makeBall, makeSample } from './touch'
 
-const vector = (v: readonly number[]): Vector3 =>
-  new Vector3(v[0] ?? 0, v[1] ?? 0, v[2] ?? 0)
+/** what the finished glove consists of. Everything else is only seen while something is being built */
+const WORN = new Set([
+  'glove',
+  'flex',
+  'ribbon',
+  'parts',
+  'joint',
+  'black',
+  'cover',
+  'cap',
+  'thread',
+  'hold',
+  'shield',
+  'sleeve',
+  'front',
+  'cable',
+  'plug',
+  'usb',
+  'strap',
+])
+/** the finished glove */
+export const finished = ({ kind }: Id): Put => (WORN.has(kind) ? HERE : GONE)
 
-const triple = (v: Vector3): Triple => [v.x, v.y, v.z]
+const isGlove = ({ kind }: Id): boolean => kind === 'glove'
+const PALM = [0.12, -0.22, -0.95] as const
+const BACK = [-0.35, -0.5, 0.9] as const
+const BACK_UP = [0, 1, 0.1] as const
 
-const BOARD = ['pcb', 'small', 'chips', 'sockets', 'module']
+/** the order in which the pads are named, from the thumb to the heel of the hand */
+export const allPads = (kit: Kit) =>
+  [...kit.strips.values()].flatMap(({ pads }) => pads)
 
-/** the finished glove, seen from five sides */
 export const tour = (
   kit: Kit,
-  stage: Stage,
   model: Model,
   calm: boolean
-): Story => {
+): readonly Scene[] => {
   const ball = makeBall(kit)
+  const sample = makeSample(model)
   kit.add('ball', ball.piece)
-  const sample = makeSample(model.masks.fingerFront)
   kit.add('sample', sample.piece)
+  const pads = allPads(kit)
+  const values = new Float32Array(SIDE * SIDE)
 
-  const drawing = drawingOf('index')
-  const [right, up, out] = [
-    vector(drawing.right),
-    vector(drawing.up),
-    vector(drawing.out),
-  ]
-  const tip = tipOf(kit, 'index')
-  /** the tip of the finger bends away from the hand a little more than its middle */
-  const middle = vector(
-    [0, 1, 2].map(
-      (axis) =>
-        tip.points.reduce((sum, v, i) => (i % 3 === axis ? sum + v : sum), 0) /
-        (tip.points.length / 3)
-    )
-  )
-
-  /** direction given in the frame of the fingertip: right, along the finger, outwards */
-  const seenFrom = (x: number, y: number, z: number): Triple =>
-    triple(
-      new Vector3()
-        .addScaledVector(right, x)
-        .addScaledVector(up, y)
-        .addScaledVector(out, z)
-    )
-  const lift = (amount: number): Vector3 => out.clone().multiplyScalar(amount)
-  const moved = (list: readonly number[], by: Vector3): number[] =>
-    list.map((v, i) => v + (triple(by)[i % 3] ?? 0))
-
-  const hand = [
-    ...cloudOf(kit, ['glove', 'glove_finger', 'base', 'lid']),
-    ...STRIPS.flatMap((name) => stripCloud(kit, name, DONE)),
-  ]
-
-  // the sample stands where the fingertip was
-  const frame = new Quaternion().setFromRotationMatrix(
-    new Matrix4().makeBasis(right, up, out)
-  )
-  const place = middle.clone().addScaledVector(out, 6)
-  const corners = sample.points.flatMap((_, i, all) =>
-    i % 3
-      ? []
-      : triple(
-          new Vector3(all[i] ?? 0, all[i + 1] ?? 0, all[i + 2] ?? 0)
-            .applyQuaternion(frame)
-            .add(place)
-        )
-  )
-
-  // the plug stays in the picture, the cable may leave it below
-  const plug = cloudOf(kit, ['cable']).filter(
-    (_, i, all) => (all[3 * Math.floor(i / 3) + 1] ?? 0) > -45
-  )
-
-  const extra = new Set(['ball', 'sample', 'mould', 'pits'])
-  const whole = (name: string): Put => (extra.has(name) ? GONE : HERE)
-
-  const FILM = 24
-  const COVER = 49
-  const tipScene: Scene = {
-    view: view(
-      seenFrom(0.66, -0.5, 0.72),
-      seenFrom(0, 1, 0.2),
-      [...tip.points, ...moved(tip.points, lift(COVER))],
-      1.12
-    ),
-    put: (name, p) => {
-      const open = ease(p, 0.05, 0.7)
-      return name === 'film_index'
-        ? { at: lift(FILM * open) }
-        : name === 'cover_index'
-          ? { at: lift(COVER * open) }
-          : /^index_|^flex_index|^glove_finger/.test(name)
-            ? HERE
-            : GONE
+  const rolling: Omit<Scene, 'look'> = {
+    put: (id) => (id.kind === 'ball' ? HERE : finished(id)),
+    live: (_, seconds, share) => {
+      ball.roll(calm ? 4.2 : seconds, share)
+      return !calm
     },
   }
-
-  const scenes: readonly Scene[] = [
-    {
-      view: view([0.16, -0.62, -0.8], [0, 0.4, -1], hand),
-      put: (name) => (name === 'ball' ? HERE : whole(name)),
+  const many: Omit<Scene, 'look'> = {
+    put: finished,
+    // one pad after the other, from the thumb to the heel of the hand
+    live: (p, _, share) => {
+      pads.forEach((pad, k) => {
+        const t = span(p, 0.06, 0.94) * (pads.length + 1.5) - k
+        const light = 0.75 * (ease(t, 0, 0.6) - ease(t, 1.1, 2.3))
+        pad.press(values.fill(share * light))
+      })
+      return false
     },
-    tipScene,
+  }
+  const close: Omit<Scene, 'look'> = {
+    put: ({ kind }) => (kind === 'sample' ? HERE : GONE),
+    live: (_, seconds) => {
+      sample.show(calm ? undefined : seconds)
+      return !calm
+    },
+  }
+  const chips: Omit<Scene, 'look'> = {
+    put: (id, p) =>
+      id.kind === 'cap'
+        ? { alpha: 1 - 0.86 * ease(p, 0.15, 0.55) }
+        : finished(id),
+  }
+  const cable: Omit<Scene, 'look'> = { put: finished }
+
+  return [
+    { ...rolling, look: sight(rolling, isGlove, PALM, { room: 1.04 }) },
+    { ...many, look: sight(many, isGlove, PALM, { room: 1.04 }) },
     {
-      view: view(
-        seenFrom(0.32, -0.86, 0.5),
-        seenFrom(0, 0.3, 1),
-        corners,
-        1.02
+      ...close,
+      look: sight(close, ({ kind }) => kind === 'sample', [-0.5, -0.78, 0.62], {
+        up: [0, 0, 1],
+        room: 1.12,
+      }),
+    },
+    {
+      ...chips,
+      look: sight(
+        chips,
+        ({ kind, who }) => kind === 'cap' && /index|middle|ring/.test(who),
+        [-0.3, -0.42, 0.9],
+        { up: BACK_UP, room: 1.1 }
       ),
-      put: (name) => (name === 'sample' ? { at: place, turn: frame } : GONE),
     },
-    {
-      view: view([0.3, -0.24, -1], [0, 1, 0], hand),
-      put: (name) =>
-        /^(disc|wire)_/.test(name)
-          ? HERE
-          : name.startsWith('glove')
-            ? { alpha: 0.2 }
-            : SHELLS.includes(name) || name === 'base'
-              ? { alpha: 0.1 }
-              : BOARD.includes(name)
-                ? { alpha: 0.3 }
-                : GONE,
-    },
-    {
-      view: view([-0.3, -0.42, 0.9], [0, 1, 0.2], hand, 1, plug),
-      put: (name, p) =>
-        name === 'lid'
-          ? {
-              at: new Vector3(0, 0, 46 * ease(p, 0.05, 0.6)),
-              alpha: 1 - ease(p, 0.35, 0.7),
-            }
-          : whole(name),
-    },
+    { ...cable, look: sight(cable, isGlove, BACK, { up: BACK_UP }) },
   ]
-
-  return {
-    scenes: scenes.length,
-    show: (q, seconds) => {
-      const rolls = share(q, 0)
-      const presses = share(q, 2)
-      if (rolls > 0) ball.roll(calm ? 1.5 : seconds, rolls)
-      if (presses > 0) sample.show(calm ? undefined : seconds)
-      perform(kit, stage, scenes, q)
-      return !calm && (rolls > 0 || presses > 0)
-    },
-  }
 }

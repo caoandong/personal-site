@@ -1,0 +1,1253 @@
+{
+ "title": "四鱼眼头戴记录仪",
+ "version": "DS52M56 版，2026-12-27",
+ "state": [
+  "DS52M56 版，2026 年 12 月 27 日。",
+  "程序和 App 只在电脑里试过，还没有在真机上试过。"
+ ],
+ "chapters": [
+  {
+   "id": "start",
+   "title": "先看这一页",
+   "blocks": [
+    {
+     "kind": "text",
+     "html": "<p>四个鱼眼镜头一起录下双手干活的画面。手机用来开始、停止和看录像。</p>"
+    },
+    {
+     "kind": "wide",
+     "html": "<div class=\"wide\"><svg xmlns=\"http://www.w3.org/2000/svg\" class=\"draw\" viewBox=\"0 0 480 212\" role=\"img\" aria-label=\"前盒里有四个摄像头、集线小板和白灯，用一根线接到后盒里的单板电脑，充电宝给它供电，手机用蓝牙和 Wi-Fi 控制\">\n<rect x=\"6\" y=\"40\" width=\"150\" height=\"160\" rx=\"10\" fill=\"#ececec\"/>\n<text x=\"81\" y=\"30\" text-anchor=\"middle\">前盒，在额头</text>\n<rect x=\"20\" y=\"54\" width=\"122\" height=\"40\" rx=\"4\" fill=\"#dfe8dc\"/><text x=\"81.0\" y=\"80\" text-anchor=\"middle\" style=\"font-size:15px\">四个摄像头</text>\n<rect x=\"20\" y=\"102\" width=\"122\" height=\"40\" rx=\"4\" fill=\"#dfe8dc\"/><text x=\"81.0\" y=\"128\" text-anchor=\"middle\" style=\"font-size:15px\">集线小板</text>\n<rect x=\"20\" y=\"150\" width=\"122\" height=\"40\" rx=\"4\" fill=\"#ffffff\"/><text x=\"81.0\" y=\"176\" text-anchor=\"middle\" style=\"font-size:15px\">白灯</text>\n<path d=\"M156 120H206\" stroke=\"#1a1a1a\" stroke-width=\"5\"/>\n<text x=\"181\" y=\"108\" text-anchor=\"middle\" style=\"font-size:14px\">一根线</text>\n<rect x=\"206\" y=\"40\" width=\"150\" height=\"160\" rx=\"10\" fill=\"#ececec\"/>\n<text x=\"281\" y=\"30\" text-anchor=\"middle\">后盒，在脑后</text>\n<rect x=\"220\" y=\"54\" width=\"122\" height=\"40\" rx=\"4\" fill=\"#dfe8dc\"/><text x=\"281.0\" y=\"80\" text-anchor=\"middle\" style=\"font-size:15px\">单板电脑</text>\n<rect x=\"220\" y=\"102\" width=\"122\" height=\"40\" rx=\"4\" fill=\"#ffffff\"/><text x=\"281.0\" y=\"128\" text-anchor=\"middle\" style=\"font-size:15px\">存储卡</text>\n<rect x=\"220\" y=\"150\" width=\"122\" height=\"40\" rx=\"6\" fill=\"#d6d6d6\"/>\n<text x=\"281\" y=\"176\" text-anchor=\"middle\" style=\"font-size:15px\">充电宝</text>\n<path d=\"M356 120H414\" stroke=\"#2f6fd0\" stroke-width=\"2.5\" stroke-dasharray=\"3 8\"/>\n<text x=\"385\" y=\"84\" text-anchor=\"middle\" style=\"font-size:14px\">蓝牙</text>\n<text x=\"385\" y=\"104\" text-anchor=\"middle\" style=\"font-size:14px\">Wi-Fi</text>\n<rect x=\"418\" y=\"74\" width=\"52\" height=\"88\" rx=\"9\" fill=\"#ececec\"/>\n<rect x=\"424\" y=\"84\" width=\"40\" height=\"62\" rx=\"3\" fill=\"#ffffff\"/>\n<text x=\"444\" y=\"190\" text-anchor=\"middle\">手机 App</text>\n</svg>\n</div>"
+    },
+    {
+     "kind": "head",
+     "html": "<h3>按这个顺序做</h3>"
+    },
+    {
+     "kind": "table",
+     "html": "<table data-kind=\"wrap\"><thead><tr><th scope=\"col\">顺序</th><th scope=\"col\">做什么</th><th scope=\"col\">大约多久</th><th scope=\"col\">做完以后</th></tr></thead><tbody><tr><td data-of=\"顺序\">一 先试，先量</td><td data-of=\"做什么\">在电脑上看一个摄像头，量五个尺寸</td><td data-of=\"大约多久\">1 小时</td><td data-of=\"做完以后\">画面清楚，尺寸对得上</td></tr><tr><td data-of=\"顺序\">二 写系统</td><td data-of=\"做什么\">写存储卡，装录像程序，装手机 App</td><td data-of=\"大约多久\">2 小时，大半是等</td><td data-of=\"做完以后\">手机找得到记录仪</td></tr><tr><td data-of=\"顺序\">三 电子件</td><td data-of=\"做什么\">第 1 到 5 步，焊线，对焦</td><td data-of=\"大约多久\">3 小时</td><td data-of=\"做完以后\">四个画面都在电脑上</td></tr><tr><td data-of=\"顺序\">四 前盒</td><td data-of=\"做什么\">第 6 到 14 步</td><td data-of=\"大约多久\">1 小时</td><td data-of=\"做完以后\">白灯亮，前盒合上了</td></tr><tr><td data-of=\"顺序\">五 后盒</td><td data-of=\"做什么\">第 15 到 23 步</td><td data-of=\"大约多久\">2 小时</td><td data-of=\"做完以后\">推入充电宝就开机</td></tr><tr><td data-of=\"顺序\">六 头带</td><td data-of=\"做什么\">第 24 到 29 步</td><td data-of=\"大约多久\">1 小时</td><td data-of=\"做完以后\">戴得稳，不勒</td></tr><tr><td data-of=\"顺序\">七 验收</td><td data-of=\"做什么\">照验收记录表试一遍</td><td data-of=\"大约多久\">3 小时，大半是录像</td><td data-of=\"做完以后\">可以每天用了</td></tr></tbody></table>"
+    },
+    {
+     "kind": "text",
+     "html": "<p>时间是按第一次做估计的。</p>"
+    },
+    {
+     "kind": "text",
+     "html": "<p>还要有一部<b>安卓 10 或更新的手机</b>。和腰带记录仪一起用，就要两部。</p>"
+    },
+    {
+     "kind": "head",
+     "html": "<h3>还没有确认的地方</h3>"
+    },
+    {
+     "kind": "text",
+     "html": "<p class=\"open\"><b>中间的 USB-C 口会不会一直给电。</b> 有两个人说，他们的瑞莎 Cubie A7Z 开机以后这个口没有电。所以合上后盒以前，先在桌上开机 10 次，看白灯每次都亮。</p>"
+    },
+    {
+     "kind": "text",
+     "html": "<p class=\"open\"><b>四个摄像头一起录，会不会掉画面。</b> 一小时大约 54 到 117 GB，128 GB 的卡能录 1 到 2.4 小时。充电宝大约能录 2.5 小时。</p>"
+    },
+    {
+     "kind": "text",
+     "html": "<p class=\"open\"><b>程序和手机 App 还没有见过真的摄像头和真的单板电脑。</b> 只在电脑里试过。</p>"
+    },
+    {
+     "kind": "text",
+     "html": "<p class=\"quiet\">蓝箱里的四个外壳是尼龙 PA12 的，可以每天戴。以后自己用 PETG 打的，只适合试用。</p>"
+    }
+   ]
+  },
+  {
+   "id": "safety",
+   "title": "安全",
+   "blocks": [
+    {
+     "kind": "text",
+     "html": "<p><b>先拔线，再动手。</b> 插着电的时候不要焊，不要碰焊点，螺丝刀不要伸进盒子里。</p>"
+    },
+    {
+     "kind": "text",
+     "html": "<p><b>手指不要放在两根夹指中间。</b> 夹爪合上的时候会夹到手。</p>"
+    },
+    {
+     "kind": "text",
+     "html": "<p><b>离转动的机器远一点。</b> 钻床、搅拌机、车床会卷住<b>长头发</b>、线、带子和手套，把人拉进去。用这些机器时，把设备都摘下来，长头发扎好，塞进帽子里。</p>"
+    },
+    {
+     "kind": "text",
+     "html": "<p><b>手套不是防护手套。</b> 它不防割、不防烫、不防化学品。夹爪也不要夹烫的、尖的、会流出来的东西。</p>"
+    },
+    {
+     "kind": "text",
+     "html": "<p><b>戴着头戴记录仪不要骑车、开车、爬梯子。</b> 两边的视野会被挡住一点。</p>"
+    },
+    {
+     "kind": "text",
+     "html": "<p><b>用线的时候看脚下。</b> 腰带记录仪到手上的线，用魔术贴绑在手臂上，不要拖在地上。</p>"
+    },
+    {
+     "kind": "text",
+     "html": "<p><b>录像会拍到旁边的人。</b> 开始以前先告诉他们。头戴记录仪的白灯亮着，就是摄像头通着电。</p>"
+    },
+    {
+     "kind": "text",
+     "html": "<p><b>这些设备都不防水。</b> 淋到雨就停，拔线，拔充电宝。</p>"
+    },
+    {
+     "kind": "text",
+     "html": "<p><b>闻到焦味、摸着烫手、看到冒烟，马上拔线、拔充电宝。</b> 放到不会着火的地方，等凉了再看。</p>"
+    },
+    {
+     "kind": "text",
+     "html": "<p class=\"quiet\">这些设备都是自己做的样机，没有做过安全认证。不要给孩子用，也不要没人看着的时候一直通电。</p>"
+    }
+   ]
+  },
+  {
+   "id": "parts",
+   "title": "零件",
+   "blocks": [
+    {
+     "kind": "head",
+     "html": "<h3>四个外壳</h3>"
+    },
+    {
+     "kind": "text",
+     "html": "<p>已经打印好，放在蓝箱最上面。分箱图册里的“前框”就是摄像头托架，“后盒”就是后底座。</p>"
+    },
+    {
+     "kind": "text",
+     "html": "<div class=\"parts\"><figure><img src=\"/writing/guides/pictures/recorder-p-tray.webp\" width=\"640\" height=\"480\" loading=\"lazy\" decoding=\"async\" alt=\"摄像头托架，1 个\"><figcaption>摄像头托架，1 个<span>黑色，200×94×40 mm</span></figcaption></figure><figure><img src=\"/writing/guides/pictures/recorder-p-rear-base.webp\" width=\"640\" height=\"480\" loading=\"lazy\" decoding=\"async\" alt=\"后底座，1 个\"><figcaption>后底座，1 个<span>黑色，140×51×48 mm</span></figcaption></figure><figure><img src=\"/writing/guides/pictures/recorder-p-cover.webp\" width=\"640\" height=\"480\" loading=\"lazy\" decoding=\"async\" alt=\"前盖，1 个\"><figcaption>前盖，1 个<span>白色或银色，200×94×45 mm</span></figcaption></figure><figure><img src=\"/writing/guides/pictures/recorder-p-rear-cover.webp\" width=\"640\" height=\"480\" loading=\"lazy\" decoding=\"async\" alt=\"后盖，1 个\"><figcaption>后盖，1 个<span>白色或银色，140×47×32 mm</span></figcaption></figure></div>"
+    },
+    {
+     "kind": "text",
+     "html": "<p>先试一试：每个 M3 螺丝孔插一颗螺丝，每个螺母槽放一个螺母。M3 孔太紧，就手拿 3 mm 钻头轻轻转着扩一下。</p>"
+    },
+    {
+     "kind": "text",
+     "html": "<p>固定电路板的小孔不要扩，扩大了螺丝会滑。</p>"
+    },
+    {
+     "kind": "text",
+     "html": "<p class=\"quiet\">以后坏了要再打印：文件在软件包的“打印文件”文件夹里，文件名就是零件的名字。PETG，平的一面朝下，不用支撑，层高 0.2 mm，墙 4 圈，填充 100%。黑色 120 g，白色 95 g，一共约 10.5 小时。</p>"
+    },
+    {
+     "kind": "head",
+     "html": "<h3>买来的零件</h3>"
+    },
+    {
+     "kind": "text",
+     "html": "<div class=\"parts\"><figure><img src=\"/writing/guides/pictures/recorder-p-camera.webp\" width=\"640\" height=\"480\" loading=\"lazy\" decoding=\"async\" alt=\"摄像头和鱼眼镜头\"><figcaption>摄像头和鱼眼镜头<span>迪视安 DS52M56</span></figcaption></figure><figure><img src=\"/writing/guides/pictures/recorder-p-hub.webp\" width=\"640\" height=\"480\" loading=\"lazy\" decoding=\"async\" alt=\"集线小板\"><figcaption>集线小板</figcaption></figure><figure><img src=\"/writing/guides/pictures/recorder-p-recorder.webp\" width=\"640\" height=\"480\" loading=\"lazy\" decoding=\"async\" alt=\"单板电脑\"><figcaption>单板电脑</figcaption></figure><figure><img src=\"/writing/guides/pictures/recorder-p-plug.webp\" width=\"640\" height=\"480\" loading=\"lazy\" decoding=\"async\" alt=\"转接板\"><figcaption>转接板</figcaption></figure></div>"
+    },
+    {
+     "kind": "text",
+     "html": "<div class=\"parts\"><figure><img src=\"/writing/guides/pictures/recorder-p-antenna.webp\" width=\"640\" height=\"480\" loading=\"lazy\" decoding=\"async\" alt=\"天线\"><figcaption>天线<span>一般在单板电脑的盒子里</span></figcaption></figure><figure><img src=\"/writing/guides/pictures/recorder-p-bank.webp\" width=\"640\" height=\"480\" loading=\"lazy\" decoding=\"async\" alt=\"充电宝\"><figcaption>充电宝</figcaption></figure><figure><img src=\"/writing/guides/pictures/recorder-p-light.webp\" width=\"640\" height=\"480\" loading=\"lazy\" decoding=\"async\" alt=\"灯珠\"><figcaption>灯珠</figcaption></figure></div>"
+    }
+   ]
+  },
+  {
+   "id": "list",
+   "title": "零件表",
+   "blocks": [
+    {
+     "kind": "head",
+     "html": "<h3>电子件</h3>"
+    },
+    {
+     "kind": "table",
+     "html": "<table data-kind=\"list\"><thead><tr><th scope=\"col\">名称</th><th scope=\"col\">规格</th><th scope=\"col\">数量</th><th scope=\"col\">去哪里买</th></tr></thead><tbody><tr><td data-of=\"名称\">USB 摄像头模组</td><td data-of=\"规格\">迪视安 DS52M56，1080P，30 帧/秒，MJPEG。3 个裸板，1 个配 1.5 m 线</td><td data-of=\"数量\">4 个</td><td data-of=\"去哪里买\"><a href=\"https://detail.1688.com/offer/1059045842352.html\" target=\"_blank\" rel=\"noreferrer\">深圳市迪视安科技有限公司</a>，选“普通 95 度镜头”，约 ¥37</td></tr><tr><td data-of=\"名称\">M12 鱼眼镜头</td><td data-of=\"规格\">安视通 AST-0018-14，180°，前端外径 14 mm，带 650 nm 滤光片</td><td data-of=\"数量\">4 个</td><td data-of=\"去哪里买\"><a href=\"https://detail.1688.com/offer/679045328825.html\" target=\"_blank\" rel=\"noreferrer\">深圳市福田区安视通时代电子经营部</a>，约 ¥15.5</td></tr><tr><td data-of=\"名称\">端子线 ZH 1.5 mm</td><td data-of=\"规格\">4 芯，一头插头，一头镀锡，150 mm</td><td data-of=\"数量\">4 根</td><td data-of=\"去哪里买\"><a href=\"https://detail.1688.com/offer/727823724880.html\" target=\"_blank\" rel=\"noreferrer\">深圳市曦雅实业有限公司</a></td></tr><tr><td data-of=\"名称\">单板电脑</td><td data-of=\"规格\">瑞莎 Radxa Cubie A7Z，1 GB 内存，带排针，V1.1。不要买不带排针的，也不要买 A7A、A7S</td><td data-of=\"数量\">1 块</td><td data-of=\"去哪里买\"><a href=\"https://item.taobao.com/item.htm?id=968681855237\" target=\"_blank\" rel=\"noreferrer\">瑞莎计算机(深圳)有限公司（淘宝）</a>，选“1GB 运行内存，带排针 V1.1”，约 ¥170</td></tr><tr><td data-of=\"名称\">Wi-Fi 天线</td><td data-of=\"规格\">一小片黑色的薄片，带一根 5 cm 的细线和金色的小圆插头</td><td data-of=\"数量\">1 根</td><td data-of=\"去哪里买\">在单板电脑的盒子里</td></tr><tr><td data-of=\"名称\">microSD 存储卡</td><td data-of=\"规格\">海康存储 HIKSEMI，128 GB，V30。不要买没有 V30 标志的</td><td data-of=\"数量\">1 张</td><td data-of=\"去哪里买\"><a href=\"https://detail.tmall.com/item.htm?id=1085690950071\" target=\"_blank\" rel=\"noreferrer\">HIKSEMI旗舰店（天猫）</a>，选“【128G】读速200M/s”，约 ¥166</td></tr><tr><td data-of=\"名称\">充电宝</td><td data-of=\"规格\">奈特科尔 NITECORE NB Air，约 112×48×9.7 mm，约 89 g，USB-C，18 W，外壳要有 3C 标志。尺寸必须一样。不要买 NB Plus、NB10000</td><td data-of=\"数量\">1 个</td><td data-of=\"去哪里买\"><a href=\"https://item.taobao.com/item.htm?id=930254303818\" target=\"_blank\" rel=\"noreferrer\">淘宝店</a>，选“NB Air”，约 ¥135</td></tr><tr><td data-of=\"名称\">USB-C 公头转接板，立式</td><td data-of=\"规格\">PY TYPE-C 公头 16P 转 5P，板子 16×16 mm，插头高出板面约 12 mm。要公头，不要母座。不要带排针的</td><td data-of=\"数量\">1 块</td><td data-of=\"去哪里买\"><a href=\"https://detail.1688.com/offer/739310413166.html\" target=\"_blank\" rel=\"noreferrer\">深圳市鹏宇兴业科技有限公司</a>，选“焊接好座子”，约 ¥3</td></tr><tr><td data-of=\"名称\">USB 集线小板，一拖四，焊接用</td><td data-of=\"规格\">芯片 FE1.1s，29.5×18.9×1.6 mm，只有焊孔，没有插座。背面印着 USB_IN、USB1 到 USB4。板子必须是 29.5×18.9 mm。不要买带 USB 插座的</td><td data-of=\"数量\">1 块</td><td data-of=\"去哪里买\"><a href=\"https://detail.1688.com/offer/744097406276.html\" target=\"_blank\" rel=\"noreferrer\">深圳市彬雄电子有限公司</a>，约 ¥3.8</td></tr><tr><td data-of=\"名称\">LED 灯珠</td><td data-of=\"规格\">蓝世威 LSW-3MMZSD，3 mm，白光，5 V，带线</td><td data-of=\"数量\">1 个</td><td data-of=\"去哪里买\"><a href=\"https://detail.1688.com/offer/589354103040.html\" target=\"_blank\" rel=\"noreferrer\">深圳市罗湖区凤凰蓝世威电子商行</a>，约 ¥0.22</td></tr><tr><td data-of=\"名称\">直插电阻 5.1 kΩ</td><td data-of=\"规格\">1/8 W，±1%，本体长 3.3 mm，两头有细脚</td><td data-of=\"数量\">1 个</td><td data-of=\"去哪里买\"><a href=\"https://so.szlcsc.com/global.html?k=C58676\" target=\"_blank\" rel=\"noreferrer\">立创商城</a>，选“C58676”，约 ¥0.02</td></tr><tr><td data-of=\"名称\">贴片电阻 5.1 kΩ</td><td data-of=\"规格\">0603，±1%</td><td data-of=\"数量\">1 个</td><td data-of=\"去哪里买\"><a href=\"https://so.szlcsc.com/global.html?k=C23186\" target=\"_blank\" rel=\"noreferrer\">立创商城</a>，选“C23186”，约 ¥0.01</td></tr></tbody></table>"
+    },
+    {
+     "kind": "head",
+     "html": "<h3>线材</h3>"
+    },
+    {
+     "kind": "table",
+     "html": "<table data-kind=\"list\"><thead><tr><th scope=\"col\">名称</th><th scope=\"col\">规格</th><th scope=\"col\">数量</th><th scope=\"col\">去哪里买</th></tr></thead><tbody><tr><td data-of=\"名称\">USB-C 数据线，两头都是弯头</td><td data-of=\"规格\">两头都是 90° 弯头，5 芯，60 W。头戴用 1 米（要剪），腰带用 0.3 米（不剪）。只能充电、不能传数据的不行</td><td data-of=\"数量\">1 根</td><td data-of=\"去哪里买\"><a href=\"https://detail.1688.com/offer/725341095168.html\" target=\"_blank\" rel=\"noreferrer\">东莞市库拉斯电子有限公司</a>，选“双弯头CC线 -60W（5芯）；1米”，约 ¥8</td></tr><tr><td data-of=\"名称\">魔术贴扎带</td><td data-of=\"规格\">12×150 mm，黑色</td><td data-of=\"数量\">2 条</td><td data-of=\"去哪里买\"><a href=\"https://detail.1688.com/offer/905195465209.html\" target=\"_blank\" rel=\"noreferrer\">深圳市三扣魔术贴有限公司</a>，选“12*150mm 黑色”，约 ¥0.05</td></tr></tbody></table>"
+    },
+    {
+     "kind": "head",
+     "html": "<h3>螺丝</h3>"
+    },
+    {
+     "kind": "table",
+     "html": "<table data-kind=\"list\"><thead><tr><th scope=\"col\">名称</th><th scope=\"col\">规格</th><th scope=\"col\">数量</th><th scope=\"col\">去哪里买</th></tr></thead><tbody><tr><td data-of=\"名称\">内六角螺丝 M3×8</td><td data-of=\"规格\">圆柱头，12.9 级</td><td data-of=\"数量\">1 颗</td><td data-of=\"去哪里买\"><a href=\"https://detail.tmall.com/item.htm?id=896513193943\" target=\"_blank\" rel=\"noreferrer\">以瑟官方旗舰店</a></td></tr><tr><td data-of=\"名称\">螺母 M3</td><td data-of=\"规格\">不锈钢 304，DIN 934</td><td data-of=\"数量\">5 颗</td><td data-of=\"去哪里买\"><a href=\"https://detail.1688.com/offer/631526788165.html\" target=\"_blank\" rel=\"noreferrer\">固万基官方旗舰店</a></td></tr><tr><td data-of=\"名称\">自攻螺丝 M2×6</td><td data-of=\"规格\">PB 圆头平尾，304</td><td data-of=\"数量\">20 颗</td><td data-of=\"去哪里买\"><a href=\"https://detail.1688.com/offer/541070759479.html\" target=\"_blank\" rel=\"noreferrer\">深圳市新宏辉达实业有限公司</a>，选“PB2*6”，约 ¥0.03</td></tr><tr><td data-of=\"名称\">自攻螺丝 M2×4</td><td data-of=\"规格\">PB 圆头平尾，304。只能 4 mm，6 mm 会顶坏充电宝</td><td data-of=\"数量\">2 颗</td><td data-of=\"去哪里买\"><a href=\"https://detail.1688.com/offer/541070759479.html\" target=\"_blank\" rel=\"noreferrer\">深圳市新宏辉达实业有限公司</a>，选“PB2*4”，约 ¥0.03</td></tr><tr><td data-of=\"名称\">内六角螺丝 M3×35</td><td data-of=\"规格\">圆柱头，304</td><td data-of=\"数量\">4 颗</td><td data-of=\"去哪里买\"><a href=\"https://detail.1688.com/offer/680106101409.html\" target=\"_blank\" rel=\"noreferrer\">深圳夯有力五金制品有限公司</a>，选“M3*35”，约 ¥0.14</td></tr></tbody></table>"
+    },
+    {
+     "kind": "head",
+     "html": "<h3>带子和垫子</h3>"
+    },
+    {
+     "kind": "table",
+     "html": "<table data-kind=\"list\"><thead><tr><th scope=\"col\">名称</th><th scope=\"col\">规格</th><th scope=\"col\">数量</th><th scope=\"col\">去哪里买</th></tr></thead><tbody><tr><td data-of=\"名称\">防滑松紧带</td><td data-of=\"规格\">25 mm 宽，黑色，一面有防滑胶线</td><td data-of=\"数量\">1.25 m</td><td data-of=\"去哪里买\"><a href=\"https://detail.1688.com/offer/861876261323.html\" target=\"_blank\" rel=\"noreferrer\">义乌市鸿略服装辅料有限公司</a>，选“SK-116，2.5CM，黑色”，约 ¥0.55</td></tr><tr><td data-of=\"名称\">塑料日字扣</td><td data-of=\"规格\">25 mm，三档扣</td><td data-of=\"数量\">4 个</td><td data-of=\"去哪里买\"><a href=\"https://detail.1688.com/offer/529519559913.html\" target=\"_blank\" rel=\"noreferrer\">厦门华天宏图科技有限公司</a>，选“25mm，黑色”，约 ¥0.29</td></tr><tr><td data-of=\"名称\">背胶软海绵</td><td data-of=\"规格\">聚氨酯，厚 10 mm，30 mm 宽，2 m</td><td data-of=\"数量\">约 20 cm</td><td data-of=\"去哪里买\">淘宝搜“聚氨酯软海绵 单面背胶 10mm厚 30mm宽 黑色”</td></tr><tr><td data-of=\"名称\">背胶毛毡</td><td data-of=\"规格\">厚 1 mm，剪 90×19 mm 一条</td><td data-of=\"数量\">1 条</td><td data-of=\"去哪里买\"><a href=\"https://detail.1688.com/offer/677710893455.html\" target=\"_blank\" rel=\"noreferrer\">南宫市欣鑫毛毡制品厂</a>，选“1 mm，黑色”，约 ¥2.4</td></tr><tr><td data-of=\"名称\">O 型圈</td><td data-of=\"规格\">内径 13.2 mm，线径 1.8 mm，黑色丁腈胶</td><td data-of=\"数量\">4 个</td><td data-of=\"去哪里买\"><a href=\"https://detail.1688.com/offer/38986328631.html\" target=\"_blank\" rel=\"noreferrer\">东莞市莞城顺达橡胶店</a></td></tr></tbody></table>"
+    }
+   ]
+  },
+  {
+   "id": "screws",
+   "title": "螺丝",
+   "blocks": [
+    {
+     "kind": "text",
+     "html": "<div class=\"screws\"><figure><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"4mm\" height=\"5.800000000000001mm\" viewBox=\"-0.2 -0.2 4 5.800000000000001\"><path fill=\"#f1f1f1\" stroke=\"#1a1a1a\" stroke-width=\"0.22\" stroke-linejoin=\"round\" d=\"M0.8 1.4V5.1000000000000005l.3 .3h1.4l.3 -.3V1.4z\"/><path d=\"M0.8 1.90l2 0.20M0.8 2.30l2 0.20M0.8 2.70l2 0.20M0.8 3.10l2 0.20M0.8 3.50l2 0.20M0.8 3.90l2 0.20M0.8 4.30l2 0.20M0.8 4.70l2 0.20\" fill=\"none\" stroke=\"#1a1a1a\" stroke-width=\".09\"/><path fill=\"#f1f1f1\" stroke=\"#1a1a1a\" stroke-width=\"0.22\" stroke-linejoin=\"round\" d=\"M0 1.4V1Q.1 0 1.8 0T3.6 1V1.4z\"/></svg><figcaption>M2×4<span>十字自攻圆头<br>2 颗</span></figcaption></figure><figure><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"4mm\" height=\"7.800000000000001mm\" viewBox=\"-0.2 -0.2 4 7.800000000000001\"><path fill=\"#f1f1f1\" stroke=\"#1a1a1a\" stroke-width=\"0.22\" stroke-linejoin=\"round\" d=\"M0.8 1.4V7.1000000000000005l.3 .3h1.4l.3 -.3V1.4z\"/><path d=\"M0.8 1.90l2 0.20M0.8 2.30l2 0.20M0.8 2.70l2 0.20M0.8 3.10l2 0.20M0.8 3.50l2 0.20M0.8 3.90l2 0.20M0.8 4.30l2 0.20M0.8 4.70l2 0.20M0.8 5.10l2 0.20M0.8 5.50l2 0.20M0.8 5.90l2 0.20M0.8 6.30l2 0.20M0.8 6.70l2 0.20\" fill=\"none\" stroke=\"#1a1a1a\" stroke-width=\".09\"/><path fill=\"#f1f1f1\" stroke=\"#1a1a1a\" stroke-width=\"0.22\" stroke-linejoin=\"round\" d=\"M0 1.4V1Q.1 0 1.8 0T3.6 1V1.4z\"/></svg><figcaption>M2×6<span>十字自攻圆头<br>20 颗</span></figcaption></figure><figure><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"5.9mm\" height=\"11.4mm\" viewBox=\"-0.2 -0.2 5.9 11.4\"><path fill=\"#f1f1f1\" stroke=\"#1a1a1a\" stroke-width=\"0.22\" stroke-linejoin=\"round\" d=\"M1.25 3V10.7l.3 .3h2.4l.3 -.3V3z\"/><path d=\"M1.25 3.50l3 0.25M1.25 4.00l3 0.25M1.25 4.50l3 0.25M1.25 5.00l3 0.25M1.25 5.50l3 0.25M1.25 6.00l3 0.25M1.25 6.50l3 0.25M1.25 7.00l3 0.25M1.25 7.50l3 0.25M1.25 8.00l3 0.25M1.25 8.50l3 0.25M1.25 9.00l3 0.25M1.25 9.50l3 0.25M1.25 10.00l3 0.25\" fill=\"none\" stroke=\"#1a1a1a\" stroke-width=\".09\"/><rect fill=\"#f1f1f1\" stroke=\"#1a1a1a\" stroke-width=\"0.22\" stroke-linejoin=\"round\" width=\"5.5\" height=\"3\" rx=\".25\"/></svg><figcaption>M3×8<span>内六角圆柱头<br>1 颗</span></figcaption></figure><figure><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"5.9mm\" height=\"38.4mm\" viewBox=\"-0.2 -0.2 5.9 38.4\"><path fill=\"#f1f1f1\" stroke=\"#1a1a1a\" stroke-width=\"0.22\" stroke-linejoin=\"round\" d=\"M1.25 3V37.7l.3 .3h2.4l.3 -.3V3z\"/><path d=\"M1.25 3.50l3 0.25M1.25 4.00l3 0.25M1.25 4.50l3 0.25M1.25 5.00l3 0.25M1.25 5.50l3 0.25M1.25 6.00l3 0.25M1.25 6.50l3 0.25M1.25 7.00l3 0.25M1.25 7.50l3 0.25M1.25 8.00l3 0.25M1.25 8.50l3 0.25M1.25 9.00l3 0.25M1.25 9.50l3 0.25M1.25 10.00l3 0.25M1.25 10.50l3 0.25M1.25 11.00l3 0.25M1.25 11.50l3 0.25M1.25 12.00l3 0.25M1.25 12.50l3 0.25M1.25 13.00l3 0.25M1.25 13.50l3 0.25M1.25 14.00l3 0.25M1.25 14.50l3 0.25M1.25 15.00l3 0.25M1.25 15.50l3 0.25M1.25 16.00l3 0.25M1.25 16.50l3 0.25M1.25 17.00l3 0.25M1.25 17.50l3 0.25M1.25 18.00l3 0.25M1.25 18.50l3 0.25M1.25 19.00l3 0.25M1.25 19.50l3 0.25M1.25 20.00l3 0.25M1.25 20.50l3 0.25M1.25 21.00l3 0.25M1.25 21.50l3 0.25M1.25 22.00l3 0.25M1.25 22.50l3 0.25M1.25 23.00l3 0.25M1.25 23.50l3 0.25M1.25 24.00l3 0.25M1.25 24.50l3 0.25M1.25 25.00l3 0.25M1.25 25.50l3 0.25M1.25 26.00l3 0.25M1.25 26.50l3 0.25M1.25 27.00l3 0.25M1.25 27.50l3 0.25M1.25 28.00l3 0.25M1.25 28.50l3 0.25M1.25 29.00l3 0.25M1.25 29.50l3 0.25M1.25 30.00l3 0.25M1.25 30.50l3 0.25M1.25 31.00l3 0.25M1.25 31.50l3 0.25M1.25 32.00l3 0.25M1.25 32.50l3 0.25M1.25 33.00l3 0.25M1.25 33.50l3 0.25M1.25 34.00l3 0.25M1.25 34.50l3 0.25M1.25 35.00l3 0.25M1.25 35.50l3 0.25M1.25 36.00l3 0.25M1.25 36.50l3 0.25M1.25 37.00l3 0.25\" fill=\"none\" stroke=\"#1a1a1a\" stroke-width=\".09\"/><rect fill=\"#f1f1f1\" stroke=\"#1a1a1a\" stroke-width=\"0.22\" stroke-linejoin=\"round\" width=\"5.5\" height=\"3\" rx=\".25\"/></svg><figcaption>M3×35<span>内六角圆柱头<br>4 颗</span></figcaption></figure><figure><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"6.750852961085884mm\" height=\"5.9mm\" viewBox=\"-0.2 -0.2 6.750852961085884 5.9\"><polygon fill=\"#f1f1f1\" stroke=\"#1a1a1a\" stroke-width=\"0.22\" stroke-linejoin=\"round\" points=\"6.35,2.75 4.76,5.50 1.59,5.50 0.00,2.75 1.59,0.00 4.76,0.00\"/><circle cx=\"3.1754264805429417\" cy=\"2.75\" r=\"1.5\" fill=\"#fff\" stroke=\"#1a1a1a\" stroke-width=\"0.22\"/></svg><figcaption>M3<span>螺母<br>5 个</span></figcaption></figure><figure><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"17.2mm\" height=\"17.2mm\" viewBox=\"-0.2 -0.2 17.2 17.2\"><circle fill=\"#f1f1f1\" stroke=\"#1a1a1a\" stroke-width=\"0.22\" stroke-linejoin=\"round\" cx=\"8.4\" cy=\"8.4\" r=\"8.4\"/><circle cx=\"8.4\" cy=\"8.4\" r=\"6.6\" fill=\"#fff\" stroke=\"#1a1a1a\" stroke-width=\"0.22\"/></svg><figcaption>13.2×1.8 mm<span>O 型圈<br>4 个</span></figcaption></figure></div>"
+    },
+    {
+     "kind": "text",
+     "html": "<p>自攻螺丝要平尾的（PB），不要尖尾。O 型圈的 13.2 mm 是内径。</p>"
+    }
+   ]
+  },
+  {
+   "id": "tools",
+   "title": "工具",
+   "blocks": [
+    {
+     "kind": "head",
+     "html": "<h3>要买的</h3>"
+    },
+    {
+     "kind": "table",
+     "html": "<table data-kind=\"wrap\"><thead><tr><th scope=\"col\">名称</th><th scope=\"col\">规格</th><th scope=\"col\">去哪里买</th></tr></thead><tbody><tr><td data-of=\"名称\">焊接工具套装</td><td data-of=\"规格\">80 W 数显电烙铁、万用表、烙铁架、镊子、剥线钳等 18 件，220 V</td><td data-of=\"去哪里买\"><a href=\"https://detail.1688.com/offer/891263681698.html\" target=\"_blank\" rel=\"noreferrer\">深圳市百利威实业有限公司</a>，选“18件套数显80W（中规220V）黑色”，约 ¥35。下单前问清楚里面有没有万用表和剥线钳。已经有电烙铁和万用表就不买</td></tr><tr><td data-of=\"名称\">焊锡丝</td><td data-of=\"规格\">含松香，0.6 mm，50 g 一卷</td><td data-of=\"去哪里买\"><a href=\"https://detail.1688.com/offer/549253043163.html\" target=\"_blank\" rel=\"noreferrer\">中山市高焊电子有限公司</a>，选“50g 0.6mm 小黄人”，约 ¥2。含铅，焊完洗手</td></tr><tr><td data-of=\"名称\">存储卡读卡器</td><td data-of=\"规格\">USB 3.0，能插 microSD 卡</td><td data-of=\"去哪里买\"><a href=\"https://detail.1688.com/offer/45139099080.html\" target=\"_blank\" rel=\"noreferrer\">深圳市福田区金祥凯数码经营部</a>，选“川宇 C307”，约 ¥4.5</td></tr><tr><td data-of=\"名称\">热缩管</td><td data-of=\"规格\">黑色，直径 2 mm 和 4 mm 各 1 m，普通的。6 mm 的 1 m，要 <b>3 倍收缩</b> 的</td><td data-of=\"去哪里买\">附近五金店，或者淘宝搜“热缩管 黑色 2mm 4mm”和“3倍热缩管 6mm”</td></tr><tr><td data-of=\"名称\">内六角扳手</td><td data-of=\"规格\">2.5 mm</td><td data-of=\"去哪里买\">附近五金店。也要做夹爪，就只买夹爪用的那套加长的</td></tr><tr><td data-of=\"名称\">十字螺丝刀</td><td data-of=\"规格\">0 号，PH0</td><td data-of=\"去哪里买\">附近五金店</td></tr><tr><td data-of=\"名称\">标定海报</td><td data-of=\"规格\">914×610 mm，哑面纸，按原尺寸印。文件在软件包里</td><td data-of=\"去哪里买\">附近的图文打印店。头戴记录仪和夹爪用同一张</td></tr><tr><td data-of=\"名称\">吸锡带</td><td data-of=\"规格\">宽 2 mm，一小卷</td><td data-of=\"去哪里买\">淘宝搜“吸锡带 2mm”。两个焊点连在一起时，用它吸掉多的锡</td></tr><tr><td data-of=\"名称\">助焊膏</td><td data-of=\"规格\">中性，一小盒</td><td data-of=\"去哪里买\">淘宝搜“助焊膏 中性”。焊点不圆、不亮时加一点</td></tr><tr><td data-of=\"名称\">洞洞板</td><td data-of=\"规格\">5×7 cm，练习焊接用</td><td data-of=\"去哪里买\">淘宝搜“洞洞板 5×7”。会焊接的人不用买</td></tr><tr><td data-of=\"名称\">USB 转接头</td><td data-of=\"规格\">能传数据的。电脑没有 USB-A 口（长方形的）：C 公头转 A 母口。没有 USB-C 口：A 公头转 C 母口</td><td data-of=\"去哪里买\">附近电脑店。电脑两种口都有，就不买</td></tr><tr><td data-of=\"名称\">卡尺</td><td data-of=\"规格\">能量到 0.1 mm</td><td data-of=\"去哪里买\">附近五金店。量相机、集线小板和线的外皮</td></tr></tbody></table>"
+    },
+    {
+     "kind": "head",
+     "html": "<h3>家里有的就不用买</h3>"
+    },
+    {
+     "kind": "table",
+     "html": "<table data-kind=\"wrap\"><thead><tr><th scope=\"col\">名称</th><th scope=\"col\">规格</th><th scope=\"col\">做什么用</th></tr></thead><tbody><tr><td data-of=\"名称\">手机</td><td data-of=\"规格\">安卓 10 或更新。iPhone 版还没有发布</td><td data-of=\"做什么用\">每台记录仪一部</td></tr><tr><td data-of=\"名称\">电脑</td><td data-of=\"规格\">Windows 或苹果，硬盘空出 10 GB，能连 5 GHz 的 Wi-Fi</td><td data-of=\"做什么用\">写系统，装程序，拷贝录像</td></tr><tr><td data-of=\"名称\">充电头和 USB-C 线</td><td data-of=\"规格\">5 V 3 A 就能用，18 W 的充得快一点</td><td data-of=\"做什么用\">写系统和给充电宝充电用</td></tr><tr><td data-of=\"名称\">温度计</td><td data-of=\"规格\">能贴在外壳上的，或者测温枪</td><td data-of=\"做什么用\">验收时量外壳</td></tr><tr><td data-of=\"名称\">吹风机或打火机</td><td data-of=\"规格\"></td><td data-of=\"做什么用\">烤热缩管用</td></tr><tr><td data-of=\"名称\">镜头布，软毛刷</td><td data-of=\"规格\"></td><td data-of=\"做什么用\">擦镜头，清散热孔</td></tr><tr><td data-of=\"名称\">斜口钳，尖嘴钳，细砂纸，剪刀，直尺，绝缘胶带，纸胶带，记号笔</td><td data-of=\"规格\"></td><td data-of=\"做什么用\">剪线，夹扎带，打磨，做记号</td></tr></tbody></table>"
+    },
+    {
+     "kind": "text",
+     "html": "<p>手边还要有：指甲油、小锉刀、软布、3 mm 钻头。</p>"
+    }
+   ]
+  },
+  {
+   "id": "soldering",
+   "title": "第一次焊接",
+   "blocks": [
+    {
+     "kind": "text",
+     "html": "<p>以前没有焊过东西，也能做完这台设备。先看这一章，用一小时练手，再碰正式的零件。会焊接、会用万用表的人，可以跳过这一章。</p>"
+    },
+    {
+     "kind": "text",
+     "html": "<p><b>练手用什么：</b> 剪下来不要的线头，还有一小块洞洞板（淘宝搜“洞洞板 5×7”，约 ¥1）。连续焊好 10 个，再开始做正式的。</p>"
+    },
+    {
+     "kind": "step",
+     "title": "桌子和烙铁",
+     "pictures": [
+      "<svg xmlns=\"http://www.w3.org/2000/svg\" class=\"draw\" viewBox=\"0 0 480 268\" role=\"img\" aria-label=\"焊盘和线一起加热：烙铁头在一边，焊锡丝从另一边送\">\n<rect x=\"70\" y=\"214\" width=\"340\" height=\"20\" rx=\"2\" fill=\"#dfe8dc\"/>\n<rect x=\"196\" y=\"206\" width=\"88\" height=\"8\" rx=\"1\" fill=\"#d9b25a\" stroke=\"none\"/>\n<path d=\"M40 196H226\" stroke=\"#d0342c\" stroke-width=\"15\"/>\n<path d=\"M226 196H268\" stroke=\"#d9b25a\" stroke-width=\"9\"/>\n<g transform=\"translate(262 203) rotate(38)\"><path d=\"M0 0L-7 -34H7Z\" fill=\"#a8a8a8\" stroke=\"none\"/><rect x=\"-8\" y=\"-84\" width=\"16\" height=\"50\" rx=\"2\" fill=\"#d6d6d6\"/><rect x=\"-13\" y=\"-190\" width=\"26\" height=\"106\" rx=\"8\" fill=\"#ececec\"/></g>\n<path d=\"M120 84L214 188\" stroke=\"#8f959d\" stroke-width=\"5\"/>\n<text x=\"108\" y=\"74\" text-anchor=\"middle\">焊锡丝</text>\n<text x=\"388\" y=\"34\" text-anchor=\"middle\">烙铁</text>\n<text x=\"240\" y=\"256\" text-anchor=\"middle\">焊盘</text>\n<text x=\"58\" y=\"176\" text-anchor=\"middle\">线</text>\n</svg>\n"
+     ],
+     "html": "<p><b>注意：</b><b>烙铁的金属部分会烫伤人。</b> 不用时放回架子，离开桌子就拔掉插头。开窗通风。焊锡丝含铅，焊完洗手，桌上不要放吃的。</p><p>烙铁调到 <b>350 °C</b>，等 1 分钟。烙铁头先沾一点新锡，变亮了再用。</p><p>烙铁头碰住焊盘和线，数到二。焊锡丝从另一边送进去，不要送到烙铁头上。锡化开、铺平，先拿开焊锡丝，再拿开烙铁。</p><p>整个过程不超过 3 秒。线在 2 秒内不要动。</p>"
+    },
+    {
+     "kind": "step",
+     "title": "处理线头",
+     "pictures": [
+      "<svg xmlns=\"http://www.w3.org/2000/svg\" class=\"draw\" viewBox=\"0 0 480 218\" role=\"img\" aria-label=\"线头：剥掉 3 毫米外皮，拧紧，再上一层锡\">\n<path d=\"M20 44H196\" stroke=\"#d0342c\" stroke-width=\"15\"/>\n<path d=\"M196 40L238 36M196 44H240M196 48L238 53\" stroke=\"#d9b25a\" stroke-width=\"2.6\"/>\n<path d=\"M196 68V78M240 68V78M196 73H240\" stroke=\"#ff5a1f\" stroke-width=\"2\"/>\n<text x=\"218\" y=\"96\" text-anchor=\"middle\">3 mm</text>\n<text x=\"270\" y=\"50\" text-anchor=\"start\">剥皮，拧紧</text>\n<path d=\"M20 152H196\" stroke=\"#d0342c\" stroke-width=\"15\"/>\n<path d=\"M196 152H240\" stroke=\"#c9ced6\" stroke-width=\"9\"/>\n<text x=\"270\" y=\"158\" text-anchor=\"start\">上一层锡，变成银色</text>\n<text x=\"108\" y=\"200\" text-anchor=\"middle\">外皮不能烫焦</text>\n</svg>\n"
+     ],
+     "html": "<p>用剥线钳剥掉 <b>3 mm</b> 外皮，把铜丝拧紧。小板厚 1.6 mm，剥短了穿不过去。</p><p>烙铁头碰住铜丝，送一点锡，铜丝变成银色就好。这叫上锡。</p><p>外皮缩回去或者烫焦了，说明烫得太久。剪掉这一段，重新来。</p>"
+    },
+    {
+     "kind": "step",
+     "title": "焊到孔里",
+     "pictures": [
+      "<svg xmlns=\"http://www.w3.org/2000/svg\" class=\"draw\" viewBox=\"0 0 480 236\" role=\"img\" aria-label=\"焊孔：线从一面穿过去，在另一面焊，再剪短\">\n<rect x=\"30\" y=\"104\" width=\"170\" height=\"20\" rx=\"1\" fill=\"#dfe8dc\"/>\n<rect x=\"220\" y=\"104\" width=\"230\" height=\"20\" rx=\"1\" fill=\"#dfe8dc\"/>\n<rect x=\"182\" y=\"100\" width=\"18\" height=\"28\" rx=\"1\" fill=\"#d9b25a\" stroke=\"none\"/>\n<rect x=\"220\" y=\"100\" width=\"18\" height=\"28\" rx=\"1\" fill=\"#d9b25a\" stroke=\"none\"/>\n<path d=\"M210 20V92\" stroke=\"#d0342c\" stroke-width=\"14\"/>\n<path d=\"M210 92V176\" stroke=\"#d9b25a\" stroke-width=\"8\"/>\n<path d=\"M182 128Q200 134 204 162H216Q220 134 238 128Z\" fill=\"#c9ced6\"/>\n<path d=\"M176 184L246 168\" stroke=\"#6f6f6f\" stroke-width=\"1.6\" stroke-dasharray=\"5 5\"/>\n<text x=\"228\" y=\"40\" text-anchor=\"start\">线从这一面穿过去</text>\n<text x=\"256\" y=\"156\" text-anchor=\"start\">在这一面焊</text>\n<text x=\"256\" y=\"190\" text-anchor=\"start\">多出来的剪掉</text>\n</svg>\n"
+     ],
+     "html": "<p>集线小板上的焊点是小孔。上好锡的线从一面穿过去，在另一面焊。</p><p><b>焊以前，先用纸胶带把小板和线粘在桌上，</b> 两只手才空得出来：一只拿烙铁，一只送焊锡丝。</p><p>焊好以后，把穿出来的线头剪短，留不到 1 mm。剪的时候用手挡住，线头会弹出来，别对着眼睛。</p><p>一次只焊一根。焊好就轻轻拉一下，线不能动。</p>"
+    },
+    {
+     "kind": "step",
+     "title": "焊得好不好",
+     "pictures": [
+      "<svg xmlns=\"http://www.w3.org/2000/svg\" class=\"draw\" viewBox=\"0 0 480 222\" role=\"img\" aria-label=\"四种焊点：好的像小山坡，两边光滑；锡太少，线还露着；锡成了圆球，没有粘住；两个焊点连在一起\">\n<rect x=\"10\" y=\"96\" width=\"100\" height=\"14\" rx=\"1\" fill=\"#dfe8dc\"/><rect x=\"34\" y=\"90\" width=\"52\" height=\"6\" rx=\"1\" fill=\"#d9b25a\" stroke=\"none\"/><path d=\"M35 90Q52 86 54 52Q60 42 66 52Q68 86 85 90Z\" fill=\"#c9ced6\"/><path d=\"M60 48V24\" stroke=\"#d9b25a\" stroke-width=\"7\"/><path d=\"M51 146l6 7l12 -15\" stroke=\"#1f7a3f\" stroke-width=\"3\"/><text x=\"60\" y=\"184\" text-anchor=\"middle\">好</text><text x=\"60\" y=\"208\" text-anchor=\"middle\">像小山坡</text>\n<rect x=\"130\" y=\"96\" width=\"100\" height=\"14\" rx=\"1\" fill=\"#dfe8dc\"/><rect x=\"154\" y=\"90\" width=\"52\" height=\"6\" rx=\"1\" fill=\"#d9b25a\" stroke=\"none\"/><path d=\"M180 90V24\" stroke=\"#d9b25a\" stroke-width=\"7\"/><path d=\"M166 90Q176 88 176 80H184Q184 88 194 90Z\" fill=\"#c9ced6\"/><path d=\"M173 139l14 14m0 -14l-14 14\" stroke=\"#d0342c\" stroke-width=\"3\"/><text x=\"180\" y=\"184\" text-anchor=\"middle\">锡太少</text><text x=\"180\" y=\"208\" text-anchor=\"middle\">再加一点</text>\n<rect x=\"250\" y=\"96\" width=\"100\" height=\"14\" rx=\"1\" fill=\"#dfe8dc\"/><rect x=\"274\" y=\"90\" width=\"52\" height=\"6\" rx=\"1\" fill=\"#d9b25a\" stroke=\"none\"/><path d=\"M300 60V24\" stroke=\"#d9b25a\" stroke-width=\"7\"/><circle cx=\"300\" cy=\"67\" r=\"23\" fill=\"#c9ced6\"/><path d=\"M293 139l14 14m0 -14l-14 14\" stroke=\"#d0342c\" stroke-width=\"3\"/><text x=\"300\" y=\"184\" text-anchor=\"middle\">圆球</text><text x=\"300\" y=\"208\" text-anchor=\"middle\">没有粘住</text>\n<rect x=\"362\" y=\"96\" width=\"116\" height=\"14\" rx=\"1\" fill=\"#dfe8dc\"/>\n<rect x=\"374\" y=\"90\" width=\"34\" height=\"6\" rx=\"1\" fill=\"#d9b25a\" stroke=\"none\"/>\n<rect x=\"430\" y=\"90\" width=\"34\" height=\"6\" rx=\"1\" fill=\"#d9b25a\" stroke=\"none\"/>\n<path d=\"M391 62V24M447 62V24\" stroke=\"#d9b25a\" stroke-width=\"7\"/>\n<path d=\"M374 90Q382 58 391 56Q419 72 447 56Q456 58 464 90Z\" fill=\"#c9ced6\"/>\n<path d=\"M412 139l14 14m0 -14l-14 14\" stroke=\"#d0342c\" stroke-width=\"3\"/>\n<text x=\"419\" y=\"184\" text-anchor=\"middle\">连锡</text>\n<text x=\"419\" y=\"208\" text-anchor=\"middle\">会短路</text>\n</svg>\n"
+     ],
+     "html": "<p>好的焊点像小山坡，表面发亮，看得到线埋在里面。</p><p>锡太少：再加热，补一点锡。圆球：加一点助焊膏，再加热到锡铺开。</p><p>连锡：用干净的烙铁头从两个焊点中间划过去，把多的锡带走。带不走就用吸锡带：放在锡上，用烙铁压住，锡会被吸上来。</p>"
+    },
+    {
+     "kind": "step",
+     "title": "两根线接在一起",
+     "pictures": [
+      "<svg xmlns=\"http://www.w3.org/2000/svg\" class=\"draw\" viewBox=\"0 0 480 226\" role=\"img\" aria-label=\"两根线接在一起：先套热缩管，再并排焊，最后推过来吹热\">\n<path d=\"M16 42H150\" stroke=\"#d0342c\" stroke-width=\"13\"/>\n<path d=\"M150 42H206\" stroke=\"#c9ced6\" stroke-width=\"7\"/>\n<path d=\"M330 42H270\" stroke=\"#d0342c\" stroke-width=\"13\"/>\n<path d=\"M206 48H270\" stroke=\"#c9ced6\" stroke-width=\"7\"/>\n<path d=\"M150 42H236\" stroke=\"#c9ced6\" stroke-width=\"7\"/>\n<rect x=\"34\" y=\"30\" width=\"72\" height=\"24\" rx=\"3\" fill=\"#4a4a4a\" stroke=\"none\"/>\n<text x=\"70\" y=\"78\" text-anchor=\"middle\">先套上</text>\n<text x=\"212\" y=\"78\" text-anchor=\"middle\">并排焊</text>\n<path d=\"M16 156H330\" stroke=\"#d0342c\" stroke-width=\"13\"/>\n<rect x=\"138\" y=\"142\" width=\"146\" height=\"28\" rx=\"5\" fill=\"#4a4a4a\" stroke=\"none\"/>\n<text x=\"211\" y=\"200\" text-anchor=\"middle\">推过来，用打火机侧面或吹风机吹热</text>\n<text x=\"352\" y=\"162\" text-anchor=\"start\">看不到铜</text>\n</svg>\n"
+     ],
+     "html": "<p><b>先套热缩管，再焊。</b> 忘了套，就只能拆开重来。</p><p>两根上好锡的线并排放，重叠 5 mm，用烙铁碰一下，锡化在一起就好。</p><p>冷了以后把热缩管推到中间，吹热，它会收紧。最后看不到一点铜。</p>"
+    },
+    {
+     "kind": "step",
+     "title": "万用表常用这三挡",
+     "pictures": [
+      "<svg xmlns=\"http://www.w3.org/2000/svg\" class=\"draw\" viewBox=\"0 0 480 330\" role=\"img\" aria-label=\"万用表常用这三挡：蜂鸣挡听通不通，20 kΩ 挡量电阻，直流 20 V 挡量电压\">\n<rect x=\"26\" y=\"8\" width=\"180\" height=\"304\" rx=\"14\" fill=\"#ececec\"/>\n<rect x=\"44\" y=\"24\" width=\"144\" height=\"46\" rx=\"5\" fill=\"#dfe8dc\"/>\n<text x=\"176\" y=\"57\" text-anchor=\"end\" style=\"font-size:28px\">0.00</text>\n<circle cx=\"116\" cy=\"168\" r=\"54\" fill=\"#fff\"/>\n<g transform=\"rotate(-60 116 168)\"><path d=\"M116 110V100\" stroke=\"#ff5a1f\" stroke-width=\"5\"/></g>\n<g transform=\"rotate(0 116 168)\"><path d=\"M116 110V100\" stroke=\"#ff5a1f\" stroke-width=\"5\"/></g>\n<g transform=\"rotate(60 116 168)\"><path d=\"M116 110V100\" stroke=\"#ff5a1f\" stroke-width=\"5\"/></g>\n<path d=\"M108 168L116 122L124 168Z\" fill=\"#6f6f6f\" stroke=\"none\"/>\n<circle cx=\"116\" cy=\"168\" r=\"15\" fill=\"#a8a8a8\" stroke=\"none\"/>\n<text x=\"46\" y=\"130\" text-anchor=\"middle\" style=\"font-size:22px\">♪</text>\n<text x=\"116\" y=\"93\" text-anchor=\"middle\" style=\"font-size:16px\">Ω</text>\n<text x=\"189\" y=\"130\" text-anchor=\"middle\" style=\"font-size:16px\">V⎓</text>\n<circle cx=\"80\" cy=\"268\" r=\"10\" fill=\"#1a1a1a\" stroke=\"none\"/>\n<circle cx=\"152\" cy=\"268\" r=\"10\" fill=\"#d0342c\" stroke=\"none\"/>\n<text x=\"80\" y=\"300\" text-anchor=\"middle\" style=\"font-size:13px\">COM</text>\n<text x=\"152\" y=\"300\" text-anchor=\"middle\" style=\"font-size:13px\">VΩ</text>\n<text x=\"232\" y=\"44\" text-anchor=\"start\">♪ 蜂鸣挡</text>\n<text x=\"232\" y=\"68\" text-anchor=\"start\" style=\"font-size:15px\">两支表笔碰到的地方相通，就会响</text>\n<text x=\"232\" y=\"122\" text-anchor=\"start\">Ω 20k 挡</text>\n<text x=\"232\" y=\"146\" text-anchor=\"start\" style=\"font-size:15px\">量电阻。先断电</text>\n<text x=\"232\" y=\"200\" text-anchor=\"start\">V⎓ 20 挡</text>\n<text x=\"232\" y=\"224\" text-anchor=\"start\" style=\"font-size:15px\">量 5 V。黑表笔放 GND</text>\n<text x=\"232\" y=\"268\" text-anchor=\"start\" style=\"font-size:15px\">黑线插 COM，红线插 VΩ</text>\n<text x=\"232\" y=\"292\" text-anchor=\"start\" style=\"font-size:15px\">10A 孔永远不用</text>\n</svg>\n"
+     ],
+     "html": "<p><b>蜂鸣挡</b> 看两个地方通不通。先把两支表笔碰在一起，会响，才说明表是好的。</p><p><b>20k 挡</b> 量电阻，要先断电。5.1 kΩ 的电阻应该显示 5.0 到 5.2。只显示“1”或者“OL”，就是超过了这一挡，换大一挡。</p><p><b>直流 20 V 挡</b> 量电压。USB 的 5 V 应该在 4.75 到 5.25 之间。</p><p class=\"quiet\">表的显示不动，先看电池和红表笔插的孔。</p>"
+    },
+    {
+     "kind": "step",
+     "title": "认清 USB 线的四根线",
+     "pictures": [
+      "<svg xmlns=\"http://www.w3.org/2000/svg\" class=\"draw\" viewBox=\"0 0 480 330\" role=\"img\" aria-label=\"USB 线剪开以后有四根线：红 5V，白 D−，绿 D+，黑 GND。正对插头的口，塑料在下，从左到右是 GND、D+、D−、5V\">\n<rect x=\"12\" y=\"58\" width=\"44\" height=\"44\" rx=\"2\" fill=\"#a8a8a8\" stroke=\"none\"/>\n<rect x=\"56\" y=\"48\" width=\"64\" height=\"64\" rx=\"8\" fill=\"#ececec\"/>\n<path d=\"M120 80H262\" stroke=\"#1a1a1a\" stroke-width=\"14\"/>\n<path d=\"M262 70.4C296 70.4 296 32 326 32H372\" stroke=\"#d0342c\" stroke-width=\"5\"/><path d=\"M372 32H392\" stroke=\"#d9b25a\" stroke-width=\"3\"/><text x=\"404\" y=\"38\" text-anchor=\"start\">红 5V</text>\n<path d=\"M262 76.8C296 76.8 296 64 326 64H372\" stroke=\"#b9bcc1\" stroke-width=\"5\"/><path d=\"M372 64H392\" stroke=\"#d9b25a\" stroke-width=\"3\"/><text x=\"404\" y=\"70\" text-anchor=\"start\">白 D−</text>\n<path d=\"M262 83.2C296 83.2 296 96 326 96H372\" stroke=\"#1f7a3f\" stroke-width=\"5\"/><path d=\"M372 96H392\" stroke=\"#d9b25a\" stroke-width=\"3\"/><text x=\"404\" y=\"102\" text-anchor=\"start\">绿 D+</text>\n<path d=\"M262 89.6C296 89.6 296 128 326 128H372\" stroke=\"#1a1a1a\" stroke-width=\"5\"/><path d=\"M372 128H392\" stroke=\"#d9b25a\" stroke-width=\"3\"/><text x=\"404\" y=\"134\" text-anchor=\"start\">黑 GND</text>\n<g transform=\"translate(0 176)\">\n<rect x=\"96\" y=\"10\" width=\"288\" height=\"96\" rx=\"9\" fill=\"none\"/>\n<rect x=\"103\" y=\"17\" width=\"274\" height=\"82\" rx=\"4\" fill=\"none\"/>\n<path d=\"M103 60H377v35q0 4-4 4H107q-4 0-4-4z\" fill=\"#ececec\"/>\n<rect x=\"142\" y=\"53\" width=\"28\" height=\"7\" rx=\"0\" fill=\"#d9b25a\" stroke=\"none\"/><text x=\"156\" y=\"132\" text-anchor=\"middle\">GND</text>\n<rect x=\"202\" y=\"53\" width=\"28\" height=\"7\" rx=\"0\" fill=\"#d9b25a\" stroke=\"none\"/><text x=\"216\" y=\"132\" text-anchor=\"middle\">D+</text>\n<rect x=\"250\" y=\"53\" width=\"28\" height=\"7\" rx=\"0\" fill=\"#d9b25a\" stroke=\"none\"/><text x=\"264\" y=\"132\" text-anchor=\"middle\">D−</text>\n<rect x=\"310\" y=\"53\" width=\"28\" height=\"7\" rx=\"0\" fill=\"#d9b25a\" stroke=\"none\"/><text x=\"324\" y=\"132\" text-anchor=\"middle\">5V</text>\n</g>\n</svg>\n"
+     ],
+     "html": "<p>线剪开以后，里面有四根。多数是红、白、绿、黑，<b>但是颜色不能信，每一根都要量。</b></p><p>用蜂鸣挡：一支表笔碰剪开的线头，另一支碰插头里的触点。正对插头的口，塑料在下，从左到右是 <b>GND、D+、D−、5V</b>。</p><p>量好以后，在每根线上贴一小块纸写上名字。</p><p class=\"quiet\">有的线外面还有一层铝箔或者编织的铜丝，那是屏蔽层。剪短，用绝缘胶带包好，不要碰到别的焊点。</p>"
+    },
+    {
+     "kind": "step",
+     "title": "通电以前，先量短路",
+     "pictures": [
+      "<svg xmlns=\"http://www.w3.org/2000/svg\" class=\"draw\" viewBox=\"0 0 480 214\" role=\"img\" aria-label=\"通电以前：蜂鸣挡，一支表笔碰 5V，一支碰 GND，不能一直响\">\n<rect x=\"150\" y=\"104\" width=\"180\" height=\"78\" rx=\"4\" fill=\"#dfe8dc\"/>\n<circle cx=\"190\" cy=\"128\" r=\"9\" fill=\"#d9b25a\" stroke=\"none\"/>\n<circle cx=\"223\" cy=\"128\" r=\"9\" fill=\"#d9b25a\" stroke=\"none\"/>\n<circle cx=\"257\" cy=\"128\" r=\"9\" fill=\"#d9b25a\" stroke=\"none\"/>\n<circle cx=\"290\" cy=\"128\" r=\"9\" fill=\"#d9b25a\" stroke=\"none\"/>\n<text x=\"190\" y=\"166\" text-anchor=\"middle\" style=\"font-size:15px\">5V</text>\n<text x=\"223\" y=\"166\" text-anchor=\"middle\" style=\"font-size:15px\">D−</text>\n<text x=\"257\" y=\"166\" text-anchor=\"middle\" style=\"font-size:15px\">D+</text>\n<text x=\"290\" y=\"166\" text-anchor=\"middle\" style=\"font-size:15px\">GND</text>\n<path d=\"M190 122L142 30\" stroke=\"#d0342c\" stroke-width=\"7\"/>\n<path d=\"M290 122L338 30\" stroke=\"#1a1a1a\" stroke-width=\"7\"/>\n<text x=\"112\" y=\"34\" text-anchor=\"end\">红表笔</text>\n<text x=\"368\" y=\"34\" text-anchor=\"start\">黑表笔</text>\n<text x=\"240\" y=\"206\" text-anchor=\"middle\">响一声就停可以，一直响就是短路</text>\n</svg>\n"
+     ],
+     "html": "<p><b>每次焊完都要做。</b> 不插电，用蜂鸣挡，一支表笔碰 5V，一支碰 GND。</p><p>响一声就停，正常，那是电容在充电。<b>一直响就是短路，绝对不能插电。</b> 先找连锡的地方。</p><p>再量相邻的两个焊点：5V 和 D−，D− 和 D+，D+ 和 GND，都不能一直响。</p>"
+    },
+    {
+     "kind": "step",
+     "title": "第一次通电",
+     "pictures": [
+      "<svg xmlns=\"http://www.w3.org/2000/svg\" class=\"draw\" viewBox=\"0 0 480 178\" role=\"img\" aria-label=\"第一次通电：充电头或电脑，USB 电压电流表，再接设备\">\n<rect x=\"10\" y=\"48\" width=\"104\" height=\"66\" rx=\"8\" fill=\"#ececec\"/>\n<text x=\"62\" y=\"87\" text-anchor=\"middle\">电脑</text>\n<path d=\"M114 81H158\" stroke=\"#1a1a1a\" stroke-width=\"9\"/>\n<rect x=\"158\" y=\"38\" width=\"150\" height=\"86\" rx=\"8\" fill=\"#ececec\"/>\n<rect x=\"172\" y=\"50\" width=\"122\" height=\"40\" rx=\"4\" fill=\"#fff\"/>\n<text x=\"233\" y=\"78\" text-anchor=\"middle\" style=\"font-size:15px\">5.02 V  0.18 A</text>\n<text x=\"233\" y=\"114\" text-anchor=\"middle\" style=\"font-size:14px\">电压电流表</text>\n<path d=\"M308 81H352\" stroke=\"#1a1a1a\" stroke-width=\"9\"/>\n<rect x=\"352\" y=\"48\" width=\"118\" height=\"66\" rx=\"8\" fill=\"#ececec\"/>\n<text x=\"411\" y=\"87\" text-anchor=\"middle\">夹爪或手套</text>\n<text x=\"240\" y=\"164\" text-anchor=\"middle\">电流超过旁边写的数，马上拔掉</text>\n</svg>\n"
+     ],
+     "html": "<p>中间接上 USB 电压电流表，再插到电脑上，手不要离开插头。</p><p>电压应该在 4.75 到 5.25 V。电流正常以后会稳定下来。</p><p>插头是 USB-C 的接不上这个表。那就看灯亮不亮，再摸芯片有没有发烫。</p><p><b>电流超过 0.6 A、有东西发烫、有焦味、电脑提示 USB 用电过大，马上拔掉。</b> 回到上一步找短路。</p><p>正常了，再等 1 分钟，用手指摸每一个芯片，温温的可以，烫手不行。</p>"
+    }
+   ]
+  },
+  {
+   "id": "check",
+   "title": "先试，先量",
+   "blocks": [
+    {
+     "kind": "text",
+     "html": "<p>不用焊东西。先知道买来的零件对不对，再往下做。</p>"
+    },
+    {
+     "kind": "step",
+     "title": "看一个摄像头",
+     "pictures": [
+      "<svg xmlns=\"http://www.w3.org/2000/svg\" class=\"draw\" viewBox=\"0 0 480 258\" role=\"img\" aria-label=\"摄像头的正面和侧面：板子 32 mm，孔距 28 mm，镜头前端 14 mm，板子背面到玻璃顶端 24.3 mm\">\n<rect x=\"12\" y=\"46\" width=\"160\" height=\"160\" rx=\"5\">\n</rect>\n<circle cx=\"22\" cy=\"56\" r=\"5.5\">\n</circle>\n<circle cx=\"22\" cy=\"196\" r=\"5.5\">\n</circle>\n<circle cx=\"162\" cy=\"56\" r=\"5.5\">\n</circle>\n<circle cx=\"162\" cy=\"196\" r=\"5.5\">\n</circle>\n<rect x=\"49.5\" y=\"83.5\" width=\"85\" height=\"85\" rx=\"2\">\n</rect>\n<circle class=\"solid\" cx=\"92\" cy=\"126\" r=\"35\">\n</circle>\n<path d=\"M22 50.5V34M162 50.5V34M12 206v18M172 206v18\">\n</path>\n<path class=\"length\" d=\"M22 30L162 30M22 25v10M162 25v10\">\n</path>\n<text x=\"92\" y=\"19\" text-anchor=\"middle\">28 mm</text>\n<path class=\"length\" d=\"M57 135L127 135M57 130v10M127 130v10\">\n</path>\n<text x=\"92\" y=\"125\" text-anchor=\"middle\">14 mm</text>\n<path class=\"length\" d=\"M12 228L172 228M12 223v10M172 223v10\">\n</path>\n<text x=\"92\" y=\"253\" text-anchor=\"middle\">32 mm</text>\n<rect x=\"216\" y=\"200\" width=\"160\" height=\"6\">\n</rect>\n<rect x=\"253.5\" y=\"177\" width=\"85\" height=\"23\">\n</rect>\n<rect x=\"260\" y=\"140\" width=\"72\" height=\"37\">\n</rect>\n<path d=\"M266 140V113H326V140M266 119H326M266 126H326M266 133H326\">\n</path>\n<rect class=\"solid\" x=\"261\" y=\"95.5\" width=\"70\" height=\"17.5\">\n</rect>\n<path class=\"solid\" d=\"M264 95.5A51.3 51.3 0 0 1 328 95.5z\">\n</path>\n<path d=\"M300 84.5H394M380 206H394\">\n</path>\n<path class=\"length\" d=\"M398 84.5L398 206M393 84.5h10M393 206h10\">\n</path>\n<text x=\"410\" y=\"151\">24.3 mm</text>\n</svg>\n"
+     ],
+     "html": "<p class=\"quiet\">需要：带 1.5 m USB 线的那个摄像头、1 个鱼眼镜头、电脑、检查页、卡尺</p><p>先看后面的“准备软件包”和“检查页”，再回来做。</p><p>打开检查页，选“头戴记录仪”，点“打开摄像头”。要看到清楚的画面，大小是 1920×1080，每秒约 30 张。</p><p><b>用这根 1.5 m 的线，四个摄像头都各看一次。</b> 以后哪个看不到画面，就知道是焊点的事。</p><p>再量：掰掉外框以后（见第 1 步）板子 <b>32×32 mm</b>，两个安装孔相距 <b>28 mm</b>，鱼眼镜头最前面的圆头 <b>14 mm</b>。</p><p>拧上鱼眼镜头，对好焦（见第 5 步），量板子背面到镜头顶端，图纸是 <b>24.3 mm</b>。</p><p>差 0.3 mm 以内，直接用。差得更多，先不要装，把量到的数告诉我们。</p>"
+    },
+    {
+     "kind": "step",
+     "title": "量转接板",
+     "pictures": [
+      "<svg xmlns=\"http://www.w3.org/2000/svg\" class=\"draw\" viewBox=\"0 0 480 176\" role=\"img\" aria-label=\"转接板的侧面：转接板正面到插头尖端 11.94 mm\">\n<path class=\"solid\" d=\"M124.9 121V22q0-4 4-4h66.2q4 0 4 4v99z\">\n</path>\n<rect x=\"119.7\" y=\"121\" width=\"84.6\" height=\"29.5\" rx=\"3\">\n</rect>\n<rect x=\"90\" y=\"150.5\" width=\"144\" height=\"14.4\">\n</rect>\n<path d=\"M203 18H266M238 150.5H266\">\n</path>\n<path class=\"length\" d=\"M270 18L270 150.5M265 18h10M265 150.5h10\">\n</path>\n<text x=\"284\" y=\"90\">11.94 mm</text>\n</svg>\n"
+     ],
+     "html": "<p class=\"quiet\">需要：转接板、卡尺</p><p>从有插头的那一面，量到插头尖端，图纸是 <b>11.94 mm</b>。</p><p>差 0.3 mm 以内，直接用。差得更多，把量到的数告诉我们，后底座要重新打印。</p>"
+    },
+    {
+     "kind": "step",
+     "title": "记下四根线的颜色",
+     "pictures": [
+      "<svg xmlns=\"http://www.w3.org/2000/svg\" class=\"draw\" viewBox=\"0 0 480 160\" role=\"img\" aria-label=\"正对 USB 插头的口，塑料在下：四个触点从左到右是 GND、D+、D-、5V\">\n<rect x=\"96\" y=\"10\" width=\"288\" height=\"108\" rx=\"9\">\n</rect>\n<rect x=\"103\" y=\"17\" width=\"274\" height=\"94\" rx=\"4\">\n</rect>\n<path class=\"solid\" d=\"M103 66H377v41q0 4-4 4H107q-4 0-4-4z\">\n</path>\n<g>\n<rect class=\"metal\" x=\"142\" y=\"59\" width=\"28\" height=\"7\">\n</rect>\n<text x=\"156\" y=\"145\" text-anchor=\"middle\">GND</text>\n</g>\n<g>\n<rect class=\"metal\" x=\"202\" y=\"59\" width=\"28\" height=\"7\">\n</rect>\n<text x=\"216\" y=\"145\" text-anchor=\"middle\">D+</text>\n</g>\n<g>\n<rect class=\"metal\" x=\"250\" y=\"59\" width=\"28\" height=\"7\">\n</rect>\n<text x=\"264\" y=\"145\" text-anchor=\"middle\">D-</text>\n</g>\n<g>\n<rect class=\"metal\" x=\"310\" y=\"59\" width=\"28\" height=\"7\">\n</rect>\n<text x=\"324\" y=\"145\" text-anchor=\"middle\">5V</text>\n</g>\n</svg>\n"
+     ],
+     "html": "<p class=\"quiet\">需要：万用表、带 1.5 m USB 线的那个摄像头、4 根端子线、纸和笔</p><p>摄像头背面的小插座旁边印着 <b>GND、D+、D−、5V</b>。</p><p>字看不清，就用那根 1.5 m 的线对照：正对 USB 插头看，塑料舌片在下面，四个金属片从左到右是 GND、D+、D−、5V。用蜂鸣挡量，每一片通到小插头的哪一针。</p><p>插上一根端子线，写下每一针是什么颜色。四根端子线都量，颜色要一样。</p><p><b>注意：</b><b>不要凭颜色猜。</b> 5V 和 GND 接反，摄像头马上就坏。</p>"
+    }
+   ]
+  },
+  {
+   "id": "system",
+   "title": "写入系统",
+   "blocks": [
+    {
+     "kind": "text",
+     "html": "<p>记录仪里是一台小电脑。它要两样东西：存储卡里的<b>系统</b>，和我们的<b>程序</b>。只做一次，大约 1.5 小时，大半时间在等。</p>"
+    },
+    {
+     "kind": "text",
+     "html": "<p><b>在桌上做，电脑板先不要装进盒子。</b> 以后更新程序、复制录像，也用这里的安装工具。</p>"
+    },
+    {
+     "kind": "text",
+     "html": "<p class=\"quiet\">需要：单板电脑和它盒子里的 Wi-Fi 天线、存储卡、读卡器、一台<b>能连 5 GHz Wi-Fi 的电脑</b>（硬盘空出 10 GB。没有 Wi-Fi 的台式机不行）、一根 USB-C 线和 5 V 3 A 的充电头、能上网的 Wi-Fi、软件包</p>"
+    },
+    {
+     "kind": "head",
+     "html": "<h3>准备软件包</h3>"
+    },
+    {
+     "kind": "text",
+     "html": "<p>把软件包整个<b>解压到桌面</b>。Windows：右键，“全部解压缩”。Mac：双击。</p>"
+    },
+    {
+     "kind": "text",
+     "html": "<p>不要在压缩包里直接打开文件，那样装不了。</p>"
+    },
+    {
+     "kind": "text",
+     "html": "<p>还要两个免费的小程序：Windows 装 <b>7-Zip</b>，网址 7-zip.org。写卡用 <b>balenaEtcher</b>，网址 etcher.io。只从这两个网址下载。下载不了，就找我们要。</p>"
+    },
+    {
+     "kind": "text",
+     "html": "<p>再下载单板电脑的系统，只要一个文件：<a href=\"https://github.com/radxa-build/radxa-a733/releases/download/rsdk-r9/radxa-a733_trixie_cli_r9.output_512.img.xz\" target=\"_blank\" rel=\"noreferrer\">radxa-a733_trixie_cli_r9.output_512.img.xz</a>，629 MB。下载太慢，就找我们要这个文件。</p>"
+    },
+    {
+     "kind": "text",
+     "html": "<p>它也要解压。Windows：装好 <a href=\"https://www.7-zip.org/\" target=\"_blank\" rel=\"noreferrer\">7-Zip</a>，右键点这个文件，7-Zip，“提取到当前位置”。Mac：双击。得到一个名字以 <b>.img</b> 结尾的文件。</p>"
+    },
+    {
+     "kind": "text",
+     "html": "<p class=\"quiet\">名字里要有 output_512。output_4096 是另一种卡用的。</p>"
+    },
+    {
+     "kind": "step",
+     "title": "把 Wi-Fi 写进系统文件",
+     "pictures": [
+      "<img src=\"/writing/guides/pictures/software-card.webp\" width=\"1200\" height=\"900\" loading=\"lazy\" decoding=\"async\" alt=\"\">"
+     ],
+     "html": "<p>记录仪没有屏幕和键盘，所以要先告诉它连哪个 Wi-Fi。</p><p>右键点 <b>准备系统卡.html</b>，用 Edge 或 Chrome 打开。</p><p>第 1 步，选刚才解压出来的 <b>.img</b> 文件。第 2 步，填 Wi-Fi 的名字和密码。第 3 步，点 <b>“写进去”</b>，等一两分钟。</p><p>浏览器问能不能改这个文件，点“保存更改”或者“允许”。</p><p>出现 <b>“写好了”</b>，才往下做。</p><p class=\"quiet\">名字和密码里不能有空格。公司、学校、酒店的 Wi-Fi 常常不行，用手机开一个热点最简单。</p>"
+    },
+    {
+     "kind": "step",
+     "title": "写到存储卡",
+     "pictures": [
+      "<svg xmlns=\"http://www.w3.org/2000/svg\" class=\"draw\" viewBox=\"0 0 480 176\" role=\"img\" aria-label=\"写卡的三步：选文件，选存储卡，开始烧录\">\n<path d=\"M66 40H104L124 60V122H66Z\" fill=\"#ffffff\" stroke=\"none\"/><path d=\"M66 40H104L124 60V122H66ZM104 40V60H124\" stroke=\"#6f6f6f\" stroke-width=\"1.6\"/><text x=\"95\" y=\"100\" text-anchor=\"middle\">.img</text>\n<path d=\"M213 40H257L267 50V122H213Z\" fill=\"#1a1a1a\" stroke=\"none\"/><rect x=\"220.0\" y=\"46\" width=\"4.5\" height=\"14\" rx=\"0.8\" fill=\"#d9b25a\" stroke=\"none\"/><rect x=\"227.5\" y=\"46\" width=\"4.5\" height=\"14\" rx=\"0.8\" fill=\"#d9b25a\" stroke=\"none\"/><rect x=\"235.0\" y=\"46\" width=\"4.5\" height=\"14\" rx=\"0.8\" fill=\"#d9b25a\" stroke=\"none\"/><rect x=\"242.5\" y=\"46\" width=\"4.5\" height=\"14\" rx=\"0.8\" fill=\"#d9b25a\" stroke=\"none\"/><rect x=\"250.0\" y=\"46\" width=\"4.5\" height=\"14\" rx=\"0.8\" fill=\"#d9b25a\" stroke=\"none\"/><text x=\"240\" y=\"98\" text-anchor=\"middle\" style=\"fill:#fff;font-size:13px\">microSD</text>\n<circle cx=\"385\" cy=\"81\" r=\"36\" fill=\"#2c62b8\"/><path d=\"M391 56L370 86H383L379 106L401 76H388Z\" fill=\"#ffffff\" stroke=\"none\"/>\n<path d=\"M146 81H190M182 73L190 81L182 89M290 81H334M326 73L334 81L326 89\" stroke=\"#6f6f6f\" stroke-width=\"2\"/>\n<text x=\"95\" y=\"156\" text-anchor=\"middle\">1. 从文件烧录</text><text x=\"240\" y=\"156\" text-anchor=\"middle\">2. 选择目标磁盘</text><text x=\"385\" y=\"156\" text-anchor=\"middle\">3. 现在烧录！</text>\n</svg>\n"
+     ],
+     "html": "<p class=\"quiet\">需要：存储卡、读卡器、<a href=\"https://etcher.io/\" target=\"_blank\" rel=\"noreferrer\">balenaEtcher</a></p><p>拔掉电脑上别的 U 盘和移动硬盘，只留存储卡。打开 balenaEtcher：</p><p>点 <b>“从文件烧录”</b>，选刚才那个 .img 文件。点 <b>“选择目标磁盘”</b>，选存储卡。点 <b>“现在烧录！”</b>。电脑问要不要允许，点“是”。</p><p>等 5 到 15 分钟，出现 <b>“烧录成功！”</b> 才拔卡。</p><p><b>注意：</b><b>卡里原来的东西会全部删掉。</b> 看清楚选的是存储卡，不是自己的硬盘。</p><p>写好以后，Windows 可能会问“要不要格式化”，点 <b>“取消”</b>。Mac 说读不了这张卡，点 <b>“推出”</b>。</p>"
+    },
+    {
+     "kind": "step",
+     "title": "第一次开机",
+     "pictures": [
+      "<img src=\"/writing/guides/pictures/software-first-start.webp\" width=\"1200\" height=\"900\" loading=\"lazy\" decoding=\"async\" alt=\"\">"
+     ],
+     "html": "<p>先扣上天线，做法见“扣上天线”那一步。先不要贴，让它躺在桌上。没有天线，它可能连不上 Wi-Fi。</p><p>把卡推进单板电脑背面的卡槽。板子放在干的木桌上，下面不能有金属。</p><p>充电线插在<b>靠边</b>的 USB-C 口。板上的灯亮了，<b>等 3 分钟</b>，它要自己连上 Wi-Fi。</p>"
+    },
+    {
+     "kind": "step",
+     "title": "打开安装工具",
+     "pictures": [
+      "<svg xmlns=\"http://www.w3.org/2000/svg\" class=\"draw\" viewBox=\"0 0 480 440\" role=\"img\" aria-label=\"安装工具的窗口：菜单里有第一次安装、更新程序、换回上一个程序、检查记录仪、复制录像、取日志、设置夹爪\">\n<rect x=\"0\" y=\"0\" width=\"480\" height=\"440\" rx=\"8\" fill=\"#1d1e20\" stroke=\"none\"/>\n<path d=\"M0 30V8Q0 0 8 0H472Q480 0 480 8V30Z\" fill=\"#3a3c40\" stroke=\"none\"/>\n<text x=\"240.0\" y=\"20\" text-anchor=\"middle\" style=\"font-size:13px;fill:#f2f2f2\">安装到记录仪</text>\n<text x=\"16\" y=\"61\" xml:space=\"preserve\" style=\"font-family:Menlo,Consolas,'PingFang SC','Noto Sans SC',monospace;font-size:14px;fill:#e9e9e9\">要做什么？输入数字，按回车。</text>\n<text x=\"32.856\" y=\"85\" xml:space=\"preserve\" style=\"font-family:Menlo,Consolas,'PingFang SC','Noto Sans SC',monospace;font-size:14px;fill:#e9e9e9\">1  第一次安装</text>\n<text x=\"32.856\" y=\"109\" xml:space=\"preserve\" style=\"font-family:Menlo,Consolas,'PingFang SC','Noto Sans SC',monospace;font-size:14px;fill:#e9e9e9\">2  更新程序</text>\n<text x=\"32.856\" y=\"133\" xml:space=\"preserve\" style=\"font-family:Menlo,Consolas,'PingFang SC','Noto Sans SC',monospace;font-size:14px;fill:#e9e9e9\">3  换回上一个程序</text>\n<text x=\"32.856\" y=\"157\" xml:space=\"preserve\" style=\"font-family:Menlo,Consolas,'PingFang SC','Noto Sans SC',monospace;font-size:14px;fill:#e9e9e9\">4  检查记录仪</text>\n<text x=\"32.856\" y=\"181\" xml:space=\"preserve\" style=\"font-family:Menlo,Consolas,'PingFang SC','Noto Sans SC',monospace;font-size:14px;fill:#e9e9e9\">5  把录像复制到这台电脑</text>\n<text x=\"32.856\" y=\"205\" xml:space=\"preserve\" style=\"font-family:Menlo,Consolas,'PingFang SC','Noto Sans SC',monospace;font-size:14px;fill:#e9e9e9\">6  取日志，发给我们</text>\n<text x=\"32.856\" y=\"229\" xml:space=\"preserve\" style=\"font-family:Menlo,Consolas,'PingFang SC','Noto Sans SC',monospace;font-size:14px;fill:#e9e9e9\">7  设置夹爪（只有腰带记录仪有）</text>\n<text x=\"32.856\" y=\"253\" xml:space=\"preserve\" style=\"font-family:Menlo,Consolas,'PingFang SC','Noto Sans SC',monospace;font-size:14px;fill:#e9e9e9\">8  给夹爪装上标定文件（只有腰带记录仪有）</text>\n<text x=\"32.856\" y=\"277\" xml:space=\"preserve\" style=\"font-family:Menlo,Consolas,'PingFang SC','Noto Sans SC',monospace;font-size:14px;fill:#e9e9e9\">0  退出</text>\n<text x=\"16\" y=\"301\" xml:space=\"preserve\" style=\"font-family:Menlo,Consolas,'PingFang SC','Noto Sans SC',monospace;font-size:14px;fill:#ffd479\">&gt; 1</text>\n<text x=\"16\" y=\"349\" xml:space=\"preserve\" style=\"font-family:Menlo,Consolas,'PingFang SC','Noto Sans SC',monospace;font-size:14px;fill:#e9e9e9\">这是哪一台？</text>\n<text x=\"32.856\" y=\"373\" xml:space=\"preserve\" style=\"font-family:Menlo,Consolas,'PingFang SC','Noto Sans SC',monospace;font-size:14px;fill:#e9e9e9\">1  头戴记录仪</text>\n<text x=\"32.856\" y=\"397\" xml:space=\"preserve\" style=\"font-family:Menlo,Consolas,'PingFang SC','Noto Sans SC',monospace;font-size:14px;fill:#e9e9e9\">2  腰带记录仪</text>\n<text x=\"16\" y=\"421\" xml:space=\"preserve\" style=\"font-family:Menlo,Consolas,'PingFang SC','Noto Sans SC',monospace;font-size:14px;fill:#ffd479\">&gt; 1</text>\n</svg>\n"
+     ],
+     "html": "<p>让你的电脑连上<b>同一个 Wi-Fi</b>。</p><p>Windows：双击 <b>安装到记录仪.bat</b>。出现“Windows 已保护你的电脑”，点“更多信息”，再点“仍要运行”。</p><p>Mac：双击 <b>安装到记录仪.command</b>。Mac 不让打开，就到“系统设置”的“隐私与安全性”，拉到最下面，点“仍要打开”。</p><p>输入 <b>1</b>，按回车。再问哪一台：头戴记录仪输入 <b>1</b>，按回车。</p>"
+    },
+    {
+     "kind": "step",
+     "title": "输入密码",
+     "pictures": [
+      "<svg xmlns=\"http://www.w3.org/2000/svg\" class=\"draw\" viewBox=\"0 0 480 176\" role=\"img\" aria-label=\"安装工具的窗口：问密码，输入的时候屏幕上什么都不显示\">\n<rect x=\"0\" y=\"0\" width=\"480\" height=\"176\" rx=\"8\" fill=\"#1d1e20\" stroke=\"none\"/>\n<path d=\"M0 30V8Q0 0 8 0H472Q480 0 480 8V30Z\" fill=\"#3a3c40\" stroke=\"none\"/>\n<text x=\"240.0\" y=\"20\" text-anchor=\"middle\" style=\"font-size:13px;fill:#f2f2f2\">安装到记录仪</text>\n<text x=\"16\" y=\"61\" xml:space=\"preserve\" style=\"font-family:Menlo,Consolas,'PingFang SC','Noto Sans SC',monospace;font-size:14px;fill:#e9e9e9\">找到了。第一次连接要输入密码。原来的密码是 radxa</text>\n<text x=\"16\" y=\"85\" xml:space=\"preserve\" style=\"font-family:Menlo,Consolas,'PingFang SC','Noto Sans SC',monospace;font-size:14px;fill:#e9e9e9\">下面出现 password: 以后，输入密码，按回车。输入的时候屏幕上什</text>\n<text x=\"16\" y=\"109\" xml:space=\"preserve\" style=\"font-family:Menlo,Consolas,'PingFang SC','Noto Sans SC',monospace;font-size:14px;fill:#e9e9e9\">么都不显示，这是正常的。</text>\n<text x=\"16\" y=\"157\" xml:space=\"preserve\" style=\"font-family:Menlo,Consolas,'PingFang SC','Noto Sans SC',monospace;font-size:14px;fill:#e9e9e9\">radxa@192.168.1.23&#x27;s password:</text>\n</svg>\n"
+     ],
+     "html": "<p>它会自己找记录仪。找到以后问密码，输入 <b>radxa</b>，按回车。<b>输入的时候屏幕上什么都不显示，这是正常的。</b></p><p>安装要 3 到 10 分钟。不要关窗口，不要断电。中间又问密码，还是 radxa。</p><p class=\"quiet\">没有自动找到，就再按一次回车，它会仔细找半分钟。</p>"
+    },
+    {
+     "kind": "step",
+     "title": "抄下新的 Wi-Fi",
+     "pictures": [
+      "<svg xmlns=\"http://www.w3.org/2000/svg\" class=\"draw\" viewBox=\"0 0 480 368\" role=\"img\" aria-label=\"安装好以后的窗口：写着记录仪自己的 Wi-Fi 名称和密码\">\n<rect x=\"0\" y=\"0\" width=\"480\" height=\"368\" rx=\"8\" fill=\"#1d1e20\" stroke=\"none\"/>\n<path d=\"M0 30V8Q0 0 8 0H472Q480 0 480 8V30Z\" fill=\"#3a3c40\" stroke=\"none\"/>\n<text x=\"240.0\" y=\"20\" text-anchor=\"middle\" style=\"font-size:13px;fill:#f2f2f2\">安装到记录仪</text>\n<text x=\"16\" y=\"61\" xml:space=\"preserve\" style=\"font-family:Menlo,Consolas,'PingFang SC','Noto Sans SC',monospace;font-size:14px;fill:#8fdc9a\">✓ 程序装好了。</text>\n<text x=\"16\" y=\"109\" xml:space=\"preserve\" style=\"font-family:Menlo,Consolas,'PingFang SC','Noto Sans SC',monospace;font-size:14px;fill:#e9e9e9\">Wi-Fi 名称 / name:      Recorder-A7-4F7A</text>\n<text x=\"16\" y=\"133\" xml:space=\"preserve\" style=\"font-family:Menlo,Consolas,'PingFang SC','Noto Sans SC',monospace;font-size:14px;fill:#e9e9e9\">Wi-Fi 密码 / password:  （这里是一长串字母和数字）</text>\n<text x=\"16\" y=\"181\" xml:space=\"preserve\" style=\"font-family:Menlo,Consolas,'PingFang SC','Noto Sans SC',monospace;font-size:14px;fill:#e9e9e9\">现在做三件事。上面写的 ssh 命令不用你输入，这里会替你做。</text>\n<text x=\"32.856\" y=\"205\" xml:space=\"preserve\" style=\"font-family:Menlo,Consolas,'PingFang SC','Noto Sans SC',monospace;font-size:14px;fill:#e9e9e9\">1. 把上面的 Wi-Fi 名称和密码抄下来，或者拍照。以后更新程序、</text>\n<text x=\"49.712\" y=\"229\" xml:space=\"preserve\" style=\"font-family:Menlo,Consolas,'PingFang SC','Noto Sans SC',monospace;font-size:14px;fill:#e9e9e9\">复制录像都要用它。</text>\n<text x=\"58.14\" y=\"253\" xml:space=\"preserve\" style=\"font-family:Menlo,Consolas,'PingFang SC','Noto Sans SC',monospace;font-size:14px;fill:#e9e9e9\">密码很长：用鼠标选中它，Windows 点右键、Mac 按 ⌘C，就</text>\n<text x=\"58.14\" y=\"277\" xml:space=\"preserve\" style=\"font-family:Menlo,Consolas,'PingFang SC','Noto Sans SC',monospace;font-size:14px;fill:#e9e9e9\">复制好了。连 Wi-Fi 时粘贴。</text>\n<text x=\"32.856\" y=\"301\" xml:space=\"preserve\" style=\"font-family:Menlo,Consolas,'PingFang SC','Noto Sans SC',monospace;font-size:14px;fill:#e9e9e9\">2. 等一分钟，让这台电脑连上这个 Wi-Fi。电脑会说“无法上网”，</text>\n<text x=\"49.712\" y=\"325\" xml:space=\"preserve\" style=\"font-family:Menlo,Consolas,'PingFang SC','Noto Sans SC',monospace;font-size:14px;fill:#e9e9e9\">这是正常的。</text>\n<text x=\"32.856\" y=\"349\" xml:space=\"preserve\" style=\"font-family:Menlo,Consolas,'PingFang SC','Noto Sans SC',monospace;font-size:14px;fill:#e9e9e9\">3. 回到这个窗口，按回车。我来检查记录仪。</text>\n</svg>\n"
+     ],
+     "html": "<p>装好以后，记录仪用<b>它自己的 Wi-Fi</b>，名字以 Recorder- 开头。</p><p><b>把名字和密码拍下来，存好。</b> 以后更新和复制录像都要用。它们也存进了“记录仪的 Wi-Fi.txt”，就在安装工具旁边，要复制密码就打开它。</p><p>等一分钟，让电脑连上这个 Wi-Fi。电脑说“无法上网”，这是正常的。回到窗口，按回车。</p>"
+    },
+    {
+     "kind": "step",
+     "title": "看检查结果",
+     "pictures": [
+      "<svg xmlns=\"http://www.w3.org/2000/svg\" class=\"draw\" viewBox=\"0 0 480 272\" role=\"img\" aria-label=\"检查结果的窗口：打勾的是好的，打叉的下面写着怎么办\">\n<rect x=\"0\" y=\"0\" width=\"480\" height=\"272\" rx=\"8\" fill=\"#1d1e20\" stroke=\"none\"/>\n<path d=\"M0 30V8Q0 0 8 0H472Q480 0 480 8V30Z\" fill=\"#3a3c40\" stroke=\"none\"/>\n<text x=\"240.0\" y=\"20\" text-anchor=\"middle\" style=\"font-size:13px;fill:#f2f2f2\">安装到记录仪</text>\n<text x=\"16\" y=\"61\" xml:space=\"preserve\" style=\"font-family:Menlo,Consolas,'PingFang SC','Noto Sans SC',monospace;font-size:14px;fill:#8fdc9a\">✓ 记录程序在运行：A7-4F7A，版本 2.0.1。</text>\n<text x=\"16\" y=\"85\" xml:space=\"preserve\" style=\"font-family:Menlo,Consolas,'PingFang SC','Noto Sans SC',monospace;font-size:14px;fill:#8fdc9a\">✓ 还能录大约 2 小时 10 分钟（按存储卡和电池估算）。</text>\n<text x=\"16\" y=\"109\" xml:space=\"preserve\" style=\"font-family:Menlo,Consolas,'PingFang SC','Noto Sans SC',monospace;font-size:14px;fill:#8fdc9a\">✓ 蓝牙正常，手机可以来连接。</text>\n<text x=\"16\" y=\"133\" xml:space=\"preserve\" style=\"font-family:Menlo,Consolas,'PingFang SC','Noto Sans SC',monospace;font-size:14px;fill:#8fdc9a\">✓ Wi-Fi 正常。</text>\n<text x=\"16\" y=\"157\" xml:space=\"preserve\" style=\"font-family:Menlo,Consolas,'PingFang SC','Noto Sans SC',monospace;font-size:14px;fill:#ff9d8a\">✗ 左前摄像头没找到（集线小板 USB1）。</text>\n<text x=\"32.856\" y=\"181\" xml:space=\"preserve\" style=\"font-family:Menlo,Consolas,'PingFang SC','Noto Sans SC',monospace;font-size:14px;fill:#e9e9e9\">→ 检查它的线：要接在集线小板的这个口上，两头都接牢。</text>\n<text x=\"16\" y=\"229\" xml:space=\"preserve\" style=\"font-family:Menlo,Consolas,'PingFang SC','Noto Sans SC',monospace;font-size:14px;fill:#e9e9e9\">✓ 是好的。✗ 是要处理的，→ 后面写着怎么办。还没有插上的东西会</text>\n<text x=\"16\" y=\"253\" xml:space=\"preserve\" style=\"font-family:Menlo,Consolas,'PingFang SC','Noto Sans SC',monospace;font-size:14px;fill:#e9e9e9\">显示 ✗，这是正常的。</text>\n</svg>\n"
+     ],
+     "html": "<p><b>✓ 是好的。✗ 下面一行写着怎么办。</b> 现在还没有插上的东西会显示 ✗，这是正常的。</p><p>最上面四行都是 ✓，就写好了。</p><p>现在装手机 App，见“手机 App”那一章，试一次能不能连上。那里写着“推入充电宝”，现在插着充电线就行。</p><p>现在还没有接摄像头，App 会写“头上的镜头都没有画面，看看它们的线”。看到这句，就是连上了。</p><p>连上以后，拔掉充电线。卡留在里面。天线的小圆插头直着往上挑下来，装进盒子时再扣。</p><p class=\"quiet\">那里写着“输入 sudo …”的，不用你输入。要日志就在菜单里选 6。要重启就拔掉充电线，等 5 秒，再插上。</p>"
+    },
+    {
+     "kind": "head",
+     "html": "<h3>装不上，看这里</h3>"
+    },
+    {
+     "kind": "table",
+     "html": "<table data-kind=\"wrap\"><thead><tr><th scope=\"col\">看到什么</th><th scope=\"col\">怎么办</th></tr></thead><tbody><tr><td data-of=\"看到什么\">一行拼音：Qing xian ba zheng ge ya suo bao jie ya</td><td data-of=\"怎么办\">安装工具是在压缩包里直接打开的。先把整个软件包解压</td></tr><tr><td data-of=\"看到什么\">“Windows 已保护你的电脑”</td><td data-of=\"怎么办\">点“更多信息”，再点“仍要运行”。没有这个按钮：右键点压缩包，“属性”，勾上“解除锁定”，重新解压</td></tr><tr><td data-of=\"看到什么\">Mac 说“无法检查”或者“未打开”</td><td data-of=\"怎么办\">点“完成”，再到“系统设置”的“隐私与安全性”，点“仍要打开”</td></tr><tr><td data-of=\"看到什么\">360、火绒、腾讯电脑管家拦住了</td><td data-of=\"怎么办\">点“允许”</td></tr><tr><td data-of=\"看到什么\">准备系统卡：“这个浏览器不行”</td><td data-of=\"怎么办\">不要双击。右键点它，“打开方式”，选 Edge 或 Chrome</td></tr><tr><td data-of=\"看到什么\">准备系统卡：“这个文件还没有解压”</td><td data-of=\"怎么办\">先解压名字以 .xz 结尾的文件，再选 .img</td></tr><tr><td data-of=\"看到什么\">准备系统卡：“写不进去”</td><td data-of=\"怎么办\">电脑的硬盘上空出 10 GB，再点一次</td></tr><tr><td data-of=\"看到什么\">“烧录失败”</td><td data-of=\"怎么办\">换一个读卡器或者一张卡。Windows：右键点 balenaEtcher，“以管理员身份运行”</td></tr><tr><td data-of=\"看到什么\">“没有自动找到”，“还是没有找到”</td><td data-of=\"怎么办\">通电满 3 分钟了吗？电脑连的是同一个 Wi-Fi 吗？名字和密码写对了吗？电脑上的 VPN、加速器关了吗？不确定就用手机热点，重写一次卡</td></tr><tr><td data-of=\"看到什么\">输入密码没有反应</td><td data-of=\"怎么办\">屏幕本来就不显示。输完按回车</td></tr><tr><td data-of=\"看到什么\">“没有登录成功”</td><td data-of=\"怎么办\">密码是 radxa，都是小写</td></tr><tr><td data-of=\"看到什么\">“这台电脑上没有 ssh 工具”</td><td data-of=\"怎么办\">“开始”，搜“可选功能”，添加 <b>OpenSSH 客户端</b></td></tr><tr><td data-of=\"看到什么\">“系统软件没有装上”</td><td data-of=\"怎么办\">那个 Wi-Fi 不能上网。弄好了再选一次 1</td></tr><tr><td data-of=\"看到什么\">“连接断了，没有做完”</td><td data-of=\"怎么办\">离记录仪近一点，再来一次。重复安装不会弄坏什么</td></tr><tr><td data-of=\"看到什么\">“这个地址上的记录仪和上次的不是同一台”</td><td data-of=\"怎么办\">换过卡，或者是另一台：输入 y，按回车</td></tr><tr><td data-of=\"看到什么\">手机看得到 Recorder- 开头的 Wi-Fi，电脑看不到</td><td data-of=\"怎么办\">这台电脑只认得 2.4 GHz 的 Wi-Fi。换一台电脑，或者插一个 5 GHz 的 USB 无线网卡</td></tr><tr><td data-of=\"看到什么\">装完 3 分钟，还没有 Recorder- 开头的 Wi-Fi</td><td data-of=\"怎么办\">它自己回到了原来的 Wi-Fi。电脑也连回去，选 6，把日志发给我们</td></tr></tbody></table>"
+    },
+    {
+     "kind": "text",
+     "html": "<p class=\"quiet\">还是不行，在菜单里选 <b>6</b>，把日志发给我们。里面没有录像，也没有密码。</p>"
+    }
+   ]
+  },
+  {
+   "id": "check-page",
+   "title": "检查页",
+   "blocks": [
+    {
+     "kind": "text",
+     "html": "<p>检查页是一个网页文件，叫 <b>检查页.html</b>，在软件包里。它不用安装，不联网。<b>哪里不对，屏幕上会说怎么修。</b></p>"
+    },
+    {
+     "kind": "text",
+     "html": "<p>先把整个软件包<b>解压</b>到桌面。Windows：右键，“全部解压缩”。Mac：双击。不要在压缩包里直接打开。</p>"
+    },
+    {
+     "kind": "step",
+     "title": "打开它",
+     "pictures": [
+      "<img src=\"/writing/guides/pictures/software-check-open.webp\" width=\"1200\" height=\"784\" loading=\"lazy\" decoding=\"async\" alt=\"\">"
+     ],
+     "html": "<p>Windows：右键点这个文件，打开方式，选 <b>Microsoft Edge</b>。</p><p>苹果电脑：右键点这个文件，打开方式，选 <b>Google Chrome</b>。</p><p>手机和 Safari 不行。</p><p>选你要检查的设备，点“开始”。</p>"
+    },
+    {
+     "kind": "step",
+     "title": "存下结果",
+     "pictures": [
+      "<img src=\"/writing/guides/pictures/software-check-sheet.webp\" width=\"1200\" height=\"784\" loading=\"lazy\" decoding=\"async\" alt=\"\">"
+     ],
+     "html": "<p>最后一步是结果单。写上设备编号，存成文件，或者打印出来，和验收记录表放在一起。</p><p>以后设备出了毛病，再查一次，和这一张比。</p>"
+    },
+    {
+     "kind": "head",
+     "html": "<h3>检查页出了问题</h3>"
+    },
+    {
+     "kind": "table",
+     "html": "<table data-kind=\"wrap\"><thead><tr><th scope=\"col\">看到什么</th><th scope=\"col\">怎么办</th></tr></thead><tbody><tr><td data-of=\"看到什么\">“打不开。多半是别的程序或另一个网页正在用它”</td><td data-of=\"怎么办\">关掉别的网页和写芯片的程序，拔下来再插</td></tr><tr><td data-of=\"看到什么\">“摄像头打不开”</td><td data-of=\"怎么办\">关掉微信、会议软件和别的网页</td></tr><tr><td data-of=\"看到什么\">“没有得到使用摄像头的允许”</td><td data-of=\"怎么办\">点地址栏旁边的摄像头标志，选“允许”。Windows 还要看“设置”里的“隐私和安全性”，“摄像头”</td></tr><tr><td data-of=\"看到什么\">画面很小很慢</td><td data-of=\"怎么办\">一次只接一个摄像头，直接插电脑</td></tr></tbody></table>"
+    },
+    {
+     "kind": "step",
+     "title": "看四个摄像头",
+     "pictures": [
+      "<img src=\"/writing/guides/pictures/software-check-head.webp\" width=\"1200\" height=\"784\" loading=\"lazy\" decoding=\"async\" alt=\"\">"
+     ],
+     "html": "<p>选“头戴记录仪”，点“开始”，再点“打开摄像头”。浏览器问能不能用摄像头，点“允许”。</p><p>不知道画面是哪一个，就用手挡住镜头，变黑的就是它。画面不正，点“画面倒了，转半圈”。</p><p>四个位置都点过“记下来”，就查完了。</p>"
+    }
+   ]
+  },
+  {
+   "id": "wiring",
+   "title": "接线",
+   "blocks": [
+    {
+     "kind": "text",
+     "html": "<p>四个摄像头和指示灯都接到集线小板，再用一根 505 mm 的线接到后面的单板电脑。充电宝经过转接板供电。左和右都按戴着的人来说。</p>"
+    },
+    {
+     "kind": "text",
+     "html": "<p>同名的焊在一起。买来的线颜色不统一，<b>只认板子上印的字母</b>。</p>"
+    },
+    {
+     "kind": "wide",
+     "html": "<div class=\"wide\"><svg xmlns=\"http://www.w3.org/2000/svg\" class=\"draw\" viewBox=\"0 0 480 742\" role=\"img\" aria-label=\"接线图：四个摄像头和指示灯接到集线小板，数据线从集线小板接到单板电脑中间的 USB-C 口，充电宝经转接板给单板电脑供电\">\n<rect x=\"300\" y=\"8\" width=\"172\" height=\"310\" rx=\"6\">\n</rect>\n<text x=\"408\" y=\"170\" text-anchor=\"middle\">集线小板</text>\n<g>\n<text x=\"8\" y=\"46\">左侧摄像头</text>\n<path class=\"wire\" d=\"M110 40H300\">\n</path>\n<text x=\"205\" y=\"31\" text-anchor=\"middle\">75 mm</text>\n<text x=\"311\" y=\"46\">USB4</text>\n</g>\n<g>\n<text x=\"8\" y=\"102\">左前摄像头</text>\n<path class=\"wire\" d=\"M110 96H300\">\n</path>\n<text x=\"205\" y=\"87\" text-anchor=\"middle\">42 mm</text>\n<text x=\"311\" y=\"102\">USB1</text>\n</g>\n<g>\n<text x=\"8\" y=\"236\">右前摄像头</text>\n<path class=\"wire\" d=\"M110 230H300\">\n</path>\n<text x=\"205\" y=\"221\" text-anchor=\"middle\">67 mm</text>\n<text x=\"311\" y=\"236\">USB2</text>\n</g>\n<g>\n<text x=\"8\" y=\"292\">右侧摄像头</text>\n<path class=\"wire\" d=\"M110 286H300\">\n</path>\n<text x=\"205\" y=\"277\" text-anchor=\"middle\">100 mm</text>\n<text x=\"311\" y=\"292\">USB3</text>\n</g>\n<text x=\"8\" y=\"169\">指示灯</text>\n<path class=\"wire\" d=\"M74 157H274V108H300\">\n</path>\n<text x=\"170\" y=\"148\" text-anchor=\"middle\">黑线，GND</text>\n<path class=\"wire\" stroke=\"#d0342c\" d=\"M74 169H274V218H300\">\n</path>\n<text x=\"170\" y=\"191\" text-anchor=\"middle\">红线，5V</text>\n<text x=\"408\" y=\"306\" text-anchor=\"middle\">USB_IN</text>\n<path class=\"cable\" d=\"M408 318V476\">\n</path>\n<path class=\"wire\" stroke=\"#2f7fe0\" d=\"M408 392H346V374M346 340V318\">\n</path>\n<rect x=\"339\" y=\"340\" width=\"14\" height=\"34\">\n</rect>\n<text x=\"326\" y=\"354\" text-anchor=\"end\">5.1 kΩ 直插电阻</text>\n<text x=\"326\" y=\"380\" text-anchor=\"end\">蓝线（CC）到 GND</text>\n<text x=\"394\" y=\"440\" text-anchor=\"end\">数据线 505 mm，走头带左侧</text>\n<rect x=\"240\" y=\"476\" width=\"232\" height=\"176\" rx=\"6\">\n</rect>\n<text x=\"460\" y=\"502\" text-anchor=\"end\">中间的 USB-C 口</text>\n<text x=\"460\" y=\"584\" text-anchor=\"end\">单板电脑</text>\n<text x=\"252\" y=\"556\">第 2、4 脚</text>\n<text x=\"252\" y=\"616\">第 6 脚</text>\n<rect x=\"8\" y=\"476\" width=\"130\" height=\"176\" rx=\"6\">\n</rect>\n<text x=\"20\" y=\"502\">转接板</text>\n<text x=\"126\" y=\"556\" text-anchor=\"end\">V+</text>\n<text x=\"126\" y=\"616\" text-anchor=\"end\">V-</text>\n<path class=\"wire\" stroke=\"#d0342c\" d=\"M138 550H240\">\n</path>\n<text x=\"189\" y=\"541\" text-anchor=\"middle\">红</text>\n<path class=\"wire\" d=\"M138 610H240\">\n</path>\n<text x=\"189\" y=\"601\" text-anchor=\"middle\">黑</text>\n<path class=\"cable\" d=\"M36 652V712\">\n</path>\n<text x=\"52\" y=\"688\">CC 旁焊 5.1 kΩ 贴片电阻</text>\n<text x=\"8\" y=\"736\">充电宝</text>\n<path class=\"wire\" d=\"M430 652V712\">\n</path>\n<text x=\"430\" y=\"736\" text-anchor=\"middle\">Wi-Fi 天线</text>\n</svg>\n</div>"
+    }
+   ]
+  },
+  {
+   "id": "electronics",
+   "title": "电子件",
+   "blocks": [
+    {
+     "kind": "text",
+     "html": "<p><b>先打印最后一页的验收记录表，放在手边。</b> 第 4、5、16 步量到的数马上写上，合上盒子以后就量不到了。</p>"
+    },
+    {
+     "kind": "text",
+     "html": "<p class=\"quiet\">图里深色的是这一步新装的，橙色的是小零件，浅灰的是已经装好的。</p>"
+    }
+   ],
+   "steps": [
+    1,
+    5
+   ]
+  },
+  {
+   "id": "front",
+   "title": "前盒",
+   "blocks": [],
+   "steps": [
+    6,
+    14
+   ]
+  },
+  {
+   "id": "rear",
+   "title": "后盒",
+   "blocks": [],
+   "steps": [
+    15,
+    23
+   ]
+  },
+  {
+   "id": "straps",
+   "title": "头带",
+   "blocks": [],
+   "steps": [
+    24,
+    29
+   ]
+  },
+  {
+   "id": "phone",
+   "title": "手机 App",
+   "blocks": [
+    {
+     "kind": "text",
+     "html": "<p>手机只用来开始、停止、看画面和收录像。录像先存在记录仪的卡里，手机没电也不会丢。</p>"
+    },
+    {
+     "kind": "head",
+     "html": "<h3>装到安卓手机</h3>"
+    },
+    {
+     "kind": "text",
+     "html": "<p class=\"quiet\">需要：安卓 10 或更新的手机、软件包里的 <b>记录仪.apk</b></p>"
+    },
+    {
+     "kind": "text",
+     "html": "<p>把 <b>记录仪.apk</b> 传到手机，点开它，选“安装”。</p>"
+    },
+    {
+     "kind": "text",
+     "html": "<p>手机说“未知来源的应用”，选“允许”。</p>"
+    },
+    {
+     "kind": "text",
+     "html": "<p class=\"quiet\">用微信传，文件名会变成 .apk.1。改名，把最后的 .1 删掉再点。</p>"
+    },
+    {
+     "kind": "text",
+     "html": "<p>手机不让装，就到“设置”里打开：</p>"
+    },
+    {
+     "kind": "table",
+     "html": "<table data-kind=\"wrap\"><thead><tr><th scope=\"col\">手机</th><th scope=\"col\">在哪里</th></tr></thead><tbody><tr><td data-of=\"手机\">小米</td><td data-of=\"在哪里\">隐私保护，特殊权限设置，安装未知应用</td></tr><tr><td data-of=\"手机\">华为</td><td data-of=\"在哪里\">系统和更新，<b>纯净模式</b>，关掉，装好再打开。鸿蒙 5 和更新的装不了，换一部手机</td></tr><tr><td data-of=\"手机\">荣耀</td><td data-of=\"在哪里\">安全，更多安全和隐私设置，安装外部来源应用</td></tr><tr><td data-of=\"手机\">vivo</td><td data-of=\"在哪里\">安全，更多安全设置，应用安装。它可能要指纹或者 vivo 账号，这是正常的</td></tr><tr><td data-of=\"手机\">OPPO</td><td data-of=\"在哪里\">照手机上的话做。它可能要 OPPO 账号，这是正常的</td></tr><tr><td data-of=\"手机\">三星</td><td data-of=\"在哪里\">安全和隐私，更多安全设置，安装未知应用</td></tr></tbody></table>"
+    },
+    {
+     "kind": "head",
+     "html": "<h3>让它在后台不被关掉</h3>"
+    },
+    {
+     "kind": "text",
+     "html": "<p>10 分钟的头戴录像，拷到手机大约要 8 分钟到 1 小时，屏幕会黑。手机省电会把 App 关掉，所以改一次设置。</p>"
+    },
+    {
+     "kind": "text",
+     "html": "<p>设置，应用，找到“记录仪”，把 <b>省电</b> 或者 <b>电池</b> 改成 <b>“不限制”</b>。每个牌子的名字有一点不一样。</p>"
+    },
+    {
+     "kind": "head",
+     "html": "<h3>iPhone</h3>"
+    },
+    {
+     "kind": "text",
+     "html": "<p>iPhone 版已经做好，但是现在还不能发给别人装：苹果要求先办付费的开发者账号。先用一台安卓手机。</p>"
+    },
+    {
+     "kind": "head",
+     "html": "<h3>第一次连接</h3>"
+    },
+    {
+     "kind": "text",
+     "html": "<div class=\"parts phones\"><figure><img src=\"/writing/guides/pictures/app-head-first.webp\" width=\"640\" height=\"1392\" loading=\"lazy\" decoding=\"async\" alt=\"1 推入充电宝，点“同意并连接”\"><figcaption>1 推入充电宝，点“同意并连接”<span>等大约 40 秒，它会自己找到。</span></figcaption></figure><figure><img src=\"/writing/guides/pictures/app-head-pairing.webp\" width=\"640\" height=\"1392\" loading=\"lazy\" decoding=\"async\" alt=\"2 点“允许”\"><figcaption>2 点“允许”<span>手机问能不能配对、能不能连接，都点允许。</span></figcaption></figure><figure><img src=\"/writing/guides/pictures/app-head-ready.webp\" width=\"640\" height=\"1392\" loading=\"lazy\" decoding=\"async\" alt=\"3 看到画面\"><figcaption>3 看到画面<span>连上了。以后推入充电宝就自己连。</span></figcaption></figure><figure><img src=\"/writing/guides/pictures/app-head-devices.webp\" width=\"640\" height=\"1392\" loading=\"lazy\" decoding=\"async\" alt=\"4 点“设备”\"><figcaption>4 点“设备”<span>这里写着还能录多久。点开“记录仪”，看得到空间、Wi-Fi 的名字和密码。</span></figcaption></figure></div>"
+    },
+    {
+     "kind": "text",
+     "html": "<p>第一台手机推入充电宝就能连。</p>"
+    },
+    {
+     "kind": "text",
+     "html": "<p>安卓手机说“这个 Wi-Fi 不能上网，要不要保持连接”，选 <b>保持连接</b>。它是记录仪自己的 Wi-Fi，本来就不能上网。</p>"
+    },
+    {
+     "kind": "head",
+     "html": "<h3>换一台手机</h3>"
+    },
+    {
+     "kind": "text",
+     "html": "<p>旧手机在身边：在旧手机上打开 App，点“设备”，点“记录仪”，点 <b>“再连一台手机”</b>。两分钟以内，在新手机上点“同意并连接”。</p>"
+    },
+    {
+     "kind": "text",
+     "html": "<p>旧手机不在：在新手机上点“同意并连接”，等它说“把电池拔出来，再推入”，照做。</p>"
+    }
+   ]
+  },
+  {
+   "id": "use",
+   "title": "每天怎么用",
+   "blocks": [
+    {
+     "kind": "head",
+     "html": "<h3>戴上，开始</h3>"
+    },
+    {
+     "kind": "text",
+     "html": "<div class=\"parts phones\"><figure><img src=\"/writing/guides/pictures/recorder-use-1.webp\" width=\"640\" height=\"1392\" loading=\"lazy\" decoding=\"async\" alt=\"1 推入充电宝\"><figcaption>1 推入充电宝<span>推到底，等大约 40 秒，白灯亮。</span></figcaption></figure><figure><img src=\"/writing/guides/pictures/recorder-use-2.webp\" width=\"640\" height=\"1392\" loading=\"lazy\" decoding=\"async\" alt=\"2 戴好\"><figcaption>2 戴好<span>两个盒子一前一后，头带拉到不晃、不勒。</span></figcaption></figure><figure><img src=\"/writing/guides/pictures/app-head-ready.webp\" width=\"640\" height=\"1392\" loading=\"lazy\" decoding=\"async\" alt=\"3 看一眼手机\"><figcaption>3 看一眼手机<span>上面两个画面里要看得到双手。下面两个是旁边的镜头，看得到那一边的手就行。</span></figcaption></figure><figure><img src=\"/writing/guides/pictures/app-head-recording.webp\" width=\"640\" height=\"1392\" loading=\"lazy\" decoding=\"async\" alt=\"4 点红色按钮\"><figcaption>4 点红色按钮<span>变成方块，开始计时。</span></figcaption></figure></div>"
+    },
+    {
+     "kind": "text",
+     "html": "<p>手机可以收起来。离得远了，录像也不会停。</p>"
+    },
+    {
+     "kind": "text",
+     "html": "<p><b>头戴记录仪只用手机开始和停止。</b> 手套和夹爪接在腰带记录仪上，那一台才认得拍手和夹爪的动作。</p>"
+    },
+    {
+     "kind": "head",
+     "html": "<h3>录的时候</h3>"
+    },
+    {
+     "kind": "table",
+     "html": "<table data-kind=\"wrap\"><thead><tr><th scope=\"col\">要这样</th><th scope=\"col\">为什么</th></tr></thead><tbody><tr><td data-of=\"要这样\">灯开亮，不要对着窗</td><td data-of=\"为什么\">暗了画面会糊</td></tr><tr><td data-of=\"要这样\">双手在胸口到桌面之间干活</td><td data-of=\"为什么\">四个镜头都朝这里</td></tr><tr><td data-of=\"要这样\">一件事录一段，10 分钟以内</td><td data-of=\"为什么\">拷得快，也容易找</td></tr><tr><td data-of=\"要这样\">头发、帽子不要挡住镜头</td><td data-of=\"为什么\"></td></tr><tr><td data-of=\"要这样\">旁边有人，先告诉他们你在录</td><td data-of=\"为什么\">白灯亮着，摄像头就通着电</td></tr></tbody></table>"
+    },
+    {
+     "kind": "text",
+     "html": "<p>外壳温热是正常的。额头觉得烫，就停下来，拔出充电宝。</p>"
+    },
+    {
+     "kind": "head",
+     "html": "<h3>停止，看录像</h3>"
+    },
+    {
+     "kind": "text",
+     "html": "<div class=\"parts phones\"><figure><img src=\"/writing/guides/pictures/app-head-recording.webp\" width=\"640\" height=\"1392\" loading=\"lazy\" decoding=\"async\" alt=\"1 点一下方块\"><figcaption>1 点一下方块<span>停了。</span></figcaption></figure><figure><img src=\"/writing/guides/pictures/app-head-library.webp\" width=\"640\" height=\"1392\" loading=\"lazy\" decoding=\"async\" alt=\"2 点左下角的录像\"><figcaption>2 点左下角的录像<span>刚录的在最上面。短的会自己拷到手机。</span></figcaption></figure><figure><img src=\"/writing/guides/pictures/app-head-watching.webp\" width=\"640\" height=\"1392\" loading=\"lazy\" decoding=\"async\" alt=\"3 点开看\"><figcaption>3 点开看<span>四个画面都清楚，时间没有断。</span></figcaption></figure><figure><img src=\"/writing/guides/pictures/app-head-where.webp\" width=\"640\" height=\"1392\" loading=\"lazy\" decoding=\"async\" alt=\"4 看它存在哪里\"><figcaption>4 看它存在哪里<span>手机上也有了，就可以从记录仪里删掉。</span></figcaption></figure></div>"
+    },
+    {
+     "kind": "head",
+     "html": "<h3>录得长</h3>"
+    },
+    {
+     "kind": "text",
+     "html": "<div class=\"parts phones\"><figure><img src=\"/writing/guides/pictures/app-both-ask-save.webp\" width=\"640\" height=\"1392\" loading=\"lazy\" decoding=\"async\" alt=\"手机会这样问\"><figcaption>手机会这样问<span>点“先留在记录仪上”。</span></figcaption></figure></div>"
+    },
+    {
+     "kind": "text",
+     "html": "<p>每天用电脑拷一次，见“拷贝录像，更新程序”。</p>"
+    },
+    {
+     "kind": "text",
+     "html": "<p>急着在手机上看原始画面，才点“现在存到手机”。拷完以前不要拔充电宝。</p>"
+    },
+    {
+     "kind": "head",
+     "html": "<h3>用完以后</h3>"
+    },
+    {
+     "kind": "text",
+     "html": "<p>停止录像，就可以捏住充电宝上下两条窄边，把它抽出来。<b>每次用完都要抽，记录仪没有开关。</b></p>"
+    },
+    {
+     "kind": "text",
+     "html": "<p>录像在存储卡里，不会丢。想先拷到手机，就等录像写着“在手机上”再抽。</p>"
+    },
+    {
+     "kind": "text",
+     "html": "<p>录像时不小心把充电宝拔了，也只少最后一两秒。</p>"
+    }
+   ]
+  },
+  {
+   "id": "data",
+   "title": "拷贝录像，更新程序",
+   "blocks": [
+    {
+     "kind": "text",
+     "html": "<p>短的录像会自己存到手机。<b>长的录像先留在记录仪上，每天用电脑拷一次。</b> 这一章讲怎么用电脑。</p>"
+    },
+    {
+     "kind": "text",
+     "html": "<p>都用同一个安装工具。先让电脑连上记录仪的 Wi-Fi（名字以 Recorder- 开头），再双击 <b>安装到记录仪</b>，输入数字。<b>不要在录像的时候做。</b></p>"
+    },
+    {
+     "kind": "head",
+     "html": "<h3>把录像复制到电脑</h3>"
+    },
+    {
+     "kind": "text",
+     "html": "<p>录像停下以后等十秒，再在菜单里选 <b>5</b>。它会列出每一段录像的编号和大小。<b>一次输入一段的编号</b>，按回车，拷完再拷下一段。</p>"
+    },
+    {
+     "kind": "text",
+     "html": "<p>电脑靠近记录仪，充电宝先充满。<b>每天拷一次，不要攒着：</b></p>"
+    },
+    {
+     "kind": "table",
+     "html": "<table><thead><tr><th scope=\"col\">一小时的录像</th><th scope=\"col\">多大</th><th scope=\"col\">要拷多久</th></tr></thead><tbody><tr><td data-of=\"一小时的录像\">头戴记录仪</td><td data-of=\"多大\">54 到 117 GB</td><td data-of=\"要拷多久\">45 分钟到 6 个半小时，<b>可能比一个充电宝还久</b></td></tr></tbody></table>"
+    },
+    {
+     "kind": "text",
+     "html": "<p class=\"quiet\">时间是估计的。快没电了，就在两段中间换一个充电宝。拷到一半断了，那一段要从头再来。</p>"
+    },
+    {
+     "kind": "text",
+     "html": "<p class=\"quiet\">输入 a 是全部复制，以前拷过的也会再拷一遍。</p>"
+    },
+    {
+     "kind": "text",
+     "html": "<p>复制好以后，文件夹自己打开。一段录像是一个文件夹，名字是编号、日期、时间和你起的名字：</p>"
+    },
+    {
+     "kind": "table",
+     "html": "<table><thead><tr><th scope=\"col\">文件</th><th scope=\"col\">里面是什么</th></tr></thead><tbody><tr><td data-of=\"文件\"><b>small.mp4</b></td><td data-of=\"里面是什么\">所有画面拼在一起。<b>双击看这一个</b></td></tr><tr><td data-of=\"文件\">front-left.mp4，side-right.mp4 等</td><td data-of=\"里面是什么\">头戴的每个摄像头一个，原始大小</td></tr><tr><td data-of=\"文件\">grip-left.mp4，grip-right.mp4</td><td data-of=\"里面是什么\">夹爪相机的原始画面</td></tr><tr><td data-of=\"文件\">名字以 .touch 结尾的</td><td data-of=\"里面是什么\">触觉数据，只有我们的程序能读</td></tr><tr><td data-of=\"文件\">pieces.list，take.json</td><td data-of=\"里面是什么\">清单，不要删</td></tr></tbody></table>"
+    },
+    {
+     "kind": "text",
+     "html": "<p>发给别人，要发<b>整个文件夹</b>，不要只发一个文件。录像没有声音。</p>"
+    },
+    {
+     "kind": "text",
+     "html": "<p class=\"quiet\">文件夹只有编号，没有日期：那次开机以后，手机一直没有连过。录像没问题。</p>"
+    },
+    {
+     "kind": "text",
+     "html": "<p class=\"quiet\">复制不会删掉记录仪里的录像。</p>"
+    },
+    {
+     "kind": "text",
+     "html": "<p><b>注意：</b>不要把记录仪的卡拔下来插到电脑上。电脑读不了它，还会问要不要格式化。问了就点 <b>“取消”</b>。</p>"
+    },
+    {
+     "kind": "head",
+     "html": "<h3>删掉录像，腾出空间</h3>"
+    },
+    {
+     "kind": "text",
+     "html": "<p>先确认已经复制好，再用手机 App 删。</p>"
+    },
+    {
+     "kind": "text",
+     "html": "<p><b>手机上也有的：</b> 点“设备”，点“记录仪”，点“空间”，选要删的，点“空出”。</p>"
+    },
+    {
+     "kind": "text",
+     "html": "<p><b>只拷到电脑的，在那里选不了：</b> 点“录像”，点开那一段，再照图做：</p>"
+    },
+    {
+     "kind": "text",
+     "html": "<div class=\"parts phones\"><figure><img src=\"/writing/guides/pictures/app-head-delete.webp\" width=\"640\" height=\"1392\" loading=\"lazy\" decoding=\"async\" alt=\"1 点右上角的按钮，再点“删掉”\"><figcaption>1 点右上角的按钮，再点“删掉”<span></span></figcaption></figure><figure><img src=\"/writing/guides/pictures/app-head-delete-sure.webp\" width=\"640\" height=\"1392\" loading=\"lazy\" decoding=\"async\" alt=\"2 点“真的删”\"><figcaption>2 点“真的删”<span></span></figcaption></figure></div>"
+    },
+    {
+     "kind": "text",
+     "html": "<p>删掉的先在“最近删除”里放 7 天，还找得回来。<b>这 7 天里，它们还占着空间。</b> 急着用，就点“录像”，点“最近删除”，点“现在就清掉”，再点“真的清掉，就找不回来了”。</p>"
+    },
+    {
+     "kind": "head",
+     "html": "<h3>更新程序</h3>"
+    },
+    {
+     "kind": "text",
+     "html": "<p>我们发来新的软件包，才要更新。录像、配对过的手机和标定都会保留。</p>"
+    },
+    {
+     "kind": "text",
+     "html": "<p><b>用手机：</b> 装上新的 记录仪.apk，旧的不用删。它连上记录仪，就把新程序带过去，大约一分钟。然后拔出充电宝，再推进去，新程序才开始用。</p>"
+    },
+    {
+     "kind": "text",
+     "html": "<p><b>用电脑：</b> 把新的软件包解压，双击里面的安装工具，选 <b>2</b>。窗口断开是正常的。等一分钟，重新连上记录仪的 Wi-Fi，按回车，看检查结果。</p>"
+    },
+    {
+     "kind": "text",
+     "html": "<p>新程序跑不起来，记录仪会在 4 分钟内自己换回原来的。</p>"
+    },
+    {
+     "kind": "text",
+     "html": "<p class=\"quiet\">旧软件包的文件夹先别删，“记录仪的 Wi-Fi.txt”在里面。把它搬到新的文件夹里，安装工具旁边。</p>"
+    },
+    {
+     "kind": "head",
+     "html": "<h3>换回上一个程序</h3>"
+    },
+    {
+     "kind": "text",
+     "html": "<p>新程序不好用，在菜单里选 <b>3</b>。再选一次，又换到新的。</p>"
+    },
+    {
+     "kind": "head",
+     "html": "<h3>出了问题</h3>"
+    },
+    {
+     "kind": "text",
+     "html": "<p>选 <b>4</b>，每一行 ✗ 的下面写着怎么办。</p>"
+    },
+    {
+     "kind": "text",
+     "html": "<p>还是不行，选 <b>6</b>，把日志发给我们。里面没有录像，也没有密码。</p>"
+    },
+    {
+     "kind": "text",
+     "html": "<p>说“连不上记录仪”：电脑自己换回了平时的 Wi-Fi，因为记录仪的 Wi-Fi 不能上网。重新连上 Recorder- 开头的那个，再来一次。</p>"
+    },
+    {
+     "kind": "text",
+     "html": "<p>忘了 Wi-Fi 的密码：在手机 App 里点“设备”，点“记录仪”，最下面两行就是名字和密码。</p>"
+    },
+    {
+     "kind": "head",
+     "html": "<h3>换存储卡</h3>"
+    },
+    {
+     "kind": "text",
+     "html": "<p>卡坏了，或者已经录满过约 300 次，就换一张 V30 的正品卡。原来卡里的录像，能读出来的先复制到电脑。</p>"
+    },
+    {
+     "kind": "table",
+     "html": "<table data-kind=\"wrap\"><thead><tr><th scope=\"col\">顺序</th><th scope=\"col\">做什么</th></tr></thead><tbody><tr><td data-of=\"顺序\">1</td><td data-of=\"做什么\">照“写入系统”写好新卡，做到“写到存储卡”为止</td></tr><tr><td data-of=\"顺序\">2</td><td data-of=\"做什么\">拔出充电宝。拧下底面两颗 M3×35。取后盖：先往头的方向推 1 mm，再往上提。外侧有两个卡钩，<b>不要硬掀</b>。顶带连在后盖上，不用拆</td></tr><tr><td data-of=\"顺序\">3</td><td data-of=\"做什么\">拧下电脑板上面两颗 M2×4，把板子往上提。天线、红线和黑线都很短，不要扯</td></tr><tr><td data-of=\"顺序\">4</td><td data-of=\"做什么\">换卡，照原样装回去。合上盒子</td></tr><tr><td data-of=\"顺序\">5</td><td data-of=\"做什么\">推入充电宝，等 3 分钟，再从“打开安装工具”往下做一遍</td></tr><tr><td data-of=\"顺序\">6</td><td data-of=\"做什么\">手机重新连一次</td></tr></tbody></table>"
+    },
+    {
+     "kind": "text",
+     "html": "<p class=\"quiet\">这时不用充电线。装进盒子以后，那个口插不到，由充电宝供电。</p>"
+    }
+   ]
+  },
+  {
+   "id": "charging",
+   "title": "充电和充电宝",
+   "blocks": [
+    {
+     "kind": "text",
+     "html": "<p>记录仪自己没有电池，电都来自充电宝。充电宝是买来的成品，<b>不要拆开，不要自己换电芯。</b></p>"
+    },
+    {
+     "kind": "head",
+     "html": "<h3>怎么充电</h3>"
+    },
+    {
+     "kind": "text",
+     "html": "<p>先停止录像：点手机上的红色方块。再捏住充电宝上下两条窄边抽出来。</p>"
+    },
+    {
+     "kind": "text",
+     "html": "<p>用普通的 USB-C 充电头和线，插在充电宝的 USB-C 口上。充电头 18 W 或更大，大约 2 小时充满（按容量估算，没有量过）。</p>"
+    },
+    {
+     "kind": "text",
+     "html": "<p>要用的时候再推回记录仪，等大约 40 秒，白灯亮。</p>"
+    },
+    {
+     "kind": "text",
+     "html": "<p><b>记录仪没有开关：推入就开机，拔出就关机。</b> 每次用完都把充电宝拔出来。</p>"
+    },
+    {
+     "kind": "text",
+     "html": "<p><b>注意：</b><b>不要把充电线插在记录仪上充电。</b> 记录仪上没有充电口。</p>"
+    },
+    {
+     "kind": "text",
+     "html": "<p class=\"quiet\">想录一整天，多买一个同样的充电宝轮流用。尺寸必须一样，约 112×48×9.7 mm。</p>"
+    },
+    {
+     "kind": "head",
+     "html": "<h3>一次能录多久</h3>"
+    },
+    {
+     "kind": "table",
+     "html": "<table><thead><tr><th scope=\"col\">设备</th><th scope=\"col\">按计算能录</th><th scope=\"col\">说明</th></tr></thead><tbody><tr><td data-of=\"设备\">头戴记录仪</td><td data-of=\"按计算能录\">1 到 2.5 小时</td><td data-of=\"说明\">画面越复杂，用电和存储越多</td></tr><tr><td data-of=\"设备\">腰带记录仪</td><td data-of=\"按计算能录\">2 到 3 小时</td><td data-of=\"说明\">接一个手上的设备约 3 小时，接两个约 2 小时</td></tr></tbody></table>"
+    },
+    {
+     "kind": "text",
+     "html": "<p>都没有实测。第一次充满电，从头录到自动关机，把时间记下来，以后按这个时间的八成来安排。</p>"
+    },
+    {
+     "kind": "head",
+     "html": "<h3>充电宝的安全</h3>"
+    },
+    {
+     "kind": "text",
+     "html": "<p>充电宝外壳上要有清楚的 <b>3C 标志</b>。没有标志、标志看不清、或者被召回的，不能带上国内航班。充电宝只能随身带，不能托运。</p>"
+    },
+    {
+     "kind": "text",
+     "html": "<p>录像时外壳温热是正常的。烫手（超过 45 °C）就停止录像，拔出来放凉。</p>"
+    },
+    {
+     "kind": "text",
+     "html": "<p><b>鼓包、漏液、有甜味或者焦味、摔变形，马上停用。</b> 放到室外不会着火的地方，再送到电池回收点。不要扔进垃圾桶。</p>"
+    },
+    {
+     "kind": "text",
+     "html": "<p>不要放在汽车里、阳光下或者被子里充电。充电时旁边要有人。</p>"
+    },
+    {
+     "kind": "head",
+     "html": "<h3>放着不用的时候</h3>"
+    },
+    {
+     "kind": "text",
+     "html": "<p>充电宝不要留在记录仪里。</p>"
+    },
+    {
+     "kind": "text",
+     "html": "<p>超过一周不用，充到一半（约 50% 到 60%）再放，放在阴凉干燥的地方。每三个月拿出来充一次。</p>"
+    },
+    {
+     "kind": "text",
+     "html": "<p class=\"quiet\">充电宝用两三年，或者录像时间只剩新的时候的六成，就换一个新的。</p>"
+    }
+   ]
+  },
+  {
+   "id": "upkeep",
+   "title": "保养和维修",
+   "blocks": [
+    {
+     "kind": "head",
+     "html": "<h3>什么时候做什么</h3>"
+    },
+    {
+     "kind": "table",
+     "html": "<table data-kind=\"wrap\"><thead><tr><th scope=\"col\">什么时候</th><th scope=\"col\">做什么</th></tr></thead><tbody><tr><td data-of=\"什么时候\">每次用以前</td><td data-of=\"做什么\">充电宝充满。用镜头布擦四个镜头。看手机 App 里四路画面都清楚</td></tr><tr><td data-of=\"什么时候\">每次用以后</td><td data-of=\"做什么\">停止录像，抽出充电宝。海绵和头带晾干</td></tr><tr><td data-of=\"什么时候\">每周</td><td data-of=\"做什么\">用湿布擦海绵和头带，不要用酒精擦镜头。看螺丝有没有松，数据线外皮有没有磨破</td></tr><tr><td data-of=\"什么时候\">每月</td><td data-of=\"做什么\">问我们有没有新的软件包。数一数录满过几次存储卡。用软毛刷清掉散热孔里的灰</td></tr><tr><td data-of=\"什么时候\">摔过、撞过、拆开过</td><td data-of=\"做什么\">标定录像重新录一次。有裂缝就不要再戴</td></tr></tbody></table>"
+    },
+    {
+     "kind": "head",
+     "html": "<h3>会用坏的零件</h3>"
+    },
+    {
+     "kind": "text",
+     "html": "<p>次数和时间都是估计，没有实测。先各备一份，坏了马上能换。</p>"
+    },
+    {
+     "kind": "table",
+     "html": "<table data-kind=\"wrap\"><thead><tr><th scope=\"col\">零件</th><th scope=\"col\">大约多久</th><th scope=\"col\">怎么看出来该换了</th><th scope=\"col\">换起来难不难</th></tr></thead><tbody><tr><td data-of=\"零件\">背胶海绵</td><td data-of=\"大约多久\">2 到 3 个月</td><td data-of=\"怎么看出来该换了\">压扁了不回弹，有味道</td><td data-of=\"换起来难不难\">撕掉旧的，按尺寸剪新的贴上</td></tr><tr><td data-of=\"零件\">松紧带</td><td data-of=\"大约多久\">半年到一年</td><td data-of=\"怎么看出来该换了\">拉长了，防滑胶线掉了</td><td data-of=\"换起来难不难\">按第 25、26 步重新穿</td></tr><tr><td data-of=\"零件\">存储卡</td><td data-of=\"大约多久\">录满约 300 次</td><td data-of=\"怎么看出来该换了\">App 说卡太慢，或者录像缺一段</td><td data-of=\"换起来难不难\">见“换存储卡”</td></tr><tr><td data-of=\"零件\">充电宝</td><td data-of=\"大约多久\">2 到 3 年</td><td data-of=\"怎么看出来该换了\">只能录新的时候的六成时间</td><td data-of=\"换起来难不难\">换同样型号，直接推进去</td></tr><tr><td data-of=\"零件\">数据线</td><td data-of=\"大约多久\">看弯折次数</td><td data-of=\"怎么看出来该换了\">一路或几路画面时有时无</td><td data-of=\"换起来难不难\">要重新焊，约 1 小时</td></tr></tbody></table>"
+    },
+    {
+     "kind": "head",
+     "html": "<h3>放着不用</h3>"
+    },
+    {
+     "kind": "text",
+     "html": "<p>拔出充电宝，单独放。整机装进盒子，镜头朝上，不要压。放在 10 到 30 °C、干燥、晒不到太阳的地方。</p>"
+    },
+    {
+     "kind": "text",
+     "html": "<p>重新拿出来用以前，照“每次用以前”做一遍，再录 1 分钟看看。</p>"
+    },
+    {
+     "kind": "head",
+     "html": "<h3>弄湿了</h3>"
+    },
+    {
+     "kind": "text",
+     "html": "<p>马上拔出充电宝。擦干外面，打开后盒（见“换存储卡”），放在通风的地方晾 <b>两天</b>，不要用热风吹。</p>"
+    },
+    {
+     "kind": "text",
+     "html": "<p>前盒也进了水，就停用，告诉我们。</p>"
+    },
+    {
+     "kind": "text",
+     "html": "<p>晾干以后，先量转接板的 V+ 和 V− 有没有短路。再推入充电宝，看白灯亮不亮，摸有没有发烫。</p>"
+    },
+    {
+     "kind": "text",
+     "html": "<p>充电宝进过水就不要再用。</p>"
+    }
+   ]
+  },
+  {
+   "id": "faults",
+   "title": "常见问题",
+   "blocks": [
+    {
+     "kind": "text",
+     "html": "<p>先试中间一栏。还不行，再看右边一栏。</p>"
+    },
+    {
+     "kind": "table",
+     "html": "<table data-kind=\"wrap\"><thead><tr><th scope=\"col\">看到什么</th><th scope=\"col\">先试</th><th scope=\"col\">还不行</th></tr></thead><tbody><tr><td data-of=\"看到什么\">推入充电宝，白灯不亮</td><td data-of=\"先试\">充电宝推到底。看充电宝自己有没有电</td><td data-of=\"还不行\">量转接板上的 5.1 kΩ 电阻，再量 V+ 和 V− 的两根线，见“第一次焊接”</td></tr><tr><td data-of=\"看到什么\">白灯有时亮，有时不亮</td><td data-of=\"先试\">拔出充电宝，等 10 秒，再推进去</td><td data-of=\"还不行\">中间的 USB-C 口开机后没有给电。有的单板电脑有这个毛病，把这件事告诉我们</td></tr><tr><td data-of=\"看到什么\">手机说“没找到记录仪”</td><td data-of=\"先试\">等满 40 秒，手机离它一步以内，打开蓝牙</td><td data-of=\"还不行\">看手机有没有允许 App 找“附近的设备”。再不行，见“换存储卡”</td></tr><tr><td data-of=\"看到什么\">手机说“画面过不来”</td><td data-of=\"先试\">打开手机的 Wi-Fi，关掉 VPN，点“再连一次”</td><td data-of=\"还不行\">照样能录，也能停。把手机重启一次</td></tr><tr><td data-of=\"看到什么\">有一格是黑的</td><td data-of=\"先试\">停止录像，拔出充电宝，等 10 秒再推进去</td><td data-of=\"还不行\">那一路的白色小插头松了，要打开前盒。插紧，再看焊点</td></tr><tr><td data-of=\"看到什么\">四格都是黑的</td><td data-of=\"先试\">停止录像，拔出充电宝，等 10 秒，再推进去</td><td data-of=\"还不行\">数据线断了，或者弯头没有插到底。打开后盒看，见“换存储卡”</td></tr><tr><td data-of=\"看到什么\">两格换了位置</td><td data-of=\"先试\"><b>先不要拆。</b> 用手挡住一个镜头，写下哪一格变黑，告诉我们</td><td data-of=\"还不行\">我们改一个设置，不用重新焊</td></tr><tr><td data-of=\"看到什么\">只有一格倒着</td><td data-of=\"先试\">那个摄像头装反了，见第 7 步</td><td data-of=\"还不行\"></td></tr><tr><td data-of=\"看到什么\">画面糊</td><td data-of=\"先试\">用镜头布擦镜头</td><td data-of=\"还不行\">灯开亮一点。还糊，重新对焦，见第 5 步</td></tr><tr><td data-of=\"看到什么\">手机说“存满了”</td><td data-of=\"先试\">先用电脑拷走，再到“录像”里一段一段删</td><td data-of=\"还不行\">删掉的还占着空间。清掉“最近删除”，见“删掉录像，腾出空间”</td></tr><tr><td data-of=\"看到什么\">手机说存储卡坏了</td><td data-of=\"先试\">拔出充电宝再推进去</td><td data-of=\"还不行\">见“换存储卡”</td></tr><tr><td data-of=\"看到什么\">手机说太热</td><td data-of=\"先试\">停止录像，等它变凉，不要盖住散热孔</td><td data-of=\"还不行\">室温 25 °C 还是很快就热，停用，告诉我们</td></tr><tr><td data-of=\"看到什么\">录不到原来时间的六成</td><td data-of=\"先试\">充电宝充满再试一次</td><td data-of=\"还不行\">充电宝老了，换一个同样的</td></tr><tr><td data-of=\"看到什么\">充电宝一碰就断电</td><td data-of=\"先试\">看毛毡有没有磨平，换一条新的</td><td data-of=\"还不行\">转接板的插头歪了，重新做“用充电宝对准插头”</td></tr></tbody></table>"
+    },
+    {
+     "kind": "text",
+     "html": "<p class=\"quiet\">要发给我们看的日志，见“拷贝录像，更新程序”。</p>"
+    }
+   ]
+  },
+  {
+   "id": "spec",
+   "title": "规格",
+   "blocks": [
+    {
+     "kind": "table",
+     "html": "<table data-kind=\"wrap\"><thead><tr><th scope=\"col\">项目</th><th scope=\"col\">数值</th><th scope=\"col\">怎么来的</th></tr></thead><tbody><tr><td data-of=\"项目\">用途</td><td data-of=\"数值\">戴在头上，录下双手干活的画面</td><td data-of=\"怎么来的\"></td></tr><tr><td data-of=\"项目\">摄像头</td><td data-of=\"数值\">4 个迪视安 DS52M56，1920×1080，30 帧/秒，MJPEG</td><td data-of=\"怎么来的\">厂家</td></tr><tr><td data-of=\"项目\">镜头</td><td data-of=\"数值\">180° 鱼眼，每路画面左右约 86°，上下约 152°</td><td data-of=\"怎么来的\">计算</td></tr><tr><td data-of=\"项目\">重量</td><td data-of=\"数值\">约 450 到 530 g，含充电宝</td><td data-of=\"怎么来的\">计算，摄像头多重还没有称</td></tr><tr><td data-of=\"项目\">头围</td><td data-of=\"数值\">52 到 64 cm</td><td data-of=\"怎么来的\">图纸</td></tr><tr><td data-of=\"项目\">电脑</td><td data-of=\"数值\">瑞莎 Cubie A7Z，1 GB 内存</td><td data-of=\"怎么来的\">厂家</td></tr><tr><td data-of=\"项目\">供电</td><td data-of=\"数值\">奈特科尔 NB Air 充电宝，5 V</td><td data-of=\"怎么来的\">厂家</td></tr><tr><td data-of=\"项目\">一次能录</td><td data-of=\"数值\">1 到 2.5 小时</td><td data-of=\"怎么来的\">计算</td></tr><tr><td data-of=\"项目\">存储</td><td data-of=\"数值\">128 GB microSD，V30，画面越复杂用得越快</td><td data-of=\"怎么来的\">计算</td></tr><tr><td data-of=\"项目\">无线</td><td data-of=\"数值\">蓝牙控制，5 GHz Wi-Fi 看画面和传录像，不用外网</td><td data-of=\"怎么来的\">程序</td></tr><tr><td data-of=\"项目\">手机</td><td data-of=\"数值\">安卓 10 以上。iPhone 版还没有发布</td><td data-of=\"怎么来的\">程序</td></tr><tr><td data-of=\"项目\">开机时间</td><td data-of=\"数值\">约 40 秒</td><td data-of=\"怎么来的\">估计</td></tr><tr><td data-of=\"项目\">使用温度</td><td data-of=\"数值\">0 到 35 °C</td><td data-of=\"怎么来的\">按充电宝和电脑的厂家说明取</td></tr><tr><td data-of=\"项目\">防水</td><td data-of=\"数值\">不防水</td><td data-of=\"怎么来的\"></td></tr><tr><td data-of=\"项目\">外壳</td><td data-of=\"数值\">4 件，尼龙 PA12 或者 PETG</td><td data-of=\"怎么来的\">图纸</td></tr><tr><td data-of=\"项目\">摔落</td><td data-of=\"数值\">从 1.2 m 高摔到硬地上，前盒很可能会坏</td><td data-of=\"怎么来的\">计算</td></tr></tbody></table>"
+    },
+    {
+     "kind": "text",
+     "html": "<p class=\"quiet\">写着“计算”和“估计”的数都没有实测。做好第一台以后，把实测值写进验收记录表。</p>"
+    }
+   ]
+  },
+  {
+   "id": "record",
+   "title": "验收记录表",
+   "blocks": [
+    {
+     "kind": "text",
+     "html": "<p>每台设备打印一张，做完一项写一项。有一项不合格，就先不要用。</p>"
+    },
+    {
+     "kind": "text",
+     "html": "<p><b>开始焊以前就打印好。</b> 第 2、3 行在合上盒子以前量，马上写。合上以后量不到。</p>"
+    },
+    {
+     "kind": "table",
+     "html": "<table data-kind=\"record\"><thead><tr><th scope=\"col\">测什么，怎么做</th><th scope=\"col\">合格</th></tr></thead><tbody><tr><td data-of=\"测什么，怎么做\">设备编号，写在后盒底面</td><td data-of=\"合格\">比如 H1</td></tr><tr><td data-of=\"测什么，怎么做\">断电，用蜂鸣挡量集线小板的 5V 和 GND（第 5 步），再量转接板的 V+ 和 V−（第 16 步）</td><td data-of=\"合格\">不会一直响</td></tr><tr><td data-of=\"测什么，怎么做\">断电，量两个 5.1 kΩ 电阻：数据线上的（第 4 步，套管以前），转接板上的（第 16 步）</td><td data-of=\"合格\">5.0 到 5.2 kΩ</td></tr><tr><td data-of=\"测什么，怎么做\">推入充电宝，等 40 秒，拔出。一共 10 次</td><td data-of=\"合格\">10 次白灯都亮</td></tr><tr><td data-of=\"测什么，怎么做\">手机点“同意并连接”</td><td data-of=\"合格\">1 分钟内看到四个画面</td></tr><tr><td data-of=\"测什么，怎么做\">用手一个一个挡住镜头</td><td data-of=\"合格\">变黑的是对的那一格，画面都是正的</td></tr><tr><td data-of=\"测什么，怎么做\">录 1 分钟，在手机上看</td><td data-of=\"合格\">写着“在手机上”，四个画面都能放</td></tr><tr><td data-of=\"测什么，怎么做\">录着的时候拔出充电宝，再推入</td><td data-of=\"合格\">录像还在，最多少最后 2 秒</td></tr><tr><td data-of=\"测什么，怎么做\">在软垫上方拿着整机用力甩</td><td data-of=\"合格\">充电宝不动，没有响声</td></tr><tr><td data-of=\"测什么，怎么做\">充满电，贴上温度计，一直录到关机，或者手机说“存满了”</td><td data-of=\"合格\">写下是哪一个，几分钟，最高多少度。不超过 45 °C</td></tr><tr><td data-of=\"测什么，怎么做\">标定四个镜头</td><td data-of=\"合格\">录像发给我们了，写下编号</td></tr><tr><td data-of=\"测什么，怎么做\">重量</td><td data-of=\"合格\">约 450 到 530 g</td></tr><tr><td data-of=\"测什么，怎么做\">程序版本</td><td data-of=\"合格\">App 里点“设备”，点“记录仪”，抄“软件”那一行</td></tr></tbody></table>"
+    }
+   ]
+  }
+ ],
+ "steps": [
+  {
+   "number": 1,
+   "chapter": "电子件",
+   "title": "准备四个摄像头",
+   "html": "<p class=\"quiet\">需要：4 个 DS52M56 摄像头模组、4 个 M12 鱼眼镜头、小锉刀和吹风机</p><p>板子四周有 38×38 mm 外框的话，沿着板子边上那一排小孔（邮票孔）把它掰掉，剩下 <b>32×32 mm</b>。四角的毛刺用小锉刀锉平。</p><p>拧下原装 95° 镜头，拧上鱼眼镜头。拧不动时，用吹风机稍微吹热镜头座再拧。</p><p><b>注意：</b>在干净、少灰尘的地方换镜头。灰尘落在感光芯片上，每张画面都会看到黑点。</p>"
+  },
+  {
+   "number": 2,
+   "chapter": "电子件",
+   "title": "把摄像头线焊到集线小板",
+   "html": "<p class=\"quiet\">需要：4 根 ZH 1.5 mm 端子线、1 块集线小板、电烙铁、细焊锡丝和剥线钳</p><p>从白色插头量起，按下表把四根端子线剪短。</p><p>焊到集线小板上对应的 USB 口。口的名称印在小板背面，线也从这一面穿进孔里。</p><p>每根线有四芯，焊到同名的孔：GND、D+、D−、5V。哪种颜色是哪一根，对照你自己记下的纸条。</p><p>焊好一根，就贴一小块纸，写上名字。四根线焊好以后看起来很像。</p><table><thead><tr><th scope=\"col\">摄像头</th><th scope=\"col\">线长</th><th scope=\"col\">焊到</th></tr></thead><tbody><tr><td data-of=\"摄像头\">左前</td><td data-of=\"线长\">42 mm</td><td data-of=\"焊到\">USB1</td></tr><tr><td data-of=\"摄像头\">左侧</td><td data-of=\"线长\">75 mm</td><td data-of=\"焊到\">USB4</td></tr><tr><td data-of=\"摄像头\">右前</td><td data-of=\"线长\">67 mm</td><td data-of=\"焊到\">USB2</td></tr><tr><td data-of=\"摄像头\">右侧</td><td data-of=\"线长\">100 mm</td><td data-of=\"焊到\">USB3</td></tr></tbody></table>"
+  },
+  {
+   "number": 3,
+   "chapter": "电子件",
+   "title": "焊上指示灯",
+   "html": "<p class=\"quiet\">需要：1 个 5 V 白色 LED 灯珠、电烙铁、细焊锡丝和剥线钳</p><p>先把灯的两根线剪到约 <b>20 mm</b>。</p><p>红线焊进 <b>USB2 的 5V 孔</b>。</p><p>黑线焊进 <b>USB1 的 GND 孔</b>。</p><p>这两个孔里各有一根摄像头线了。灯的线<b>不用穿孔</b>：在有焊点的那一面，搭在这个孔的焊点上，一起烫化，2 秒不动就焊住了。</p><p class=\"quiet\">灯亮着，旁边的人就知道摄像头通着电。</p>"
+  },
+  {
+   "number": 4,
+   "chapter": "电子件",
+   "title": "焊上数据线",
+   "html": "<p class=\"quiet\">需要：1 条 USB-C 数据线、1 个直插电阻 5.1 kΩ（1/8 W）、充电宝、电烙铁、细焊锡丝、剥线钳、万用表、热缩管、绝缘胶带</p><p>从 USB-C 数据线一头的弯头插头量起，在约 <b>525 mm</b> 处剪断。剪下的那段留着，第 16 步还要用。</p><p><b>先用剪下的那一段试颜色，再焊。</b> 外皮剥掉 20 mm，每根线头剥 5 mm。电阻的两只脚拧在蓝线和黑线上。几根线头分开，用胶带粘在桌上，插头插进充电宝。直流 20 V 挡，红表笔碰红线，黑表笔碰黑线，显示 4.75 到 5.25 才对。没有电压，或者显示负数，先停下，拍照告诉我们。</p><p><b>量完先拔出插头，取下电阻，再往下做。</b></p><p>长的那一段，末端的外皮剥掉约 20 mm，外皮留 <b>505 mm</b>。</p><p>按下表焊。USB_IN 有两排孔，<b>用里面的一排</b>，不用板边的。线从印着字的一面穿进去，在有芯片的一面焊。</p><p>蓝线（CC）和 GND 之间要焊上那个 <b>5.1 kΩ</b> 电阻。先套热缩管。一只脚和黑线一起焊进 GND 孔，另一只脚和蓝线焊在一起。没有它，单板电脑认不出集线小板。</p><p>用 20k 挡量电阻两头：5.0 到 5.2。对了，再用绝缘胶带把引脚和接头包严，不要碰到旁边的焊盘。</p><table><thead><tr><th scope=\"col\">线的颜色</th><th scope=\"col\">焊到</th></tr></thead><tbody><tr><td data-of=\"线的颜色\">红</td><td data-of=\"焊到\">5V</td></tr><tr><td data-of=\"线的颜色\">白</td><td data-of=\"焊到\">D−</td></tr><tr><td data-of=\"线的颜色\">绿</td><td data-of=\"焊到\">D+</td></tr><tr><td data-of=\"线的颜色\">黑</td><td data-of=\"焊到\">GND</td></tr><tr><td data-of=\"线的颜色\">蓝</td><td data-of=\"焊到\">这根是 CC，经 5.1 kΩ 电阻接 GND</td></tr></tbody></table>"
+  },
+  {
+   "number": 5,
+   "chapter": "电子件",
+   "title": "给四个镜头对焦",
+   "html": "<p class=\"quiet\">需要：万用表、电脑、检查页、指甲油</p><p>第一次通电以前，用蜂鸣挡量集线小板的 5V 和 GND，<b>不能一直响</b>。</p><p>再量四个白色插头：5V 那一针和小板的 5V 通，GND 那一针和小板的 GND 通。<b>四个都对，才插摄像头。</b></p><p>四个摄像头都插到集线小板的线上，数据线插到电脑上，白灯亮。打开检查页，选“头戴记录仪”，一个一个打开。</p><table><thead><tr><th scope=\"col\">看到什么</th><th scope=\"col\">先拔线，再</th></tr></thead><tbody><tr><td data-of=\"看到什么\">白灯不亮</td><td data-of=\"先拔线，再\">看红、黑、蓝三根线的焊点，再量电阻：5.0 到 5.2</td></tr><tr><td data-of=\"看到什么\">白灯亮，一个摄像头也看不到</td><td data-of=\"先拔线，再\">看白线和绿线：接反了，或者没焊牢</td></tr><tr><td data-of=\"看到什么\">只少一个摄像头</td><td data-of=\"先拔线，再\">和旁边的对换插头。还是它看不到，是摄像头坏了。换成另一个看不到，就补焊那根线</td></tr></tbody></table><p>慢慢转鱼眼镜头，直到一臂远的东西在画面中间和边上都清楚。</p><p>在镜头螺纹侧面点一小滴指甲油，等它干透，再拔插头。指甲油会着火，离烙铁和打火机远一点。</p>"
+  },
+  {
+   "number": 6,
+   "chapter": "前盒",
+   "title": "给每个镜头套上橡胶圈",
+   "html": "<p class=\"quiet\">需要：4 个 O 型圈</p><p>把 O 型圈撑开，套在镜头最前面那圈 <b>14 mm</b> 的圆头上，停在圆头中间，离前沿约 1 mm。</p><p>不要推到后面的螺纹上。</p><p class=\"quiet\">它用来挡灰尘和汗水。</p>"
+  },
+  {
+   "number": 7,
+   "chapter": "前盒",
+   "title": "放入四个摄像头",
+   "html": "<p class=\"quiet\">需要：1 个摄像头托架和软布</p><p>把摄像头托架放在软布上，镜头孔朝下。</p><p>把每个摄像头直着推到底，板子要贴紧四根小柱。</p><p>四个摄像头方向都一样：把托架立起来，让有长条孔的底面朝下，从板子背面看，白色插座在右上角。</p><p>这样看，从左到右是：左侧、左前、右前、右侧。</p>"
+  },
+  {
+   "number": 8,
+   "chapter": "前盒",
+   "title": "拧紧摄像头",
+   "html": "<p class=\"quiet\">需要：16 颗自攻螺丝 M2×6 和 0 号十字螺丝刀</p><p>每个摄像头拧四颗 <b>M2×6</b> 自攻螺丝。它们会自己在塑料里攻出螺纹。</p><p>四颗先都拧上，再对角轮流拧第二遍，板子不晃了就停。</p><p><b>注意：</b>拧得太紧，塑料里的螺纹会滑丝。</p>"
+  },
+  {
+   "number": 9,
+   "chapter": "前盒",
+   "title": "把集线小板装进托架",
+   "html": "<p class=\"quiet\">需要：2 颗自攻螺丝 M2×6 和 0 号十字螺丝刀</p><p>先把白色指示灯从里面推进前壁正中的小孔。底面正中的孔是螺丝孔，不要装错。</p><p>把集线小板放到三根小柱上，有芯片的一面朝向镜头。</p><p>小板焊着数据线的一头有两个半圆缺口，各拧一颗 <b>M2×6</b> 螺丝。</p><p>把数据线压进佩戴者左手边那一端的线槽。</p>"
+  },
+  {
+   "number": 10,
+   "chapter": "前盒",
+   "title": "插上四个摄像头",
+   "html": "<p>每根线插它对应的摄像头，长短看第 2 步的表，先后不限。</p><p>从后面把四个白色插头推到底。</p><p>把多余的线轻轻塞到板子后面，离托架边缘远一点。</p>"
+  },
+  {
+   "number": 11,
+   "chapter": "前盒",
+   "title": "合盖之前先测试",
+   "html": "<p class=\"quiet\">需要：电脑、检查页</p><p>把数据线插到电脑上，白灯亮。打开检查页，四个画面一个一个看：清楚，不倒，位置对。</p><p>哪一路没有画面，照第 5 步的表，现在就查。合上以后再修，要全部拆开。</p>"
+  },
+  {
+   "number": 12,
+   "chapter": "前盒",
+   "title": "给前盖装三个螺母",
+   "html": "<p class=\"quiet\">需要：1 个前盖、3 个螺母 M3 和 0 号十字螺丝刀</p><p>把前盖翻过来放，开口朝上。</p><p>两端各放一个，从靠头的一侧推进去；正中一个，从前面推进去。</p><p>用螺丝刀顶到底，让螺母孔对准螺丝孔。</p>"
+  },
+  {
+   "number": 13,
+   "chapter": "前盒",
+   "title": "合上前盒",
+   "html": "<p>把托架转正，底面朝下。检查一遍：外壳边缘上不能压着任何一根线。</p><p>把前盖从上面扣到托架上。</p><p class=\"quiet\">合上以后，外壳会夹住数据线。按计算，拉线的力传不到焊点。</p>"
+  },
+  {
+   "number": 14,
+   "chapter": "前盒",
+   "title": "从下面拧三颗螺丝",
+   "html": "<p class=\"quiet\">需要：2 颗螺丝 M3×35、1 颗螺丝 M3×8 和 2.5 mm 内六角扳手</p><p>按住前盖，把前盒翻过来，从底面拧：两端用 <b>M3×35</b> 长螺丝，正中用 <b>M3×8</b> 短螺丝。</p><p>拧到缝隙合拢就停。</p>"
+  },
+  {
+   "number": 15,
+   "chapter": "后盒",
+   "title": "贴毛毡和天线",
+   "html": "<p class=\"quiet\">需要：1 个后底座、1 条背胶毛毡、1 根 WiFi 天线和剪刀</p><p>毛毡剪成 <b>90×19 mm</b>，贴在后底座中间那道隔板上，朝头的一面。它让充电宝插进去后不晃动。</p><p>WiFi 天线平贴在外壁的里侧，靠佩戴者左手边。</p><p class=\"quiet\">天线一般随单板电脑附带，先查盒子里有没有。</p>"
+  },
+  {
+   "number": 16,
+   "chapter": "后盒",
+   "title": "焊两根供电线",
+   "html": "<p class=\"quiet\">需要：1 块转接板、1 个贴片电阻 5.1 kΩ（0603）、1 块单板电脑、电烙铁、细焊锡丝、剥线钳、镊子、万用表</p><p>先把 <b>5.1 kΩ</b> 贴片电阻焊到转接板 CC 旁边的两个空焊盘上。有了它，充电宝才会给电。</p><p>它很小：先在一个焊盘上化一点锡。镊子夹住电阻，推进化开的锡里，先拿开烙铁，再松开镊子。再焊另一头。用 20k 挡量两头：5.0 到 5.2。</p><p>从第 4 步剩下的数据线里取出红线和黑线，各剪约 <b>48 mm</b>。</p><p>转接板这一头：线头剥 3 mm，从有插头的一面穿进 V+、V− 孔，在另一面焊。</p><p>电脑这一头：红线剥 5 mm，同时搭在排针（电脑板边上的一排金属针）第 2、4 两根脚上一起焊。黑线剥 2 mm，焊在第 6 脚上。第 2、4、6 脚在靠板边的那一排，从有天线座（金色的小圆座）的一头数，是前三根。针脚下面的塑料通常是红、红、黑，板上印着“2”。</p><table><thead><tr><th scope=\"col\">线</th><th scope=\"col\">转接板</th><th scope=\"col\">单板电脑的排针</th></tr></thead><tbody><tr><td data-of=\"线\">红</td><td data-of=\"转接板\">V+</td><td data-of=\"单板电脑的排针\">第 2 脚和第 4 脚</td></tr><tr><td data-of=\"线\">黑</td><td data-of=\"转接板\">V−</td><td data-of=\"单板电脑的排针\">第 6 脚</td></tr></tbody></table><p><b>注意：</b>接错脚会烧坏单板电脑。焊完务必用万用表蜂鸣挡检查三件事：V+ 通第 2、4 脚，V− 通第 6 脚，V+ 和 V− 之间不能一直响，响一声就停是正常的。充电宝插着时，绝不要同时从 USB-C 口外接供电。</p>"
+  },
+  {
+   "number": 17,
+   "chapter": "后盒",
+   "title": "把数据线插到单板电脑上",
+   "html": "<p class=\"quiet\">需要：写好系统的存储卡、充满电的充电宝</p><p><b>还没有写卡，就先做“写入系统”那一章。</b> 后盒合上以后，卡就拿不到了。</p><p>单板电脑断电。把卡推进背面的卡槽，在离天线座远的那一头。</p><p>把前盒引来的弯头数据线插进<b>中间</b>的 USB-C 口，线头朝向旁边另一个 USB-C 口，不要朝 HDMI 口。</p><p>板子放在干的木桌上，下面不能有金属。转接板的插头直接插进充电宝，等 40 秒，白灯要亮。拔掉再接，<b>连续 10 次</b>。有一次不亮，就停在这里，告诉我们。</p><p><b>注意：</b>现在就把卡和线插好。单板电脑装进盒子以后，没有地方插拔。</p>"
+  },
+  {
+   "number": 18,
+   "chapter": "后盒",
+   "title": "把单板电脑装进后底座",
+   "html": "<p class=\"quiet\">需要：2 颗自攻螺丝 M2×4 和 0 号十字螺丝刀</p><p>接口和插头朝下，排针朝外，把板子放到隔板外侧（没贴毛毡的那一面），那里有两个凸台。</p><p>往下放，再朝隔板推：下边卡进两个托槽，上边靠住凸台。</p><p>把数据线压进插头旁边的线夹，再压进佩戴者左手边的线槽。</p><p>上面两个角的孔里，各拧一颗 <b>M2×4</b> 短螺丝。下面两个孔不用。</p><p><b>注意：</b>这里只能用 4 mm 长的螺丝。用 6 mm 会顶穿隔板、顶坏充电宝。</p>"
+  },
+  {
+   "number": 19,
+   "chapter": "后盒",
+   "title": "装上转接板",
+   "html": "<p class=\"quiet\">需要：2 颗自攻螺丝 M2×6 和 0 号十字螺丝刀</p><p>从佩戴者左手边，把金属插头穿过厚壁上的槽，让板子平贴在壁上。焊着线的一边朝外壁，不要朝头。</p><p>板子有四个孔，只有对角的两个对着螺丝孔。各拧一颗 <b>M2×6</b> 螺丝，先不要拧紧。</p>"
+  },
+  {
+   "number": 20,
+   "chapter": "后盒",
+   "title": "用充电宝对准插头",
+   "html": "<p class=\"quiet\">需要：0 号十字螺丝刀、充满电的充电宝、绝缘胶带</p><p><b>注意：</b><b>只有这一步要带电拧螺丝。</b> 先用绝缘胶带盖住转接板上的焊点和排针上的两根线，螺丝刀不要碰到焊点。</p><p>拿充电宝来对位：USB-C 插口朝里，在上半部分。从佩戴者右手边推到底，直到插上转接板插头。</p><p>保持插着的状态，把转接板的两颗螺丝拧紧，再把充电宝抽出来，撕掉绝缘胶带。</p>"
+  },
+  {
+   "number": 21,
+   "chapter": "后盒",
+   "title": "扣上天线",
+   "html": "<p>把金色的小圆插头垂直对准单板电脑上的小圆座，轻轻按下，听到“咔”的一声即扣紧。</p><p><b>注意：</b>这种 IPEX 小插头只经得起几次插拔。扣上以后不要反复拔。</p>"
+  },
+  {
+   "number": 22,
+   "chapter": "后盒",
+   "title": "给后盖装两个螺母",
+   "html": "<p class=\"quiet\">需要：1 个后盖、2 个螺母 M3 和 0 号十字螺丝刀</p><p>把后盖翻过来放，开口朝上。</p><p>两端各放一个螺母，从靠头的一侧推进去，用螺丝刀顶到底，让螺母对准螺丝孔。</p>"
+  },
+  {
+   "number": 23,
+   "chapter": "后盒",
+   "title": "合上后盒",
+   "html": "<p class=\"quiet\">需要：2 颗螺丝 M3×35 和 2.5 mm 内六角扳手</p><p><b>合上以前再看一次：</b> 卡插好了，弯头线插到底了，天线扣上了，没有线压在边上。</p><p>放后盖时，先往头的方向偏约 <b>1 mm</b>。盘着的数据线不要贴着外壁。</p><p>再往外推，直到边缘对齐。这时两个卡钩会钩住外侧的边。</p><p>按住后盖，把后盒翻过来，从底面拧两颗 <b>M3×35</b> 长螺丝，缝隙合拢就停。</p>"
+  },
+  {
+   "number": 24,
+   "chapter": "头带",
+   "title": "贴三块海绵垫",
+   "html": "<p class=\"quiet\">需要：3 块背胶软海绵和剪刀</p><p>先剪两块 <b>42×30 mm</b>，贴在前盒靠头的一面，左右各一块。再剪一块 <b>100×30 mm</b>，贴在后盒靠头的一面正中。</p><p>额头正中空出约 <b>50 mm</b> 不贴，也不要盖住上面的散热孔和穿顶带的开口。</p><p><b>注意：</b>一定要用软聚氨酯海绵，不要用硬 EVA 泡棉，否则会把额头压疼。</p><p class=\"quiet\">正中不贴，头带就不容易拉弯前盒，四个摄像头的相对角度更稳。</p>"
+  },
+  {
+   "number": 25,
+   "chapter": "头带",
+   "title": "穿头带",
+   "html": "<p class=\"quiet\">需要：730 mm 防滑松紧带、2 个日字扣、剪刀和打火机</p><p>剪 <b>730 mm</b> 松紧带。切口用打火机蓝焰轻轻烤 1 秒防散边。化开的带子很烫，等 10 秒再碰。有防滑硅胶线的一面朝头。</p><p>先穿后面：从后盒两根头带柱的背后（离头远的一面）穿过去，中间一段横过后脑。</p><p>再穿前面：两端各先套上一个日字扣，绕过前盒的头带柱，再穿回日字扣。多出来的一截留在外侧。</p>"
+  },
+  {
+   "number": 26,
+   "chapter": "头带",
+   "title": "穿顶带",
+   "html": "<p class=\"quiet\">需要：510 mm 防滑松紧带、2 个日字扣、剪刀和打火机</p><p>再剪 <b>510 mm</b> 松紧带，两头也轻烤防散边。防滑胶线朝头。</p><p>前端先套上一个日字扣，从前盒靠头一面的开口穿进去，绕过里面的横杆，从顶上的长缝穿出来，再穿回日字扣。</p><p>后端也先套上一个日字扣，从后盒带环靠头的一侧往下穿，从外侧绕上来，再穿回日字扣。调好松紧，余带留在外侧。</p>"
+  },
+  {
+   "number": 27,
+   "chapter": "头带",
+   "title": "把数据线绑到头带上",
+   "html": "<p class=\"quiet\">需要：2 条魔术贴扎带</p><p>在佩戴者左手边绑两条魔术贴扎带，把数据线固定在头带上。接头朝外侧，不要顶着头皮。</p><p>数据线留一点松量，头带拉长时才不会扯到接头。</p>"
+  },
+  {
+   "number": 28,
+   "chapter": "头带",
+   "title": "装上充电宝",
+   "html": "<p class=\"quiet\">需要：1 个充满电的奈特科尔 NB Air 充电宝</p><p>从佩戴者右手边推到底，插口朝里，在上半部分。</p><p>推到底就开机，等大约 40 秒，额头的白灯亮起。拔出就关机，没有别的开关。</p><p>要取下来充电，先停止录像，再捏住充电宝上下两条窄边抽出来。</p>"
+  },
+  {
+   "number": 29,
+   "chapter": "头带",
+   "title": "标定四个镜头",
+   "html": "<p>标定就是量出四个镜头各自朝哪里。不标定也能录像，但是算不出手在空间里的准确位置。先做完前面的“写入系统”，和验收记录表里标定以上的各行。</p><p class=\"quiet\">需要：标定海报、手机、直尺、胶带</p><p>文件是软件包里“打印文件”、“标定”文件夹的 <b>标定海报</b>，和夹爪用同一张。请打印店用<b>哑面纸</b>，按原尺寸印 <b>914×610 mm</b>，不要缩放。先量海报左下角的细线，正好 100 mm。</p><p>海报平贴在墙上，和胸口一样高，不能有气泡和折痕。</p><p>戴好记录仪，站在海报前面约 40 cm，开始录。慢慢转头、转身、蹲下，让海报依次到<b>每个镜头</b>的正中和四个角。每换一个位置，<b>停一秒</b>。一共录 2 分钟。</p><p>照“拷贝录像，更新程序”，把这一段复制到电脑。大约 2 到 4 GB，微信发不了：把<b>整个文件夹</b>压缩成 zip，传到网盘，把链接发给我们。结果由我们算、由我们保存，你们不用再装什么。</p><p class=\"quiet\">拆开过、摔过，都要重新录一次。</p>"
+  }
+ ]
+}

@@ -57,23 +57,32 @@ export const LOOKS = {
   shell: { color: 0xe3e4e6, roughness: 0.6, night: 0xcfd0d3 },
   mould: { color: 0x5a5e63, roughness: 0.6, night: 0x6b7076 },
   pit: { color: 0x484c51, roughness: 0.6, night: 0x565a60 },
+  print: { color: 0xe3e4e6, roughness: 0.6, night: 0xcfd0d3 },
+  soft: { color: 0x2c2d2f, roughness: 0.55, night: 0x55575a },
   steel: { color: 0xd4d6d9, roughness: 0.36, metalness: 0.55 },
+  can: { color: 0x9ea2a7, roughness: 0.3, metalness: 0.85 },
   black: { color: 0x2c2d2f, roughness: 0.55, night: 0x55575a },
-  ivory: { color: 0xe9e2d0, roughness: 0.55 },
   tin: { color: 0xc6c7ca, roughness: 0.34, metalness: 0.9 },
+  gold: { color: 0xd9b25a, roughness: 0.32, metalness: 0.85 },
   chip: { color: 0x26272a, roughness: 0.5, night: 0x34363a },
-  dot: { color: 0x66686c, roughness: 0.6 },
+  dot: { color: 0x8d9095, roughness: 0.6 },
   brown: { color: 0xa98255, roughness: 0.55 },
-  blue: { color: 0x1f4c9c, roughness: 0.42 },
-  yellow: { color: 0xe8c23c, roughness: 0.5 },
   white: { color: 0xf3f3f2, roughness: 0.55 },
-  cap: { color: 0x3a3b3e, roughness: 0.5 },
   back: { color: 0x15573a, roughness: 0.4 },
-  edge: { color: 0xb5a878, roughness: 0.7 },
-  brass: { color: 0xd3ab58, roughness: 0.3, metalness: 0.95 },
   ceramic: { color: 0xe7e6e1, roughness: 0.42 },
-  wire: { color: 0xb2491f, roughness: 0.32, metalness: 0.7 },
-  thread: { color: 0x3c3e42, roughness: 0.9, night: 0x26272a },
+  hem: { color: 0x7f8287, roughness: 0.9, night: 0x6f7276 },
+  strap: { color: 0x3d3f43, roughness: 0.95, night: 0x5b5d61 },
+  nylon: { color: 0xe9e6dc, roughness: 0.42 },
+  slot: { color: 0x6d6a61, roughness: 1 },
+  tape: { color: 0xf4ecd8, roughness: 0.6 },
+  thread: { color: 0x26272a, roughness: 0.9, night: 0x1d1e20 },
+  mark: { color: ORANGE, roughness: 0.6 },
+  'wire-black': { color: 0x26272a, roughness: 0.5, night: 0x4a4b4e },
+  'wire-red': { color: 0xc02a22, roughness: 0.5 },
+  'wire-green': { color: 0x1f7a3f, roughness: 0.5 },
+  'wire-white': { color: 0xf1f1ef, roughness: 0.5 },
+  'wire-yellow': { color: 0xe8b81f, roughness: 0.5 },
+  'wire-blue': { color: 0x2560c4, roughness: 0.5 },
   silicone: {
     color: 0xf4f6f5,
     roughness: 0.32,
@@ -82,68 +91,48 @@ export const LOOKS = {
   },
 } as const satisfies Record<string, Look>
 
-/** what the shader needs from a picture of the copper: red covered copper, green bare metal, blue print or opening */
-interface Copper {
-  readonly film: number
-  readonly covered: number
-  readonly metal: number
-  readonly third: number
-  readonly roughness: number
-}
-const FLEX: Copper = {
-  film: 0xc8842c,
-  covered: 0xdc9f4b,
-  metal: 0xf0c873,
-  third: 0x9c6a2a,
-  roughness: 0.4,
-}
-const BOARD: Copper = {
-  film: 0x125239,
-  covered: 0x1d6b4b,
-  metal: 0xe0a584,
-  third: 0xf1f1ee,
-  roughness: 0.42,
-}
-
-const copper = (mask: Texture, look: Copper): Coat => {
-  const material = new MeshStandardMaterial({
-    color: look.film,
-    map: mask,
-    roughness: look.roughness,
-  })
-  const uniforms: Record<string, IUniform> = {
-    uCovered: { value: new Color(look.covered) },
-    uMetal: { value: new Color(look.metal) },
-    uThird: { value: new Color(look.third) },
-  }
+/** the board as it is ordered. The picture shows its colours. What is gold in it shines like metal */
+export const flexCoat = (picture: Texture): Coat => {
+  const material = new MeshStandardMaterial({ map: picture, roughness: 0.42 })
   material.onBeforeCompile = (shader) => {
-    Object.assign(shader.uniforms, uniforms)
     shader.fragmentShader = shader.fragmentShader
       .replace(
-        '#include <common>',
-        '#include <common>\nuniform vec3 uCovered, uMetal, uThird;'
-      )
-      .replace(
-        '#include <map_fragment>',
-        `vec3 mask = texture2D(map, vMapUv).rgb;
-        diffuseColor.rgb = mix(diffuseColor.rgb, uCovered, mask.r);
-        diffuseColor.rgb = mix(diffuseColor.rgb, uThird, mask.b * (1.0 - mask.g));
-        diffuseColor.rgb = mix(diffuseColor.rgb, uMetal, mask.g);`
-      )
-      .replace(
         '#include <roughnessmap_fragment>',
-        'float roughnessFactor = mix(roughness, 0.3, mask.g);'
+        `float gold = smoothstep(0.42, 0.54, sampledDiffuseColor.g)
+          * (1.0 - smoothstep(0.3, 0.5, sampledDiffuseColor.b));
+        float roughnessFactor = mix(roughness, 0.3, gold);`
       )
       .replace(
         '#include <metalnessmap_fragment>',
-        'float metalnessFactor = 0.9 * mask.g;'
+        'float metalnessFactor = 0.9 * gold;'
       )
   }
-  material.customProgramCacheKey = () => 'copper'
-  return coat(material, look.film, look.film)
+  material.customProgramCacheKey = () => 'flex'
+  return coat(material, 0xffffff, 0xffffff)
 }
-export const flexCoat = (mask: Texture): Coat => copper(mask, FLEX)
-export const boardCoat = (mask: Texture): Coat => copper(mask, BOARD)
+
+/** Moves something towards the eye by a fraction of a millimetre, only for the question what lies in front of what: a pit in a plate that has no hole */
+export const lift = ({ material }: Coat, by: number): void => {
+  const before = material.onBeforeCompile
+  material.onBeforeCompile = (shader, renderer) => {
+    before.call(material, shader, renderer)
+    shader.vertexShader = shader.vertexShader.replace(
+      '#include <project_vertex>',
+      `#include <project_vertex>
+      vec4 nearer = projectionMatrix * (mvPosition + vec4(0.0, 0.0, ${by.toFixed(2)}, 0.0));
+      gl_Position.z = nearer.z / nearer.w * gl_Position.w;`
+    )
+  }
+  material.customProgramCacheKey = () => `lift${by}`
+}
+
+/** a picture on something that does not shine */
+export const paperCoat = (picture: Texture): Coat =>
+  coat(
+    new MeshStandardMaterial({ map: picture, roughness: 0.95 }),
+    0xffffff,
+    0xdadada
+  )
 
 /** black film. Where something presses on a touch point, an orange dot lights up in it */
 export const filmCoat = (press: Texture): Coat => {
