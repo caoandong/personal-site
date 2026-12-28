@@ -120,7 +120,7 @@
     },
     {
      "kind": "table",
-     "html": "<table data-kind=\"list\"><thead><tr><th scope=\"col\">名称</th><th scope=\"col\">规格</th><th scope=\"col\">数量</th><th scope=\"col\">去哪里买</th></tr></thead><tbody><tr><td data-of=\"名称\">单板电脑</td><td data-of=\"规格\">瑞莎 Radxa Cubie A7Z，1 GB 内存，带排针，V1.1。不要买不带排针的，也不要买 A7A、A7S</td><td data-of=\"数量\">1 块</td><td data-of=\"去哪里买\"><a href=\"https://item.taobao.com/item.htm?id=968681855237\" target=\"_blank\" rel=\"noreferrer\">瑞莎计算机(深圳)有限公司（淘宝）</a>，选“1GB 运行内存，带排针 V1.1”，约 ¥170</td></tr><tr><td data-of=\"名称\">Wi-Fi 天线</td><td data-of=\"规格\">一小片黑色的薄片，带一根 5 cm 的细线和金色的小圆插头</td><td data-of=\"数量\">1 根</td><td data-of=\"去哪里买\">在单板电脑的盒子里</td></tr><tr><td data-of=\"名称\">microSD 存储卡</td><td data-of=\"规格\">海康存储 HIKSEMI，128 GB，V30。不要买没有 V30 标志的</td><td data-of=\"数量\">1 张</td><td data-of=\"去哪里买\"><a href=\"https://detail.tmall.com/item.htm?id=1085690950071\" target=\"_blank\" rel=\"noreferrer\">HIKSEMI旗舰店（天猫）</a>，选“【128G】读速200M/s”，约 ¥166</td></tr><tr><td data-of=\"名称\">充电宝</td><td data-of=\"规格\">奈特科尔 NITECORE NB Air，约 112×48×9.7 mm，约 89 g，USB-C，18 W，外壳要有 3C 标志。尺寸必须一样。不要买 NB Plus、NB10000</td><td data-of=\"数量\">1 个</td><td data-of=\"去哪里买\"><a href=\"https://item.taobao.com/item.htm?id=930254303818\" target=\"_blank\" rel=\"noreferrer\">淘宝店</a>，选“NB Air”，约 ¥135</td></tr><tr><td data-of=\"名称\">USB-C 公头转接板，立式</td><td data-of=\"规格\">PY TYPE-C 公头 16P 转 5P，板子 16×16 mm，插头高出板面约 12 mm。要公头，不要母座。不要带排针的</td><td data-of=\"数量\">1 块</td><td data-of=\"去哪里买\"><a href=\"https://detail.1688.com/offer/739310413166.html\" target=\"_blank\" rel=\"noreferrer\">深圳市鹏宇兴业科技有限公司</a>，选“焊接好座子”，约 ¥3</td></tr><tr><td data-of=\"名称\">USB 集线小板，一拖四，带插座</td><td data-of=\"规格\">输入是 USB-C 口，输出是一排四个 USB-A 口（侧插），5 V，不用焊。不要买只有焊孔的，不要买输入是 Micro 口或 USB-A 口的</td><td data-of=\"数量\">1 块</td><td data-of=\"去哪里买\"><a href=\"https://detail.1688.com/offer/1101782893178.html\" target=\"_blank\" rel=\"noreferrer\">深圳市永业电子科技有限公司</a>，选“1转4分线器 输入Type C 接口”，约 ¥16</td></tr><tr><td data-of=\"名称\">贴片电阻 5.1 kΩ</td><td data-of=\"规格\">0603，±1%</td><td data-of=\"数量\">1 个</td><td data-of=\"去哪里买\"><a href=\"https://so.szlcsc.com/global.html?k=C23186\" target=\"_blank\" rel=\"noreferrer\">立创商城</a>，选“C23186”，约 ¥0.01</td></tr></tbody></table>"
+     "html": "<table data-kind=\"list\"><thead><tr><th scope=\"col\">名称</th><th scope=\"col\">规格</th><th scope=\"col\">数量</th><th scope=\"col\">去哪里买</th></tr></thead><tbody><tr><td data-of=\"名称\">单板电脑</td><td data-of=\"规格\">瑞莎 Radxa Cubie A7Z，1 GB 内存，带排针，V1.1。不要买不带排针的，也不要买 A7A、A7S</td><td data-of=\"数量\">1 块</td><td data-of=\"去哪里买\"><a href=\"https://item.taobao.com/item.htm?id=968681855237\" target=\"_blank\" rel=\"noreferrer\">瑞莎计算机(深圳)有限公司（淘宝）</a>，选“1GB 运行内存，带排针 V1.1”，约 ¥170</td></tr><tr><td data-of=\"名称\"><span style=\"white-space:nowrap\">Wi-Fi</span> 天线</td><td data-of=\"规格\">一小片黑色的薄片，带一根 5 cm 的细线和金色的小圆插头</td><td data-of=\"数量\">1 根</td><td data-of=\"去哪里买\">在单板电脑的盒子里</td></tr><tr><td data-of=\"名称\">microSD 存储卡</td><td data-of=\"规格\">海康存储 HIKSEMI，128 GB，V30。不要买没有 V30 标志的</td><td data-of=\"数量\">1 张</td><td data-of=\"去哪里买\"><a href=\"https://detail.tmall.com/item.htm?id=1085690950071\" target=\"_blank\" rel=\"noreferrer\">HIKSEMI旗舰店（天猫）</a>，选“【128G】读速200M/s”，约 ¥166</td></tr><tr><td data-of=\"名称\">充电宝</td><td data-of=\"规格\">奈特科尔 NITECORE NB Air，约 112×48×9.7 mm，约 89 g，<span style=\"white-space:nowrap\">USB-C</span>，18 W，外壳要有 3C 标志。尺寸必须一样。不要买 NB Plus、NB10000</td><td data-of=\"数量\">1 个</td><td data-of=\"去哪里买\"><a href=\"https://item.taobao.com/item.htm?id=930254303818\" target=\"_blank\" rel=\"noreferrer\">淘宝店</a>，选“NB Air”，约 ¥135</td></tr><tr><td data-of=\"名称\"><span style=\"white-space:nowrap\">USB-C</span> 公头转接板，立式</td><td data-of=\"规格\">PY TYPE-C 公头 16P 转 5P，板子 16×16 mm，插头高出板面约 12 mm。要公头，不要母座。不要带排针的</td><td data-of=\"数量\">1 块</td><td data-of=\"去哪里买\"><a href=\"https://detail.1688.com/offer/739310413166.html\" target=\"_blank\" rel=\"noreferrer\">深圳市鹏宇兴业科技有限公司</a>，选“焊接好座子”，约 ¥3</td></tr><tr><td data-of=\"名称\">USB 集线小板，一拖四，带插座</td><td data-of=\"规格\">输入是 <span style=\"white-space:nowrap\">USB-C</span> 口，输出是一排四个 <span style=\"white-space:nowrap\">USB-A</span> 口（侧插），5 V，不用焊。不要买只有焊孔的，不要买输入是 Micro 口或 <span style=\"white-space:nowrap\">USB-A</span> 口的</td><td data-of=\"数量\">1 块</td><td data-of=\"去哪里买\"><a href=\"https://detail.1688.com/offer/1101782893178.html\" target=\"_blank\" rel=\"noreferrer\">深圳市永业电子科技有限公司</a>，选“1转4分线器 输入Type C 接口”，约 ¥16</td></tr><tr><td data-of=\"名称\">贴片电阻 5.1 kΩ</td><td data-of=\"规格\">0603，±1%</td><td data-of=\"数量\">1 个</td><td data-of=\"去哪里买\"><a href=\"https://so.szlcsc.com/global.html?k=C23186\" target=\"_blank\" rel=\"noreferrer\">立创商城</a>，选“C23186”，约 ¥0.01</td></tr></tbody></table>"
     },
     {
      "kind": "head",
@@ -128,7 +128,7 @@
     },
     {
      "kind": "table",
-     "html": "<table data-kind=\"list\"><thead><tr><th scope=\"col\">名称</th><th scope=\"col\">规格</th><th scope=\"col\">数量</th><th scope=\"col\">去哪里买</th></tr></thead><tbody><tr><td data-of=\"名称\">USB-C 数据线，两头都是弯头</td><td data-of=\"规格\">两头都是 90° 弯头，5 芯，60 W。头戴用 1 米（要剪），腰带用 0.3 米（不剪）。只能充电、不能传数据的不行</td><td data-of=\"数量\">1 根</td><td data-of=\"去哪里买\"><a href=\"https://detail.1688.com/offer/725341095168.html\" target=\"_blank\" rel=\"noreferrer\">东莞市库拉斯电子有限公司</a>，选“双弯头CC线 -60W（5芯）；0.3米”，约 ¥8</td></tr><tr><td data-of=\"名称\">尼龙扎带</td><td data-of=\"规格\">2.5×100 mm，黑色，100 条左右一包</td><td data-of=\"数量\">10 条</td><td data-of=\"去哪里买\"><a href=\"https://detail.1688.com/offer/899423710131.html\" target=\"_blank\" rel=\"noreferrer\">义乌市物昇日用品厂</a>，选“黑色小号2.5*100mm”，约 ¥0.8（100 条）</td></tr><tr><td data-of=\"名称\">魔术贴扎带</td><td data-of=\"规格\">12×150 mm，黑色</td><td data-of=\"数量\">10 条</td><td data-of=\"去哪里买\"><a href=\"https://detail.1688.com/offer/905195465209.html\" target=\"_blank\" rel=\"noreferrer\">深圳市三扣魔术贴有限公司</a>，选“12*150mm 黑色”，约 ¥0.05</td></tr></tbody></table>"
+     "html": "<table data-kind=\"list\"><thead><tr><th scope=\"col\">名称</th><th scope=\"col\">规格</th><th scope=\"col\">数量</th><th scope=\"col\">去哪里买</th></tr></thead><tbody><tr><td data-of=\"名称\"><span style=\"white-space:nowrap\">USB-C</span> 数据线，两头都是弯头</td><td data-of=\"规格\">两头都是 90° 弯头，5 芯，60 W。头戴用 1 米（要剪），腰带用 0.3 米（不剪）。只能充电、不能传数据的不行</td><td data-of=\"数量\">1 根</td><td data-of=\"去哪里买\"><a href=\"https://detail.1688.com/offer/725341095168.html\" target=\"_blank\" rel=\"noreferrer\">东莞市库拉斯电子有限公司</a>，选“双弯头CC线 -60W（5芯）；0.3米”，约 ¥8</td></tr><tr><td data-of=\"名称\">尼龙扎带</td><td data-of=\"规格\">2.5×100 mm，黑色，100 条左右一包</td><td data-of=\"数量\">10 条</td><td data-of=\"去哪里买\"><a href=\"https://detail.1688.com/offer/899423710131.html\" target=\"_blank\" rel=\"noreferrer\">义乌市物昇日用品厂</a>，选“黑色小号2.5*100mm”，约 ¥0.8（100 条）</td></tr><tr><td data-of=\"名称\">魔术贴扎带</td><td data-of=\"规格\">12×150 mm，黑色</td><td data-of=\"数量\">10 条</td><td data-of=\"去哪里买\"><a href=\"https://detail.1688.com/offer/905195465209.html\" target=\"_blank\" rel=\"noreferrer\">深圳市三扣魔术贴有限公司</a>，选“12*150mm 黑色”，约 ¥0.05</td></tr></tbody></table>"
     },
     {
      "kind": "head",
@@ -158,7 +158,7 @@
     },
     {
      "kind": "table",
-     "html": "<table data-kind=\"wrap\"><thead><tr><th scope=\"col\">名称</th><th scope=\"col\">规格</th><th scope=\"col\">去哪里买</th></tr></thead><tbody><tr><td data-of=\"名称\">焊接工具套装</td><td data-of=\"规格\">80 W 数显电烙铁、万用表、烙铁架、镊子、剥线钳等 18 件，220 V</td><td data-of=\"去哪里买\"><a href=\"https://detail.1688.com/offer/891263681698.html\" target=\"_blank\" rel=\"noreferrer\">深圳市百利威实业有限公司</a>，选“18件套数显80W（中规220V）黑色”，约 ¥35。下单前问清楚里面有没有万用表和剥线钳。已经有电烙铁和万用表就不买</td></tr><tr><td data-of=\"名称\">焊锡丝</td><td data-of=\"规格\">含松香，0.6 mm，50 g 一卷</td><td data-of=\"去哪里买\"><a href=\"https://detail.1688.com/offer/549253043163.html\" target=\"_blank\" rel=\"noreferrer\">中山市高焊电子有限公司</a>，选“50g 0.6mm 小黄人”，约 ¥2。含铅，焊完洗手</td></tr><tr><td data-of=\"名称\">存储卡读卡器</td><td data-of=\"规格\">USB 3.0，能插 microSD 卡</td><td data-of=\"去哪里买\"><a href=\"https://detail.1688.com/offer/45139099080.html\" target=\"_blank\" rel=\"noreferrer\">深圳市福田区金祥凯数码经营部</a>，选“川宇 C307”，约 ¥4.5</td></tr><tr><td data-of=\"名称\">USB 电压电流表</td><td data-of=\"规格\">USB-A 公头和母座</td><td data-of=\"去哪里买\"><a href=\"https://detail.1688.com/offer/740293515836.html\" target=\"_blank\" rel=\"noreferrer\">深圳市福田区明志微电子商行</a>，约 ¥3。通电时一眼看出短路</td></tr><tr><td data-of=\"名称\">热缩管</td><td data-of=\"规格\">黑色，直径 2 mm 和 4 mm 各 1 m，普通的。6 mm 的 1 m，要 <b>3 倍收缩</b> 的</td><td data-of=\"去哪里买\">附近五金店，或者淘宝搜“热缩管 黑色 2mm 4mm”和“3倍热缩管 6mm”</td></tr><tr><td data-of=\"名称\">内六角扳手</td><td data-of=\"规格\">2.5 mm</td><td data-of=\"去哪里买\">附近五金店。也要做夹爪，就只买夹爪用的那套加长的</td></tr><tr><td data-of=\"名称\">十字螺丝刀</td><td data-of=\"规格\">0 号，PH0</td><td data-of=\"去哪里买\">附近五金店</td></tr><tr><td data-of=\"名称\">吸锡带</td><td data-of=\"规格\">宽 2 mm，一小卷</td><td data-of=\"去哪里买\">淘宝搜“吸锡带 2mm”。两个焊点连在一起时，用它吸掉多的锡</td></tr><tr><td data-of=\"名称\">助焊膏</td><td data-of=\"规格\">中性，一小盒</td><td data-of=\"去哪里买\">淘宝搜“助焊膏 中性”。焊点不圆、不亮时加一点</td></tr><tr><td data-of=\"名称\">洞洞板</td><td data-of=\"规格\">5×7 cm，练习焊接用</td><td data-of=\"去哪里买\">淘宝搜“洞洞板 5×7”。会焊接的人不用买</td></tr><tr><td data-of=\"名称\">USB 转接头</td><td data-of=\"规格\">能传数据的。电脑没有 USB-A 口（长方形的）：C 公头转 A 母口。没有 USB-C 口：A 公头转 C 母口</td><td data-of=\"去哪里买\">附近电脑店。电脑两种口都有，就不买</td></tr><tr><td data-of=\"名称\">卡尺</td><td data-of=\"规格\">能量到 0.1 mm</td><td data-of=\"去哪里买\">附近五金店。量相机、集线小板和线的外皮</td></tr></tbody></table>"
+     "html": "<table data-kind=\"wrap\"><thead><tr><th scope=\"col\">名称</th><th scope=\"col\">规格</th><th scope=\"col\">去哪里买</th></tr></thead><tbody><tr><td data-of=\"名称\">焊接工具套装</td><td data-of=\"规格\">80 W 数显电烙铁、万用表、烙铁架、镊子、剥线钳等 18 件，220 V</td><td data-of=\"去哪里买\"><a href=\"https://detail.1688.com/offer/891263681698.html\" target=\"_blank\" rel=\"noreferrer\">深圳市百利威实业有限公司</a>，选“18件套数显80W（中规220V）黑色”，约 ¥35。下单前问清楚里面有没有万用表和剥线钳。已经有电烙铁和万用表就不买</td></tr><tr><td data-of=\"名称\">焊锡丝</td><td data-of=\"规格\">含松香，0.6 mm，50 g 一卷</td><td data-of=\"去哪里买\"><a href=\"https://detail.1688.com/offer/549253043163.html\" target=\"_blank\" rel=\"noreferrer\">中山市高焊电子有限公司</a>，选“50g 0.6mm 小黄人”，约 ¥2。含铅，焊完洗手</td></tr><tr><td data-of=\"名称\">存储卡读卡器</td><td data-of=\"规格\">USB 3.0，能插 microSD 卡</td><td data-of=\"去哪里买\"><a href=\"https://detail.1688.com/offer/45139099080.html\" target=\"_blank\" rel=\"noreferrer\">深圳市福田区金祥凯数码经营部</a>，选“川宇 C307”，约 ¥4.5</td></tr><tr><td data-of=\"名称\">USB 电压电流表</td><td data-of=\"规格\"><span style=\"white-space:nowrap\">USB-A</span> 公头和母座</td><td data-of=\"去哪里买\"><a href=\"https://detail.1688.com/offer/740293515836.html\" target=\"_blank\" rel=\"noreferrer\">深圳市福田区明志微电子商行</a>，约 ¥3。通电时一眼看出短路</td></tr><tr><td data-of=\"名称\">热缩管</td><td data-of=\"规格\">黑色，直径 2 mm 和 4 mm 各 1 m，普通的。6 mm 的 1 m，要 <b>3 倍收缩</b> 的</td><td data-of=\"去哪里买\">附近五金店，或者淘宝搜“热缩管 黑色 2mm 4mm”和“3倍热缩管 6mm”</td></tr><tr><td data-of=\"名称\">内六角扳手</td><td data-of=\"规格\">2.5 mm</td><td data-of=\"去哪里买\">附近五金店。也要做夹爪，就只买夹爪用的那套加长的</td></tr><tr><td data-of=\"名称\">十字螺丝刀</td><td data-of=\"规格\">0 号，PH0</td><td data-of=\"去哪里买\">附近五金店</td></tr><tr><td data-of=\"名称\">吸锡带</td><td data-of=\"规格\">宽 2 mm，一小卷</td><td data-of=\"去哪里买\">淘宝搜“吸锡带 2mm”。两个焊点连在一起时，用它吸掉多的锡</td></tr><tr><td data-of=\"名称\">助焊膏</td><td data-of=\"规格\">中性，一小盒</td><td data-of=\"去哪里买\">淘宝搜“助焊膏 中性”。焊点不圆、不亮时加一点</td></tr><tr><td data-of=\"名称\">洞洞板</td><td data-of=\"规格\">5×7 cm，练习焊接用</td><td data-of=\"去哪里买\">淘宝搜“洞洞板 5×7”。会焊接的人不用买</td></tr><tr><td data-of=\"名称\">USB 转接头</td><td data-of=\"规格\">能传数据的。电脑没有 <span style=\"white-space:nowrap\">USB-A</span> 口（长方形的）：C 公头转 A 母口。没有 <span style=\"white-space:nowrap\">USB-C</span> 口：A 公头转 C 母口</td><td data-of=\"去哪里买\">附近电脑店。电脑两种口都有，就不买</td></tr><tr><td data-of=\"名称\">卡尺</td><td data-of=\"规格\">能量到 0.1 mm</td><td data-of=\"去哪里买\">附近五金店。量相机、集线小板和线的外皮</td></tr></tbody></table>"
     },
     {
      "kind": "head",
@@ -166,7 +166,7 @@
     },
     {
      "kind": "table",
-     "html": "<table data-kind=\"wrap\"><thead><tr><th scope=\"col\">名称</th><th scope=\"col\">规格</th><th scope=\"col\">做什么用</th></tr></thead><tbody><tr><td data-of=\"名称\">手机</td><td data-of=\"规格\">安卓 10 或更新。iPhone 版还没有发布</td><td data-of=\"做什么用\">每台记录仪一部</td></tr><tr><td data-of=\"名称\">电脑</td><td data-of=\"规格\">Windows 或苹果，硬盘空出 10 GB，能连 5 GHz 的 Wi-Fi</td><td data-of=\"做什么用\">写系统，装程序，拷贝录像</td></tr><tr><td data-of=\"名称\">充电头和 USB-C 线</td><td data-of=\"规格\">5 V 3 A 就能用，18 W 的充得快一点</td><td data-of=\"做什么用\">写系统和给充电宝充电用</td></tr><tr><td data-of=\"名称\">USB-C 数据线</td><td data-of=\"规格\">能传数据的，普通的就行。电脑没有 USB-C 口，就用 A 转 C 的</td><td data-of=\"做什么用\">试集线小板</td></tr><tr><td data-of=\"名称\">温度计</td><td data-of=\"规格\">能贴在外壳上的，或者测温枪</td><td data-of=\"做什么用\">验收时量外壳</td></tr><tr><td data-of=\"名称\">吹风机或打火机</td><td data-of=\"规格\"></td><td data-of=\"做什么用\">烤热缩管用</td></tr><tr><td data-of=\"名称\">镜头布，软毛刷</td><td data-of=\"规格\"></td><td data-of=\"做什么用\">擦镜头，清散热孔</td></tr><tr><td data-of=\"名称\">斜口钳，尖嘴钳，细砂纸，剪刀，直尺，绝缘胶带，纸胶带，记号笔</td><td data-of=\"规格\"></td><td data-of=\"做什么用\">剪线，夹扎带，打磨，做记号</td></tr><tr><td data-of=\"名称\">5 升的水桶，绳子，软布，小贴纸</td><td data-of=\"规格\"></td><td data-of=\"做什么用\">试线能不能拉住，给口做记号</td></tr></tbody></table>"
+     "html": "<table data-kind=\"wrap\"><thead><tr><th scope=\"col\">名称</th><th scope=\"col\">规格</th><th scope=\"col\">做什么用</th></tr></thead><tbody><tr><td data-of=\"名称\">手机</td><td data-of=\"规格\">安卓 10 或更新。iPhone 版还没有发布</td><td data-of=\"做什么用\">每台记录仪一部</td></tr><tr><td data-of=\"名称\">电脑</td><td data-of=\"规格\">Windows 或苹果，硬盘空出 15 GB，录像另算，能连 5 GHz 的 <span style=\"white-space:nowrap\">Wi-Fi</span></td><td data-of=\"做什么用\">写系统，装程序，拷贝录像</td></tr><tr><td data-of=\"名称\">充电头和 <span style=\"white-space:nowrap\">USB-C</span> 线</td><td data-of=\"规格\">5 V 3 A 就能用，18 W 的充得快一点</td><td data-of=\"做什么用\">写系统和给充电宝充电用</td></tr><tr><td data-of=\"名称\"><span style=\"white-space:nowrap\">USB-C</span> 数据线</td><td data-of=\"规格\">能传数据的，普通的就行。电脑没有 <span style=\"white-space:nowrap\">USB-C</span> 口，就用 A 转 C 的</td><td data-of=\"做什么用\">试集线小板</td></tr><tr><td data-of=\"名称\">温度计</td><td data-of=\"规格\">能贴在外壳上的，或者测温枪</td><td data-of=\"做什么用\">验收时量外壳</td></tr><tr><td data-of=\"名称\">吹风机或打火机</td><td data-of=\"规格\"></td><td data-of=\"做什么用\">烤热缩管用</td></tr><tr><td data-of=\"名称\">镜头布，软毛刷</td><td data-of=\"规格\"></td><td data-of=\"做什么用\">擦镜头，清散热孔</td></tr><tr><td data-of=\"名称\">斜口钳，尖嘴钳，细砂纸，剪刀，直尺，绝缘胶带，纸胶带，记号笔</td><td data-of=\"规格\"></td><td data-of=\"做什么用\">剪线，夹扎带，打磨，做记号</td></tr><tr><td data-of=\"名称\">5 升的水桶，绳子，软布，小贴纸</td><td data-of=\"规格\"></td><td data-of=\"做什么用\">试线能不能拉住，给口做记号</td></tr></tbody></table>"
     }
    ]
   },
@@ -252,7 +252,7 @@
      "pictures": [
       "<svg xmlns=\"http://www.w3.org/2000/svg\" class=\"draw\" viewBox=\"0 0 480 178\" role=\"img\" aria-label=\"第一次通电：充电头或电脑，USB 电压电流表，再接设备\">\n<rect x=\"10\" y=\"48\" width=\"104\" height=\"66\" rx=\"8\" fill=\"#ececec\"/>\n<text x=\"62\" y=\"87\" text-anchor=\"middle\">电脑</text>\n<path d=\"M114 81H158\" stroke=\"#1a1a1a\" stroke-width=\"9\"/>\n<rect x=\"158\" y=\"38\" width=\"150\" height=\"86\" rx=\"8\" fill=\"#ececec\"/>\n<rect x=\"172\" y=\"50\" width=\"122\" height=\"40\" rx=\"4\" fill=\"#fff\"/>\n<text x=\"233\" y=\"78\" text-anchor=\"middle\" style=\"font-size:15px\">5.02 V  0.18 A</text>\n<text x=\"233\" y=\"114\" text-anchor=\"middle\" style=\"font-size:14px\">电压电流表</text>\n<path d=\"M308 81H352\" stroke=\"#1a1a1a\" stroke-width=\"9\"/>\n<rect x=\"352\" y=\"48\" width=\"118\" height=\"66\" rx=\"8\" fill=\"#ececec\"/>\n<text x=\"411\" y=\"87\" text-anchor=\"middle\">夹爪或手套</text>\n<text x=\"240\" y=\"164\" text-anchor=\"middle\">电流超过旁边写的数，马上拔掉</text>\n</svg>\n"
      ],
-     "html": "<p>中间接上 USB 电压电流表，再插到电脑上，手不要离开插头。</p><p>电压应该在 4.75 到 5.25 V。电流正常以后会稳定下来。</p><p>插头是 USB-C 的接不上这个表。那就看灯亮不亮，再摸芯片有没有发烫。</p><p><b>电流超过 0.6 A、有东西发烫、有焦味、电脑提示 USB 用电过大，马上拔掉。</b> 回到上一步找短路。</p><p>正常了，再等 1 分钟，用手指摸每一个芯片，温温的可以，烫手不行。</p>"
+     "html": "<p>中间接上 USB 电压电流表，再插到电脑上，手不要离开插头。</p><p>电压应该在 4.75 到 5.25 V。电流正常以后会稳定下来。</p><p>插头是 <span style=\"white-space:nowrap\">USB-C</span> 的接不上这个表。那就看灯亮不亮，再摸芯片有没有发烫。</p><p><b>电流超过 0.6 A、有东西发烫、有焦味、电脑提示 USB 用电过大，马上拔掉。</b> 回到上一步找短路。</p><p>正常了，再等 1 分钟，用手指摸每一个芯片，温温的可以，烫手不行。</p>"
     }
    ]
   },
@@ -270,7 +270,7 @@
     },
     {
      "kind": "text",
-     "html": "<p class=\"quiet\">需要：单板电脑和它盒子里的 Wi-Fi 天线、存储卡、读卡器、一台<b>能连 5 GHz Wi-Fi 的电脑</b>（硬盘空出 10 GB。没有 Wi-Fi 的台式机不行）、一根 USB-C 线和 5 V 3 A 的充电头、能上网的 Wi-Fi、软件包</p>"
+     "html": "<p class=\"quiet\">需要：单板电脑和它盒子里的 <span style=\"white-space:nowrap\">Wi-Fi</span> 天线、存储卡、读卡器、一台<b>能连 5 GHz <span style=\"white-space:nowrap\">Wi-Fi</span> 的电脑</b>（硬盘空出 15 GB。没有 <span style=\"white-space:nowrap\">Wi-Fi</span> 的台式机不行）、一根 <span style=\"white-space:nowrap\">USB-C</span> 线和 5 V 3 A 的充电头、能上网的 <span style=\"white-space:nowrap\">Wi-Fi</span>、软件包</p>"
     },
     {
      "kind": "head",
@@ -286,7 +286,7 @@
     },
     {
      "kind": "text",
-     "html": "<p>还要两个免费的小程序：Windows 装 <b>7-Zip</b>，网址 7-zip.org。写卡用 <b>balenaEtcher</b>，网址 etcher.io。只从这两个网址下载。下载不了，就找我们要。</p>"
+     "html": "<p>还要两个免费的小程序：Windows 装 <b><span style=\"white-space:nowrap\">7-Zip</span></b>，网址 7-zip.org。写卡用 <b>Etcher</b>（以前叫 balenaEtcher），网址 etcher.io。只从这两个网址下载。下载不了，就找我们要。</p>"
     },
     {
      "kind": "text",
@@ -294,7 +294,7 @@
     },
     {
      "kind": "text",
-     "html": "<p>它也要解压。Windows：装好 <a href=\"https://www.7-zip.org/\" target=\"_blank\" rel=\"noreferrer\">7-Zip</a>，右键点这个文件，7-Zip，“提取到当前位置”。Mac：双击。得到一个名字以 <b>.img</b> 结尾的文件。</p>"
+     "html": "<p>它也要解压。Windows：装好 <a href=\"https://www.7-zip.org/\" target=\"_blank\" rel=\"noreferrer\"><span style=\"white-space:nowrap\">7-Zip</span></a>，右键点这个文件，点“显示更多选项”，点 <span style=\"white-space:nowrap\">7-Zip</span>，点“提取到当前位置”。Windows 10 没有“显示更多选项”，跳过它。Mac：双击。得到一个名字以 <b>.img</b> 结尾的文件。</p>"
     },
     {
      "kind": "text",
@@ -306,7 +306,7 @@
      "pictures": [
       "<img src=\"/writing/guides/pictures/software-card.webp\" width=\"1200\" height=\"900\" loading=\"lazy\" decoding=\"async\" alt=\"\">"
      ],
-     "html": "<p>记录仪没有屏幕和键盘，所以要先告诉它连哪个 Wi-Fi。</p><p>右键点 <b>准备系统卡.html</b>，用 Edge 或 Chrome 打开。</p><p>第 1 步，选刚才解压出来的 <b>.img</b> 文件。第 2 步，填 Wi-Fi 的名字和密码。第 3 步，点 <b>“写进去”</b>，等一两分钟。</p><p>浏览器问能不能改这个文件，点“保存更改”或者“允许”。</p><p>出现 <b>“写好了”</b>，才往下做。</p><p class=\"quiet\">名字和密码里不能有空格。公司、学校、酒店的 Wi-Fi 常常不行，用手机开一个热点最简单。</p>"
+     "html": "<p>记录仪没有屏幕和键盘，所以要先告诉它连哪个 <span style=\"white-space:nowrap\">Wi-Fi</span>。</p><p>右键点 <b>准备系统卡.html</b>，用 Edge 或 Chrome 打开。</p><p>第 1 步，选刚才解压出来的 <b>.img</b> 文件。第 2 步，填 <span style=\"white-space:nowrap\">Wi-Fi</span> 的名字和密码。第 3 步，点 <b>“写进去”</b>，等一两分钟。</p><p>浏览器问能不能改这个文件，点“保存更改”或者“允许”。</p><p>出现 <b>“写好了”</b>，才往下做。</p><p class=\"quiet\">名字和密码里不能有空格。公司、学校、酒店的 <span style=\"white-space:nowrap\">Wi-Fi</span> 常常不行。用手机开一个热点最简单：名字只用字母和数字，到装好为止都开着。</p>"
     },
     {
      "kind": "step",
@@ -314,7 +314,7 @@
      "pictures": [
       "<svg xmlns=\"http://www.w3.org/2000/svg\" class=\"draw\" viewBox=\"0 0 480 176\" role=\"img\" aria-label=\"写卡的三步：选文件，选存储卡，开始烧录\">\n<path d=\"M66 40H104L124 60V122H66Z\" fill=\"#ffffff\" stroke=\"none\"/><path d=\"M66 40H104L124 60V122H66ZM104 40V60H124\" stroke=\"#6f6f6f\" stroke-width=\"1.6\"/><text x=\"95\" y=\"100\" text-anchor=\"middle\">.img</text>\n<path d=\"M213 40H257L267 50V122H213Z\" fill=\"#1a1a1a\" stroke=\"none\"/><rect x=\"220.0\" y=\"46\" width=\"4.5\" height=\"14\" rx=\"0.8\" fill=\"#d9b25a\" stroke=\"none\"/><rect x=\"227.5\" y=\"46\" width=\"4.5\" height=\"14\" rx=\"0.8\" fill=\"#d9b25a\" stroke=\"none\"/><rect x=\"235.0\" y=\"46\" width=\"4.5\" height=\"14\" rx=\"0.8\" fill=\"#d9b25a\" stroke=\"none\"/><rect x=\"242.5\" y=\"46\" width=\"4.5\" height=\"14\" rx=\"0.8\" fill=\"#d9b25a\" stroke=\"none\"/><rect x=\"250.0\" y=\"46\" width=\"4.5\" height=\"14\" rx=\"0.8\" fill=\"#d9b25a\" stroke=\"none\"/><text x=\"240\" y=\"98\" text-anchor=\"middle\" style=\"fill:#fff;font-size:13px\">microSD</text>\n<circle cx=\"385\" cy=\"81\" r=\"36\" fill=\"#2c62b8\"/><path d=\"M391 56L370 86H383L379 106L401 76H388Z\" fill=\"#ffffff\" stroke=\"none\"/>\n<path d=\"M146 81H190M182 73L190 81L182 89M290 81H334M326 73L334 81L326 89\" stroke=\"#6f6f6f\" stroke-width=\"2\"/>\n<text x=\"95\" y=\"156\" text-anchor=\"middle\">1. 从文件烧录</text><text x=\"240\" y=\"156\" text-anchor=\"middle\">2. 选择目标磁盘</text><text x=\"385\" y=\"156\" text-anchor=\"middle\">3. 现在烧录！</text>\n</svg>\n"
      ],
-     "html": "<p class=\"quiet\">需要：存储卡、读卡器、<a href=\"https://etcher.io/\" target=\"_blank\" rel=\"noreferrer\">balenaEtcher</a></p><p>拔掉电脑上别的 U 盘和移动硬盘，只留存储卡。打开 balenaEtcher：</p><p>点 <b>“从文件烧录”</b>，选刚才那个 .img 文件。点 <b>“选择目标磁盘”</b>，选存储卡。点 <b>“现在烧录！”</b>。电脑问要不要允许，点“是”。</p><p>等 5 到 15 分钟，出现 <b>“烧录成功！”</b> 才拔卡。</p><p><b>注意：</b><b>卡里原来的东西会全部删掉。</b> 看清楚选的是存储卡，不是自己的硬盘。</p><p>写好以后，Windows 可能会问“要不要格式化”，点 <b>“取消”</b>。Mac 说读不了这张卡，点 <b>“推出”</b>。</p>"
+     "html": "<p class=\"quiet\">需要：存储卡、读卡器、<a href=\"https://etcher.io/\" target=\"_blank\" rel=\"noreferrer\">Etcher</a></p><p>拔掉电脑上别的 U 盘和移动硬盘，只留存储卡。打开 Etcher：</p><p>点 <b>“从文件烧录”</b>，选刚才那个 .img 文件。点 <b>“选择目标磁盘”</b>，选存储卡。点 <b>“现在烧录！”</b>。电脑问要不要允许，点“是”。</p><p>等 5 到 15 分钟，出现 <b>“烧录成功！”</b> 才拔卡。</p><p><b>注意：</b><b>卡里原来的东西会全部删掉。</b> 看清楚选的是存储卡，不是自己的硬盘。</p><p>写好以后，Windows 可能会问“要不要格式化”，点 <b>“取消”</b>。Mac 说读不了这张卡，点 <b>“推出”</b>。</p>"
     },
     {
      "kind": "step",
@@ -322,7 +322,7 @@
      "pictures": [
       "<img src=\"/writing/guides/pictures/software-first-start.webp\" width=\"1200\" height=\"900\" loading=\"lazy\" decoding=\"async\" alt=\"\">"
      ],
-     "html": "<p>先扣上天线，做法见“扣上天线”那一步。先不要贴，让它躺在桌上。没有天线，它可能连不上 Wi-Fi。</p><p>把卡推进单板电脑背面的卡槽。板子放在干的木桌上，下面不能有金属。</p><p>充电线插在<b>靠边</b>的 USB-C 口。板上的灯亮了，<b>等 3 分钟</b>，它要自己连上 Wi-Fi。</p>"
+     "html": "<p>先扣上天线，做法见“扣上天线”那一步。先不要贴，让它躺在桌上。没有天线，它可能连不上 <span style=\"white-space:nowrap\">Wi-Fi</span>。</p><p>把卡推进单板电脑背面的卡槽。板子放在干的木桌上，下面不能有金属。</p><p>充电线插在<b>靠边</b>的 <span style=\"white-space:nowrap\">USB-C</span> 口。板上的灯亮了，<b>等 3 分钟</b>，它要自己连上 <span style=\"white-space:nowrap\">Wi-Fi</span>。</p>"
     },
     {
      "kind": "step",
@@ -330,7 +330,7 @@
      "pictures": [
       "<svg xmlns=\"http://www.w3.org/2000/svg\" class=\"draw\" viewBox=\"0 0 480 440\" role=\"img\" aria-label=\"安装工具的窗口：菜单里有第一次安装、更新程序、换回上一个程序、检查记录仪、复制录像、取日志、设置夹爪\">\n<rect x=\"0\" y=\"0\" width=\"480\" height=\"440\" rx=\"8\" fill=\"#1d1e20\" stroke=\"none\"/>\n<path d=\"M0 30V8Q0 0 8 0H472Q480 0 480 8V30Z\" fill=\"#3a3c40\" stroke=\"none\"/>\n<text x=\"240.0\" y=\"20\" text-anchor=\"middle\" style=\"font-size:13px;fill:#f2f2f2\">安装到记录仪</text>\n<text x=\"16\" y=\"61\" xml:space=\"preserve\" style=\"font-family:Menlo,Consolas,'PingFang SC','Noto Sans SC',monospace;font-size:14px;fill:#e9e9e9\">要做什么？输入数字，按回车。</text>\n<text x=\"32.856\" y=\"85\" xml:space=\"preserve\" style=\"font-family:Menlo,Consolas,'PingFang SC','Noto Sans SC',monospace;font-size:14px;fill:#e9e9e9\">1  第一次安装</text>\n<text x=\"32.856\" y=\"109\" xml:space=\"preserve\" style=\"font-family:Menlo,Consolas,'PingFang SC','Noto Sans SC',monospace;font-size:14px;fill:#e9e9e9\">2  更新程序</text>\n<text x=\"32.856\" y=\"133\" xml:space=\"preserve\" style=\"font-family:Menlo,Consolas,'PingFang SC','Noto Sans SC',monospace;font-size:14px;fill:#e9e9e9\">3  换回上一个程序</text>\n<text x=\"32.856\" y=\"157\" xml:space=\"preserve\" style=\"font-family:Menlo,Consolas,'PingFang SC','Noto Sans SC',monospace;font-size:14px;fill:#e9e9e9\">4  检查记录仪</text>\n<text x=\"32.856\" y=\"181\" xml:space=\"preserve\" style=\"font-family:Menlo,Consolas,'PingFang SC','Noto Sans SC',monospace;font-size:14px;fill:#e9e9e9\">5  把录像复制到这台电脑</text>\n<text x=\"32.856\" y=\"205\" xml:space=\"preserve\" style=\"font-family:Menlo,Consolas,'PingFang SC','Noto Sans SC',monospace;font-size:14px;fill:#e9e9e9\">6  取日志，发给我们</text>\n<text x=\"32.856\" y=\"229\" xml:space=\"preserve\" style=\"font-family:Menlo,Consolas,'PingFang SC','Noto Sans SC',monospace;font-size:14px;fill:#e9e9e9\">7  设置夹爪（只有腰带记录仪有）</text>\n<text x=\"32.856\" y=\"253\" xml:space=\"preserve\" style=\"font-family:Menlo,Consolas,'PingFang SC','Noto Sans SC',monospace;font-size:14px;fill:#e9e9e9\">8  给夹爪装上标定文件（只有腰带记录仪有）</text>\n<text x=\"32.856\" y=\"277\" xml:space=\"preserve\" style=\"font-family:Menlo,Consolas,'PingFang SC','Noto Sans SC',monospace;font-size:14px;fill:#e9e9e9\">0  退出</text>\n<text x=\"16\" y=\"301\" xml:space=\"preserve\" style=\"font-family:Menlo,Consolas,'PingFang SC','Noto Sans SC',monospace;font-size:14px;fill:#ffd479\">&gt; 1</text>\n<text x=\"16\" y=\"349\" xml:space=\"preserve\" style=\"font-family:Menlo,Consolas,'PingFang SC','Noto Sans SC',monospace;font-size:14px;fill:#e9e9e9\">这是哪一台？</text>\n<text x=\"32.856\" y=\"373\" xml:space=\"preserve\" style=\"font-family:Menlo,Consolas,'PingFang SC','Noto Sans SC',monospace;font-size:14px;fill:#e9e9e9\">1  头戴记录仪</text>\n<text x=\"32.856\" y=\"397\" xml:space=\"preserve\" style=\"font-family:Menlo,Consolas,'PingFang SC','Noto Sans SC',monospace;font-size:14px;fill:#e9e9e9\">2  腰带记录仪</text>\n<text x=\"16\" y=\"421\" xml:space=\"preserve\" style=\"font-family:Menlo,Consolas,'PingFang SC','Noto Sans SC',monospace;font-size:14px;fill:#ffd479\">&gt; 2</text>\n</svg>\n"
      ],
-     "html": "<p>让你的电脑连上<b>同一个 Wi-Fi</b>。</p><p>Windows：双击 <b>安装到记录仪.bat</b>。出现“Windows 已保护你的电脑”，点“更多信息”，再点“仍要运行”。</p><p>Mac：双击 <b>安装到记录仪.command</b>。Mac 不让打开，就到“系统设置”的“隐私与安全性”，拉到最下面，点“仍要打开”。</p><p>输入 <b>1</b>，按回车。再问哪一台：腰带记录仪输入 <b>2</b>，按回车。</p>"
+     "html": "<p>让你的电脑连上<b>同一个 <span style=\"white-space:nowrap\">Wi-Fi</span></b>。</p><p>Windows：双击 <b>安装到记录仪.bat</b>。出现“Windows 已保护你的电脑”，点“更多信息”，再点“仍要运行”。</p><p>Mac：双击 <b>安装到记录仪.command</b>。Mac 不让打开，就到“系统设置”的“隐私与安全性”，拉到最下面，点“仍要打开”。</p><p>输入 <b>1</b>，按回车。再问哪一台：腰带记录仪输入 <b>2</b>，按回车。</p>"
     },
     {
      "kind": "step",
@@ -338,23 +338,23 @@
      "pictures": [
       "<svg xmlns=\"http://www.w3.org/2000/svg\" class=\"draw\" viewBox=\"0 0 480 176\" role=\"img\" aria-label=\"安装工具的窗口：问密码，输入的时候屏幕上什么都不显示\">\n<rect x=\"0\" y=\"0\" width=\"480\" height=\"176\" rx=\"8\" fill=\"#1d1e20\" stroke=\"none\"/>\n<path d=\"M0 30V8Q0 0 8 0H472Q480 0 480 8V30Z\" fill=\"#3a3c40\" stroke=\"none\"/>\n<text x=\"240.0\" y=\"20\" text-anchor=\"middle\" style=\"font-size:13px;fill:#f2f2f2\">安装到记录仪</text>\n<text x=\"16\" y=\"61\" xml:space=\"preserve\" style=\"font-family:Menlo,Consolas,'PingFang SC','Noto Sans SC',monospace;font-size:14px;fill:#e9e9e9\">找到了。第一次连接要输入密码。原来的密码是 radxa</text>\n<text x=\"16\" y=\"85\" xml:space=\"preserve\" style=\"font-family:Menlo,Consolas,'PingFang SC','Noto Sans SC',monospace;font-size:14px;fill:#e9e9e9\">下面出现 password: 以后，输入密码，按回车。输入的时候屏幕上什</text>\n<text x=\"16\" y=\"109\" xml:space=\"preserve\" style=\"font-family:Menlo,Consolas,'PingFang SC','Noto Sans SC',monospace;font-size:14px;fill:#e9e9e9\">么都不显示，这是正常的。</text>\n<text x=\"16\" y=\"157\" xml:space=\"preserve\" style=\"font-family:Menlo,Consolas,'PingFang SC','Noto Sans SC',monospace;font-size:14px;fill:#e9e9e9\">radxa@192.168.1.23&#x27;s password:</text>\n</svg>\n"
      ],
-     "html": "<p>它会自己找记录仪。找到以后问密码，输入 <b>radxa</b>，按回车。<b>输入的时候屏幕上什么都不显示，这是正常的。</b></p><p>安装要 3 到 10 分钟。不要关窗口，不要断电。中间又问密码，还是 radxa。</p><p class=\"quiet\">没有自动找到，就再按一次回车，它会仔细找半分钟。</p>"
+     "html": "<p>它会自己找记录仪。找到以后问密码，输入 <b>radxa</b>，按回车。<b>输入的时候屏幕上什么都不显示，这是正常的。</b></p><p>安装要 3 到 10 分钟。不要关窗口，不要断电。中间又问密码，还是 radxa。</p><p class=\"quiet\">说“没有自动找到”很常见，用手机热点时常常这样。按一次回车，等半分钟，它会列出地址，像 192.168.43.25。输入它，按回车。有几个，就一个一个试。</p>"
     },
     {
      "kind": "step",
      "title": "抄下新的 Wi-Fi",
      "pictures": [
-      "<svg xmlns=\"http://www.w3.org/2000/svg\" class=\"draw\" viewBox=\"0 0 480 368\" role=\"img\" aria-label=\"安装好以后的窗口：写着记录仪自己的 Wi-Fi 名称和密码\">\n<rect x=\"0\" y=\"0\" width=\"480\" height=\"368\" rx=\"8\" fill=\"#1d1e20\" stroke=\"none\"/>\n<path d=\"M0 30V8Q0 0 8 0H472Q480 0 480 8V30Z\" fill=\"#3a3c40\" stroke=\"none\"/>\n<text x=\"240.0\" y=\"20\" text-anchor=\"middle\" style=\"font-size:13px;fill:#f2f2f2\">安装到记录仪</text>\n<text x=\"16\" y=\"61\" xml:space=\"preserve\" style=\"font-family:Menlo,Consolas,'PingFang SC','Noto Sans SC',monospace;font-size:14px;fill:#8fdc9a\">✓ 程序装好了。</text>\n<text x=\"16\" y=\"109\" xml:space=\"preserve\" style=\"font-family:Menlo,Consolas,'PingFang SC','Noto Sans SC',monospace;font-size:14px;fill:#e9e9e9\">Wi-Fi 名称 / name:      Recorder-B2-8B21</text>\n<text x=\"16\" y=\"133\" xml:space=\"preserve\" style=\"font-family:Menlo,Consolas,'PingFang SC','Noto Sans SC',monospace;font-size:14px;fill:#e9e9e9\">Wi-Fi 密码 / password:  （这里是一长串字母和数字）</text>\n<text x=\"16\" y=\"181\" xml:space=\"preserve\" style=\"font-family:Menlo,Consolas,'PingFang SC','Noto Sans SC',monospace;font-size:14px;fill:#e9e9e9\">现在做三件事。上面写的 ssh 命令不用你输入，这里会替你做。</text>\n<text x=\"32.856\" y=\"205\" xml:space=\"preserve\" style=\"font-family:Menlo,Consolas,'PingFang SC','Noto Sans SC',monospace;font-size:14px;fill:#e9e9e9\">1. 把上面的 Wi-Fi 名称和密码抄下来，或者拍照。以后更新程序、</text>\n<text x=\"49.712\" y=\"229\" xml:space=\"preserve\" style=\"font-family:Menlo,Consolas,'PingFang SC','Noto Sans SC',monospace;font-size:14px;fill:#e9e9e9\">复制录像都要用它。</text>\n<text x=\"58.14\" y=\"253\" xml:space=\"preserve\" style=\"font-family:Menlo,Consolas,'PingFang SC','Noto Sans SC',monospace;font-size:14px;fill:#e9e9e9\">密码很长：用鼠标选中它，Windows 点右键、Mac 按 ⌘C，就</text>\n<text x=\"58.14\" y=\"277\" xml:space=\"preserve\" style=\"font-family:Menlo,Consolas,'PingFang SC','Noto Sans SC',monospace;font-size:14px;fill:#e9e9e9\">复制好了。连 Wi-Fi 时粘贴。</text>\n<text x=\"32.856\" y=\"301\" xml:space=\"preserve\" style=\"font-family:Menlo,Consolas,'PingFang SC','Noto Sans SC',monospace;font-size:14px;fill:#e9e9e9\">2. 等一分钟，让这台电脑连上这个 Wi-Fi。电脑会说“无法上网”，</text>\n<text x=\"49.712\" y=\"325\" xml:space=\"preserve\" style=\"font-family:Menlo,Consolas,'PingFang SC','Noto Sans SC',monospace;font-size:14px;fill:#e9e9e9\">这是正常的。</text>\n<text x=\"32.856\" y=\"349\" xml:space=\"preserve\" style=\"font-family:Menlo,Consolas,'PingFang SC','Noto Sans SC',monospace;font-size:14px;fill:#e9e9e9\">3. 回到这个窗口，按回车。我来检查记录仪。</text>\n</svg>\n"
+      "<svg xmlns=\"http://www.w3.org/2000/svg\" class=\"draw\" viewBox=\"0 0 480 350\" role=\"img\" aria-label=\"安装好以后的窗口：写着记录仪自己的 Wi-Fi 名称和密码\">\n<rect x=\"0\" y=\"0\" width=\"480\" height=\"350\" rx=\"8\" fill=\"#1d1e20\" stroke=\"none\"/>\n<path d=\"M0 30V8Q0 0 8 0H472Q480 0 480 8V30Z\" fill=\"#3a3c40\" stroke=\"none\"/>\n<text x=\"240.0\" y=\"20\" text-anchor=\"middle\" style=\"font-size:13px;fill:#f2f2f2\">安装到记录仪</text>\n<rect x=\"7\" y=\"106\" width=\"456\" height=\"42\" rx=\"6\" fill=\"none\" stroke=\"#ff5a1f\" stroke-width=\"3\"/>\n<text x=\"16\" y=\"58.9\" xml:space=\"preserve\" style=\"font-family:Menlo,Consolas,'PingFang SC','Noto Sans SC',monospace;font-size:14px;fill:#e9e9e9\">✓ 程序装好了：07c281d0。</text>\n<text x=\"32.856\" y=\"79.9\" xml:space=\"preserve\" style=\"font-family:Menlo,Consolas,'PingFang SC','Noto Sans SC',monospace;font-size:14px;fill:#e9e9e9\">The program is installed: 07c281d0.</text>\n<text x=\"16\" y=\"100.9\" xml:space=\"preserve\" style=\"font-family:Menlo,Consolas,'PingFang SC','Noto Sans SC',monospace;font-size:14px;fill:#8a8d92\">……</text>\n<text x=\"32.856\" y=\"121.9\" xml:space=\"preserve\" style=\"font-family:Menlo,Consolas,'PingFang SC','Noto Sans SC',monospace;font-size:14px;fill:#e9e9e9\">Wi-Fi 名称 / name:      Recorder-B2-8B21</text>\n<text x=\"32.856\" y=\"142.9\" xml:space=\"preserve\" style=\"font-family:Menlo,Consolas,'PingFang SC','Noto Sans SC',monospace;font-size:14px;fill:#e9e9e9\">Wi-Fi 密码 / password:  （这里是一长串字母和数字）</text>\n<text x=\"16\" y=\"163.9\" xml:space=\"preserve\" style=\"font-family:Menlo,Consolas,'PingFang SC','Noto Sans SC',monospace;font-size:14px;fill:#8a8d92\">……</text>\n<text x=\"16\" y=\"184.9\" xml:space=\"preserve\" style=\"font-family:Menlo,Consolas,'PingFang SC','Noto Sans SC',monospace;font-size:14px;fill:#e9e9e9\">现在做三件事。上面写的 ssh 命令不用你输入，这里会替你做。</text>\n<text x=\"32.856\" y=\"205.9\" xml:space=\"preserve\" style=\"font-family:Menlo,Consolas,'PingFang SC','Noto Sans SC',monospace;font-size:14px;fill:#e9e9e9\">1. 把上面的 Wi-Fi 名称和密码抄下来，或者拍照。以后更新程序、</text>\n<text x=\"58.14\" y=\"226.9\" xml:space=\"preserve\" style=\"font-family:Menlo,Consolas,'PingFang SC','Noto Sans SC',monospace;font-size:14px;fill:#e9e9e9\">复制录像都要用它。</text>\n<text x=\"58.14\" y=\"247.9\" xml:space=\"preserve\" style=\"font-family:Menlo,Consolas,'PingFang SC','Noto Sans SC',monospace;font-size:14px;fill:#e9e9e9\">密码很长：用鼠标选中它，Windows 点右键、Mac 按 ⌘C，就</text>\n<text x=\"58.14\" y=\"268.9\" xml:space=\"preserve\" style=\"font-family:Menlo,Consolas,'PingFang SC','Noto Sans SC',monospace;font-size:14px;fill:#e9e9e9\">复制好了。连 Wi-Fi 时粘贴。</text>\n<text x=\"32.856\" y=\"289.9\" xml:space=\"preserve\" style=\"font-family:Menlo,Consolas,'PingFang SC','Noto Sans SC',monospace;font-size:14px;fill:#e9e9e9\">2. 等一分钟，让这台电脑连上这个 Wi-Fi。电脑会说“无法上网”，</text>\n<text x=\"58.14\" y=\"310.9\" xml:space=\"preserve\" style=\"font-family:Menlo,Consolas,'PingFang SC','Noto Sans SC',monospace;font-size:14px;fill:#e9e9e9\">这是正常的。</text>\n<text x=\"32.856\" y=\"331.9\" xml:space=\"preserve\" style=\"font-family:Menlo,Consolas,'PingFang SC','Noto Sans SC',monospace;font-size:14px;fill:#e9e9e9\">3. 回到这个窗口，按回车。我来检查记录仪。</text>\n</svg>\n"
      ],
-     "html": "<p>装好以后，记录仪用<b>它自己的 Wi-Fi</b>，名字以 Recorder- 开头。</p><p><b>把名字和密码拍下来，存好。</b> 以后更新和复制录像都要用。它们也存进了“记录仪的 Wi-Fi.txt”，就在安装工具旁边，要复制密码就打开它。</p><p>等一分钟，让电脑连上这个 Wi-Fi。电脑说“无法上网”，这是正常的。回到窗口，按回车。</p>"
+     "html": "<p>装好以后，记录仪用<b>它自己的 <span style=\"white-space:nowrap\">Wi-Fi</span></b>，名字以 Recorder- 开头。</p><p><b>把名字和密码拍下来，存好。</b> 以后更新和复制录像都要用。它们也存进了“记录仪的 <span style=\"white-space:nowrap\">Wi-Fi</span>.txt”，就在安装工具旁边，要复制密码就打开它。</p><p>等一分钟，让电脑连上这个 <span style=\"white-space:nowrap\">Wi-Fi</span>。电脑说“无法上网”，这是正常的。回到窗口，按回车。</p>"
     },
     {
      "kind": "step",
      "title": "看检查结果",
      "pictures": [
-      "<svg xmlns=\"http://www.w3.org/2000/svg\" class=\"draw\" viewBox=\"0 0 480 296\" role=\"img\" aria-label=\"检查结果的窗口：打勾的是好的，打叉的下面写着怎么办\">\n<rect x=\"0\" y=\"0\" width=\"480\" height=\"296\" rx=\"8\" fill=\"#1d1e20\" stroke=\"none\"/>\n<path d=\"M0 30V8Q0 0 8 0H472Q480 0 480 8V30Z\" fill=\"#3a3c40\" stroke=\"none\"/>\n<text x=\"240.0\" y=\"20\" text-anchor=\"middle\" style=\"font-size:13px;fill:#f2f2f2\">安装到记录仪</text>\n<text x=\"16\" y=\"61\" xml:space=\"preserve\" style=\"font-family:Menlo,Consolas,'PingFang SC','Noto Sans SC',monospace;font-size:14px;fill:#8fdc9a\">✓ 记录程序在运行：B2-8B21，版本 2.0.1。</text>\n<text x=\"16\" y=\"85\" xml:space=\"preserve\" style=\"font-family:Menlo,Consolas,'PingFang SC','Noto Sans SC',monospace;font-size:14px;fill:#8fdc9a\">✓ 还能录大约 2 小时 10 分钟（按存储卡和电池估算）。</text>\n<text x=\"16\" y=\"109\" xml:space=\"preserve\" style=\"font-family:Menlo,Consolas,'PingFang SC','Noto Sans SC',monospace;font-size:14px;fill:#8fdc9a\">✓ 蓝牙正常，手机可以来连接。</text>\n<text x=\"16\" y=\"133\" xml:space=\"preserve\" style=\"font-family:Menlo,Consolas,'PingFang SC','Noto Sans SC',monospace;font-size:14px;fill:#8fdc9a\">✓ Wi-Fi 正常。</text>\n<text x=\"16\" y=\"157\" xml:space=\"preserve\" style=\"font-family:Menlo,Consolas,'PingFang SC','Noto Sans SC',monospace;font-size:14px;fill:#ff9d8a\">✗ 没找到集线盒里的集线小板。</text>\n<text x=\"32.856\" y=\"181\" xml:space=\"preserve\" style=\"font-family:Menlo,Consolas,'PingFang SC','Noto Sans SC',monospace;font-size:14px;fill:#e9e9e9\">→ 把腰带盒到集线盒的短线两头插紧。腰带盒这头要插在中间、不供</text>\n<text x=\"32.856\" y=\"205\" xml:space=\"preserve\" style=\"font-family:Menlo,Consolas,'PingFang SC','Noto Sans SC',monospace;font-size:14px;fill:#e9e9e9\">电的那个 USB-C 口。</text>\n<text x=\"16\" y=\"253\" xml:space=\"preserve\" style=\"font-family:Menlo,Consolas,'PingFang SC','Noto Sans SC',monospace;font-size:14px;fill:#e9e9e9\">✓ 是好的。✗ 是要处理的，→ 后面写着怎么办。还没有插上的东西会</text>\n<text x=\"16\" y=\"277\" xml:space=\"preserve\" style=\"font-family:Menlo,Consolas,'PingFang SC','Noto Sans SC',monospace;font-size:14px;fill:#e9e9e9\">显示 ✗，这是正常的。</text>\n</svg>\n"
+      "<svg xmlns=\"http://www.w3.org/2000/svg\" class=\"draw\" viewBox=\"0 0 480 434\" role=\"img\" aria-label=\"检查结果的窗口，往上翻到了开头：四行打勾，下面打叉的是还没有插上的东西\">\n<rect x=\"0\" y=\"0\" width=\"480\" height=\"434\" rx=\"8\" fill=\"#1d1e20\" stroke=\"none\"/>\n<path d=\"M0 30V8Q0 0 8 0H472Q480 0 480 8V30Z\" fill=\"#3a3c40\" stroke=\"none\"/>\n<text x=\"240.0\" y=\"20\" text-anchor=\"middle\" style=\"font-size:13px;fill:#f2f2f2\">安装到记录仪</text>\n<rect x=\"469\" y=\"199.8\" width=\"5\" height=\"117\" rx=\"2.5\" fill=\"#8a8d92\" stroke=\"none\"/>\n<rect x=\"7\" y=\"106\" width=\"456\" height=\"189\" rx=\"6\" fill=\"none\" stroke=\"#ff5a1f\" stroke-width=\"3\"/>\n<text x=\"16\" y=\"58.9\" xml:space=\"preserve\" style=\"font-family:Menlo,Consolas,'PingFang SC','Noto Sans SC',monospace;font-size:14px;fill:#e9e9e9\">正在检查，最多 20 秒……</text>\n<text x=\"16\" y=\"79.9\" xml:space=\"preserve\" style=\"font-family:Menlo,Consolas,'PingFang SC','Noto Sans SC',monospace;font-size:14px;fill:#e9e9e9\">Checking, for up to 20 seconds ...</text>\n<text x=\"16\" y=\"121.9\" xml:space=\"preserve\" style=\"font-family:Menlo,Consolas,'PingFang SC','Noto Sans SC',monospace;font-size:14px;fill:#e9e9e9\">✓ 记录程序在运行：B2-8B21，版本 2.0.1。</text>\n<text x=\"32.856\" y=\"142.9\" xml:space=\"preserve\" style=\"font-family:Menlo,Consolas,'PingFang SC','Noto Sans SC',monospace;font-size:14px;fill:#e9e9e9\">The recorder program runs: B2-8B21, version 2.0.1.</text>\n<text x=\"16\" y=\"163.9\" xml:space=\"preserve\" style=\"font-family:Menlo,Consolas,'PingFang SC','Noto Sans SC',monospace;font-size:14px;fill:#e9e9e9\">✓ 还能录大约 2 小时 10 分钟（按存储卡和电池估算）。</text>\n<text x=\"32.856\" y=\"184.9\" xml:space=\"preserve\" style=\"font-family:Menlo,Consolas,'PingFang SC','Noto Sans SC',monospace;font-size:14px;fill:#e9e9e9\">It can record for about 2 h 10 min more, by its</text>\n<text x=\"32.856\" y=\"205.9\" xml:space=\"preserve\" style=\"font-family:Menlo,Consolas,'PingFang SC','Noto Sans SC',monospace;font-size:14px;fill:#e9e9e9\">card and battery.</text>\n<text x=\"16\" y=\"226.9\" xml:space=\"preserve\" style=\"font-family:Menlo,Consolas,'PingFang SC','Noto Sans SC',monospace;font-size:14px;fill:#e9e9e9\">✓ 蓝牙正常，手机可以来连接。</text>\n<text x=\"32.856\" y=\"247.9\" xml:space=\"preserve\" style=\"font-family:Menlo,Consolas,'PingFang SC','Noto Sans SC',monospace;font-size:14px;fill:#e9e9e9\">Bluetooth is there, so a phone can connect.</text>\n<text x=\"16\" y=\"268.9\" xml:space=\"preserve\" style=\"font-family:Menlo,Consolas,'PingFang SC','Noto Sans SC',monospace;font-size:14px;fill:#e9e9e9\">✓ Wi-Fi 正常。</text>\n<text x=\"32.856\" y=\"289.9\" xml:space=\"preserve\" style=\"font-family:Menlo,Consolas,'PingFang SC','Noto Sans SC',monospace;font-size:14px;fill:#e9e9e9\">Wi-Fi is there.</text>\n<text x=\"16\" y=\"310.9\" xml:space=\"preserve\" style=\"font-family:Menlo,Consolas,'PingFang SC','Noto Sans SC',monospace;font-size:14px;fill:#e9e9e9\">✗ 没找到集线盒里的集线小板。</text>\n<text x=\"32.856\" y=\"331.9\" xml:space=\"preserve\" style=\"font-family:Menlo,Consolas,'PingFang SC','Noto Sans SC',monospace;font-size:14px;fill:#e9e9e9\">The hub in the hub box is missing.</text>\n<text x=\"32.856\" y=\"352.9\" xml:space=\"preserve\" style=\"font-family:Menlo,Consolas,'PingFang SC','Noto Sans SC',monospace;font-size:14px;fill:#e9e9e9\">→ 把腰带盒到集线盒的短线两头插紧。腰带盒这头要插在中间、不供</text>\n<text x=\"32.856\" y=\"373.9\" xml:space=\"preserve\" style=\"font-family:Menlo,Consolas,'PingFang SC','Noto Sans SC',monospace;font-size:14px;fill:#e9e9e9\">电的那个 USB-C 口。</text>\n<text x=\"49.712\" y=\"394.9\" xml:space=\"preserve\" style=\"font-family:Menlo,Consolas,'PingFang SC','Noto Sans SC',monospace;font-size:14px;fill:#e9e9e9\">Push in both ends of the short cable between</text>\n<text x=\"49.712\" y=\"415.9\" xml:space=\"preserve\" style=\"font-family:Menlo,Consolas,'PingFang SC','Noto Sans SC',monospace;font-size:14px;fill:#e9e9e9\">the belt box and the hub box. In the belt box</text>\n</svg>\n"
      ],
-     "html": "<p><b>✓ 是好的。✗ 下面一行写着怎么办。</b> 现在还没有插上的东西会显示 ✗，这是正常的。</p><p>最上面四行都是 ✓，就写好了。</p><p>现在装手机 App，见“手机 App”那一章，试一次能不能连上。那里写着“推入充电宝”，现在插着充电线就行。</p><p>现在还没有接夹爪和手套，App 会写“把夹爪或手套接上，就能录”。看到这句，就是连上了。</p><p>连上以后，拔掉充电线。卡留在里面。天线的小圆插头直着往上挑下来，装进盒子时再扣。</p><p class=\"quiet\">那里写着“输入 sudo …”的，不用你输入。要日志就在菜单里选 6。要重启就拔掉充电线，等 5 秒，再插上。</p>"
+     "html": "<p>又问密码，还是 <b>radxa</b>。等 20 秒。</p><p>字很多，窗口里放不下。<b>用鼠标滚轮往上翻</b>，翻到“正在检查”。下面四行中文前面都是 <b>✓</b>，就写好了：程序、还能录多久、蓝牙、<span style=\"white-space:nowrap\">Wi-Fi</span>。</p><p>再下面打 <b>✗</b> 的，是现在还没有插上的东西，这是正常的。以后看到 ✗，它下面一行写着怎么办。</p><p>现在装手机 App，见“手机 App”那一章，试一次能不能连上。那里写着“推入充电宝”，现在插着充电线就行。</p><p>现在还没有接夹爪和手套，App 会写“把夹爪或手套接上，就能录”。看到这句，就是连上了。</p><p>连上以后，拔掉充电线。卡留在里面。天线的小圆插头直着往上挑下来，装进盒子时再扣。</p><p class=\"quiet\">那里写着“输入 sudo …”的，不用你输入。要日志就在菜单里选 6。要重启就拔掉充电线，等 5 秒，再插上。</p>"
     },
     {
      "kind": "head",
@@ -362,7 +362,7 @@
     },
     {
      "kind": "table",
-     "html": "<table data-kind=\"wrap\"><thead><tr><th scope=\"col\">看到什么</th><th scope=\"col\">怎么办</th></tr></thead><tbody><tr><td data-of=\"看到什么\">一行拼音：Qing xian ba zheng ge ya suo bao jie ya</td><td data-of=\"怎么办\">安装工具是在压缩包里直接打开的。先把整个软件包解压</td></tr><tr><td data-of=\"看到什么\">“Windows 已保护你的电脑”</td><td data-of=\"怎么办\">点“更多信息”，再点“仍要运行”。没有这个按钮：右键点压缩包，“属性”，勾上“解除锁定”，重新解压</td></tr><tr><td data-of=\"看到什么\">Mac 说“无法检查”或者“未打开”</td><td data-of=\"怎么办\">点“完成”，再到“系统设置”的“隐私与安全性”，点“仍要打开”</td></tr><tr><td data-of=\"看到什么\">360、火绒、腾讯电脑管家拦住了</td><td data-of=\"怎么办\">点“允许”</td></tr><tr><td data-of=\"看到什么\">准备系统卡：“这个浏览器不行”</td><td data-of=\"怎么办\">不要双击。右键点它，“打开方式”，选 Edge 或 Chrome</td></tr><tr><td data-of=\"看到什么\">准备系统卡：“这个文件还没有解压”</td><td data-of=\"怎么办\">先解压名字以 .xz 结尾的文件，再选 .img</td></tr><tr><td data-of=\"看到什么\">准备系统卡：“写不进去”</td><td data-of=\"怎么办\">电脑的硬盘上空出 10 GB，再点一次</td></tr><tr><td data-of=\"看到什么\">“烧录失败”</td><td data-of=\"怎么办\">换一个读卡器或者一张卡。Windows：右键点 balenaEtcher，“以管理员身份运行”</td></tr><tr><td data-of=\"看到什么\">“没有自动找到”，“还是没有找到”</td><td data-of=\"怎么办\">通电满 3 分钟了吗？电脑连的是同一个 Wi-Fi 吗？名字和密码写对了吗？电脑上的 VPN、加速器关了吗？不确定就用手机热点，重写一次卡</td></tr><tr><td data-of=\"看到什么\">输入密码没有反应</td><td data-of=\"怎么办\">屏幕本来就不显示。输完按回车</td></tr><tr><td data-of=\"看到什么\">“没有登录成功”</td><td data-of=\"怎么办\">密码是 radxa，都是小写</td></tr><tr><td data-of=\"看到什么\">“这台电脑上没有 ssh 工具”</td><td data-of=\"怎么办\">“开始”，搜“可选功能”，添加 <b>OpenSSH 客户端</b></td></tr><tr><td data-of=\"看到什么\">“系统软件没有装上”</td><td data-of=\"怎么办\">那个 Wi-Fi 不能上网。弄好了再选一次 1</td></tr><tr><td data-of=\"看到什么\">“连接断了，没有做完”</td><td data-of=\"怎么办\">离记录仪近一点，再来一次。重复安装不会弄坏什么</td></tr><tr><td data-of=\"看到什么\">“这个地址上的记录仪和上次的不是同一台”</td><td data-of=\"怎么办\">换过卡，或者是另一台：输入 y，按回车</td></tr><tr><td data-of=\"看到什么\">手机看得到 Recorder- 开头的 Wi-Fi，电脑看不到</td><td data-of=\"怎么办\">这台电脑只认得 2.4 GHz 的 Wi-Fi。换一台电脑，或者插一个 5 GHz 的 USB 无线网卡</td></tr><tr><td data-of=\"看到什么\">装完 3 分钟，还没有 Recorder- 开头的 Wi-Fi</td><td data-of=\"怎么办\">它自己回到了原来的 Wi-Fi。电脑也连回去，选 6，把日志发给我们</td></tr></tbody></table>"
+     "html": "<table data-kind=\"wrap\"><thead><tr><th scope=\"col\">看到什么</th><th scope=\"col\">怎么办</th></tr></thead><tbody><tr><td data-of=\"看到什么\">一行拼音：Qing xian ba zheng ge ya suo bao jie ya</td><td data-of=\"怎么办\">安装工具是在压缩包里直接打开的。先把整个软件包解压</td></tr><tr><td data-of=\"看到什么\">“Windows 已保护你的电脑”</td><td data-of=\"怎么办\">点“更多信息”，再点“仍要运行”。没有这个按钮：右键点压缩包，“属性”，勾上“解除锁定”，重新解压</td></tr><tr><td data-of=\"看到什么\">Mac 说“无法检查”或者“未打开”</td><td data-of=\"怎么办\">点“完成”，再到“系统设置”的“隐私与安全性”，点“仍要打开”</td></tr><tr><td data-of=\"看到什么\">360、火绒、腾讯电脑管家拦住了</td><td data-of=\"怎么办\">点“允许”</td></tr><tr><td data-of=\"看到什么\">准备系统卡：“这个浏览器不行”</td><td data-of=\"怎么办\">不要双击。右键点它，“打开方式”，选 Edge 或 Chrome</td></tr><tr><td data-of=\"看到什么\">准备系统卡：“这个文件还没有解压”</td><td data-of=\"怎么办\">先解压名字以 .xz 结尾的文件，再选 .img</td></tr><tr><td data-of=\"看到什么\">准备系统卡：“写不进去”</td><td data-of=\"怎么办\">电脑的硬盘上空出 10 GB，再点一次</td></tr><tr><td data-of=\"看到什么\">“烧录失败”</td><td data-of=\"怎么办\">换一个读卡器或者一张卡。Windows：右键点 Etcher，“以管理员身份运行”</td></tr><tr><td data-of=\"看到什么\">“还是没有找到”</td><td data-of=\"怎么办\">通电满 3 分钟了吗？电脑连的是同一个 <span style=\"white-space:nowrap\">Wi-Fi</span> 吗？名字和密码写对了吗？电脑上的 VPN、加速器关了吗？不确定就用手机热点，重写一次卡</td></tr><tr><td data-of=\"看到什么\">输入密码没有反应</td><td data-of=\"怎么办\">屏幕本来就不显示。输完按回车</td></tr><tr><td data-of=\"看到什么\">“没有登录成功”</td><td data-of=\"怎么办\">密码是 radxa，都是小写</td></tr><tr><td data-of=\"看到什么\">“这台电脑上没有 ssh 工具”</td><td data-of=\"怎么办\">“开始”，搜“可选功能”，添加 <b>OpenSSH 客户端</b></td></tr><tr><td data-of=\"看到什么\">“系统软件没有装上”</td><td data-of=\"怎么办\">那个 <span style=\"white-space:nowrap\">Wi-Fi</span> 不能上网。弄好了再选一次 1</td></tr><tr><td data-of=\"看到什么\">“连接断了，没有做完”</td><td data-of=\"怎么办\">离记录仪近一点，再来一次。重复安装不会弄坏什么</td></tr><tr><td data-of=\"看到什么\">“这个地址上的记录仪和上次的不是同一台”</td><td data-of=\"怎么办\">换过卡，或者是另一台：输入 y，按回车</td></tr><tr><td data-of=\"看到什么\">手机看得到 Recorder- 开头的 <span style=\"white-space:nowrap\">Wi-Fi</span>，电脑看不到</td><td data-of=\"怎么办\">这台电脑只认得 2.4 GHz 的 <span style=\"white-space:nowrap\">Wi-Fi</span>。换一台电脑，或者插一个 5 GHz 的 USB 无线网卡</td></tr><tr><td data-of=\"看到什么\">装完 3 分钟，还没有 Recorder- 开头的 <span style=\"white-space:nowrap\">Wi-Fi</span></td><td data-of=\"怎么办\">它自己回到了原来的 <span style=\"white-space:nowrap\">Wi-Fi</span>。电脑也连回去，选 6，把日志发给我们</td></tr></tbody></table>"
     },
     {
      "kind": "text",
@@ -477,7 +477,7 @@
     },
     {
      "kind": "text",
-     "html": "<p>安卓手机说“这个 Wi-Fi 不能上网，要不要保持连接”，选 <b>保持连接</b>。它是记录仪自己的 Wi-Fi，本来就不能上网。</p>"
+     "html": "<p>安卓手机说“这个 <span style=\"white-space:nowrap\">Wi-Fi</span> 不能上网，要不要保持连接”，选 <b>保持连接</b>。它是记录仪自己的 <span style=\"white-space:nowrap\">Wi-Fi</span>，本来就不能上网。</p>"
     },
     {
      "kind": "head",
@@ -585,7 +585,7 @@
     },
     {
      "kind": "text",
-     "html": "<p>都用同一个安装工具。先让电脑连上记录仪的 Wi-Fi（名字以 Recorder- 开头），再双击 <b>安装到记录仪</b>，输入数字。<b>不要在录像的时候做。</b></p>"
+     "html": "<p>都用同一个安装工具。先让电脑连上记录仪的 <span style=\"white-space:nowrap\">Wi-Fi</span>（名字以 Recorder- 开头），再双击 <b>安装到记录仪</b>，输入数字。<b>不要在录像的时候做。</b></p>"
     },
     {
      "kind": "head",
@@ -597,7 +597,7 @@
     },
     {
      "kind": "text",
-     "html": "<p>电脑靠近记录仪，充电宝先充满。<b>每天拷一次，不要攒着：</b></p>"
+     "html": "<p>电脑靠近记录仪，充电宝先充满。先看一眼电脑的硬盘够不够放。<b>每天拷一次，不要攒着：</b></p>"
     },
     {
      "kind": "table",
@@ -613,7 +613,7 @@
     },
     {
      "kind": "text",
-     "html": "<p>复制好以后，文件夹自己打开。一段录像是一个文件夹，名字是编号、日期、时间和你起的名字：</p>"
+     "html": "<p>复制好以后，文件夹自己打开。里面一段录像是一个文件夹，名字像 <b>0001 2026-12-27 14.32</b>，后面是你起的名字。双击它，里面有：</p>"
     },
     {
      "kind": "table",
@@ -673,7 +673,7 @@
     },
     {
      "kind": "text",
-     "html": "<p><b>用电脑：</b> 把新的软件包解压，双击里面的安装工具，选 <b>2</b>。窗口断开是正常的。等一分钟，重新连上记录仪的 Wi-Fi，按回车，看检查结果。</p>"
+     "html": "<p><b>用电脑：</b> 把新的软件包解压，双击里面的安装工具，选 <b>2</b>。窗口断开是正常的。等一分钟，重新连上记录仪的 <span style=\"white-space:nowrap\">Wi-Fi</span>，按回车，看检查结果。</p>"
     },
     {
      "kind": "text",
@@ -681,7 +681,7 @@
     },
     {
      "kind": "text",
-     "html": "<p class=\"quiet\">旧软件包的文件夹先别删，“记录仪的 Wi-Fi.txt”在里面。把它搬到新的文件夹里，安装工具旁边。</p>"
+     "html": "<p class=\"quiet\">旧软件包的文件夹先别删，“记录仪的 <span style=\"white-space:nowrap\">Wi-Fi</span>.txt”在里面。把它搬到新的文件夹里，安装工具旁边。</p>"
     },
     {
      "kind": "head",
@@ -697,7 +697,7 @@
     },
     {
      "kind": "text",
-     "html": "<p>选 <b>4</b>，每一行 ✗ 的下面写着怎么办。</p>"
+     "html": "<p>选 <b>4</b>，等 20 秒，往上翻。每一行 ✗ 的下面写着怎么办。</p>"
     },
     {
      "kind": "text",
@@ -705,11 +705,11 @@
     },
     {
      "kind": "text",
-     "html": "<p>说“连不上记录仪”：电脑自己换回了平时的 Wi-Fi，因为记录仪的 Wi-Fi 不能上网。重新连上 Recorder- 开头的那个，再来一次。</p>"
+     "html": "<p>说“连不上记录仪”：电脑自己换回了平时的 <span style=\"white-space:nowrap\">Wi-Fi</span>，因为记录仪的 <span style=\"white-space:nowrap\">Wi-Fi</span> 不能上网。重新连上 Recorder- 开头的那个，再来一次。</p>"
     },
     {
      "kind": "text",
-     "html": "<p>忘了 Wi-Fi 的密码：在手机 App 里点“设备”，点“记录仪”，最下面两行就是名字和密码。</p>"
+     "html": "<p>忘了 <span style=\"white-space:nowrap\">Wi-Fi</span> 的密码：在手机 App 里点“设备”，点“记录仪”，最下面两行就是名字和密码。</p>"
     },
     {
      "kind": "head",
@@ -747,7 +747,7 @@
     },
     {
      "kind": "text",
-     "html": "<p>用普通的 USB-C 充电头和线，插在充电宝的 USB-C 口上。充电头 18 W 或更大，大约 2 小时充满（按容量估算，没有量过）。</p>"
+     "html": "<p>用普通的 <span style=\"white-space:nowrap\">USB-C</span> 充电头和线，插在充电宝的 <span style=\"white-space:nowrap\">USB-C</span> 口上。充电头 18 W 或更大，大约 2 小时充满（按容量估算，没有量过）。</p>"
     },
     {
      "kind": "text",
@@ -877,7 +877,7 @@
    "blocks": [
     {
      "kind": "table",
-     "html": "<table data-kind=\"wrap\"><thead><tr><th scope=\"col\">项目</th><th scope=\"col\">数值</th><th scope=\"col\">怎么来的</th></tr></thead><tbody><tr><td data-of=\"项目\">用途</td><td data-of=\"数值\">挂在腰带上，录夹爪和手套的数据</td><td data-of=\"怎么来的\"></td></tr><tr><td data-of=\"项目\">接口</td><td data-of=\"数值\">4 个 USB-A 口，用其中 2 个：左手、右手</td><td data-of=\"怎么来的\">店家图片</td></tr><tr><td data-of=\"项目\">能接什么</td><td data-of=\"数值\">两把夹爪，或者两只手套，或者各一个</td><td data-of=\"怎么来的\">计算</td></tr><tr><td data-of=\"项目\">给手上设备的电</td><td data-of=\"数值\">5 V，一共不超过 1 A</td><td data-of=\"怎么来的\">按电脑接口取</td></tr><tr><td data-of=\"项目\">电脑</td><td data-of=\"数值\">瑞莎 Cubie A7Z，1 GB 内存</td><td data-of=\"怎么来的\">厂家</td></tr><tr><td data-of=\"项目\">供电</td><td data-of=\"数值\">奈特科尔 NB Air 充电宝，5 V</td><td data-of=\"怎么来的\">厂家</td></tr><tr><td data-of=\"项目\">一次能录</td><td data-of=\"数值\">接一个设备约 3 小时，接两个约 2 小时</td><td data-of=\"怎么来的\">计算</td></tr><tr><td data-of=\"项目\">存储</td><td data-of=\"数值\">128 GB microSD，V30</td><td data-of=\"怎么来的\">厂家</td></tr><tr><td data-of=\"项目\">无线</td><td data-of=\"数值\">蓝牙控制，5 GHz Wi-Fi 看画面和传录像，不用外网</td><td data-of=\"怎么来的\">程序</td></tr><tr><td data-of=\"项目\">手机</td><td data-of=\"数值\">安卓 10 以上。iPhone 版还没有发布</td><td data-of=\"怎么来的\">程序</td></tr><tr><td data-of=\"项目\">腰带</td><td data-of=\"数值\">25 mm 宽，1.5 m 长，能调</td><td data-of=\"怎么来的\">店家图片</td></tr><tr><td data-of=\"项目\">重量</td><td data-of=\"数值\">约 375 g，含充电宝，不含手上的线</td><td data-of=\"怎么来的\">计算</td></tr><tr><td data-of=\"项目\">使用温度</td><td data-of=\"数值\">0 到 35 °C</td><td data-of=\"怎么来的\">按充电宝和电脑的厂家说明取</td></tr><tr><td data-of=\"项目\">防水</td><td data-of=\"数值\">不防水</td><td data-of=\"怎么来的\"></td></tr></tbody></table>"
+     "html": "<table data-kind=\"wrap\"><thead><tr><th scope=\"col\">项目</th><th scope=\"col\">数值</th><th scope=\"col\">怎么来的</th></tr></thead><tbody><tr><td data-of=\"项目\">用途</td><td data-of=\"数值\">挂在腰带上，录夹爪和手套的数据</td><td data-of=\"怎么来的\"></td></tr><tr><td data-of=\"项目\">接口</td><td data-of=\"数值\">4 个 <span style=\"white-space:nowrap\">USB-A</span> 口，用其中 2 个：左手、右手</td><td data-of=\"怎么来的\">店家图片</td></tr><tr><td data-of=\"项目\">能接什么</td><td data-of=\"数值\">两把夹爪，或者两只手套，或者各一个</td><td data-of=\"怎么来的\">计算</td></tr><tr><td data-of=\"项目\">给手上设备的电</td><td data-of=\"数值\">5 V，一共不超过 1 A</td><td data-of=\"怎么来的\">按电脑接口取</td></tr><tr><td data-of=\"项目\">电脑</td><td data-of=\"数值\">瑞莎 Cubie A7Z，1 GB 内存</td><td data-of=\"怎么来的\">厂家</td></tr><tr><td data-of=\"项目\">供电</td><td data-of=\"数值\">奈特科尔 NB Air 充电宝，5 V</td><td data-of=\"怎么来的\">厂家</td></tr><tr><td data-of=\"项目\">一次能录</td><td data-of=\"数值\">接一个设备约 3 小时，接两个约 2 小时</td><td data-of=\"怎么来的\">计算</td></tr><tr><td data-of=\"项目\">存储</td><td data-of=\"数值\">128 GB microSD，V30</td><td data-of=\"怎么来的\">厂家</td></tr><tr><td data-of=\"项目\">无线</td><td data-of=\"数值\">蓝牙控制，5 GHz <span style=\"white-space:nowrap\">Wi-Fi</span> 看画面和传录像，不用外网</td><td data-of=\"怎么来的\">程序</td></tr><tr><td data-of=\"项目\">手机</td><td data-of=\"数值\">安卓 10 以上。iPhone 版还没有发布</td><td data-of=\"怎么来的\">程序</td></tr><tr><td data-of=\"项目\">腰带</td><td data-of=\"数值\">25 mm 宽，1.5 m 长，能调</td><td data-of=\"怎么来的\">店家图片</td></tr><tr><td data-of=\"项目\">重量</td><td data-of=\"数值\">约 375 g，含充电宝，不含手上的线</td><td data-of=\"怎么来的\">计算</td></tr><tr><td data-of=\"项目\">使用温度</td><td data-of=\"数值\">0 到 35 °C</td><td data-of=\"怎么来的\">按充电宝和电脑的厂家说明取</td></tr><tr><td data-of=\"项目\">防水</td><td data-of=\"数值\">不防水</td><td data-of=\"怎么来的\"></td></tr></tbody></table>"
     },
     {
      "kind": "text",
@@ -909,19 +909,19 @@
    "number": 1,
    "chapter": "腰带盒",
    "title": "贴毛毡和天线",
-   "html": "<p class=\"quiet\">需要：腰带盒底座、1 条背胶毛毡、1 根 Wi-Fi 天线、剪刀</p><p>毛毡剪成 <b>90×19 mm</b>，贴在底座中间那道隔板上，朝身体的一面。它让充电宝插进去以后不晃。</p><p>天线平贴在外壁的里侧，靠佩戴者左手边。</p><p class=\"quiet\">天线一般放在单板电脑的盒子里。</p>"
+   "html": "<p class=\"quiet\">需要：腰带盒底座、1 条背胶毛毡、1 根 <span style=\"white-space:nowrap\">Wi-Fi</span> 天线、剪刀</p><p>毛毡剪成 <b>90×19 mm</b>，贴在底座中间那道隔板上，朝身体的一面。它让充电宝插进去以后不晃。</p><p>天线平贴在外壁的里侧，靠佩戴者左手边。</p><p class=\"quiet\">天线一般放在单板电脑的盒子里。</p>"
   },
   {
    "number": 2,
    "chapter": "腰带盒",
    "title": "焊两根供电线",
-   "html": "<p class=\"quiet\">需要：转接板、1 个贴片电阻 5.1 kΩ、单板电脑、电烙铁、焊锡丝、剥线钳、镊子、万用表</p><p>先把贴片电阻焊到转接板 CC 旁边的两个空焊盘上。没有它，充电宝不给电。</p><p>它很小：先在一个焊盘上化一点锡。镊子夹住电阻，推进化开的锡里，先拿开烙铁，再松开镊子。再焊另一头。用 20k 挡量两头：5.0 到 5.2。</p><p>从头戴记录仪剪剩的那段 USB-C 线里，抽出红、黑两根，各剪 <b>48 mm</b>。没有剩线，剪一根旧的 USB 充电线，抽出红、黑两根。</p><p>转接板这一头：线头剥 3 mm，从有插头的一面穿进 V+、V− 孔，在另一面焊。</p><p>电脑这一头：红线剥 5 mm，同时搭在排针（电脑板边上的一排金属针）的第 2、4 两根脚上焊。黑线剥 2 mm，焊在第 6 脚上。</p><table><thead><tr><th scope=\"col\">线</th><th scope=\"col\">转接板</th><th scope=\"col\">单板电脑的排针</th></tr></thead><tbody><tr><td data-of=\"线\">红</td><td data-of=\"转接板\">V+</td><td data-of=\"单板电脑的排针\">第 2 脚和第 4 脚</td></tr><tr><td data-of=\"线\">黑</td><td data-of=\"转接板\">V−</td><td data-of=\"单板电脑的排针\">第 6 脚</td></tr></tbody></table><p class=\"quiet\">第 2、4、6 脚在靠板边的那一排，从有天线座（金色的小圆座）的一头数，是前三根。</p><p><b>注意：</b><b>接错脚会烧坏单板电脑。</b> 焊完用蜂鸣挡量三次：V+ 和第 2 脚通，V− 和第 6 脚通，V+ 和 V− 之间不能一直响，响一声就停是正常的。</p><p>量到的数，马上写进最后一页的验收记录表。合上盒子以后就量不到了。</p><p><b>注意：</b>充电宝插着时，绝不要同时从 USB-C 口外接供电。</p>"
+   "html": "<p class=\"quiet\">需要：转接板、1 个贴片电阻 5.1 kΩ、单板电脑、电烙铁、焊锡丝、剥线钳、镊子、万用表</p><p>先把贴片电阻焊到转接板 CC 旁边的两个空焊盘上。没有它，充电宝不给电。</p><p>它很小：先在一个焊盘上化一点锡。镊子夹住电阻，推进化开的锡里，先拿开烙铁，再松开镊子。再焊另一头。用 20k 挡量两头：5.0 到 5.2。</p><p>从头戴记录仪剪剩的那段 <span style=\"white-space:nowrap\">USB-C</span> 线里，抽出红、黑两根，各剪 <b>48 mm</b>。没有剩线，剪一根旧的 USB 充电线，抽出红、黑两根。</p><p>转接板这一头：线头剥 3 mm，从有插头的一面穿进 V+、V− 孔，在另一面焊。</p><p>电脑这一头：红线剥 5 mm，同时搭在排针（电脑板边上的一排金属针）的第 2、4 两根脚上焊。黑线剥 2 mm，焊在第 6 脚上。</p><table><thead><tr><th scope=\"col\">线</th><th scope=\"col\">转接板</th><th scope=\"col\">单板电脑的排针</th></tr></thead><tbody><tr><td data-of=\"线\">红</td><td data-of=\"转接板\">V+</td><td data-of=\"单板电脑的排针\">第 2 脚和第 4 脚</td></tr><tr><td data-of=\"线\">黑</td><td data-of=\"转接板\">V−</td><td data-of=\"单板电脑的排针\">第 6 脚</td></tr></tbody></table><p class=\"quiet\">第 2、4、6 脚在靠板边的那一排，从有天线座（金色的小圆座）的一头数，是前三根。</p><p><b>注意：</b><b>接错脚会烧坏单板电脑。</b> 焊完用蜂鸣挡量三次：V+ 和第 2 脚通，V− 和第 6 脚通，V+ 和 V− 之间不能一直响，响一声就停是正常的。</p><p>量到的数，马上写进最后一页的验收记录表。合上盒子以后就量不到了。</p><p><b>注意：</b>充电宝插着时，绝不要同时从 <span style=\"white-space:nowrap\">USB-C</span> 口外接供电。</p>"
   },
   {
    "number": 3,
    "chapter": "腰带盒",
    "title": "插卡，插线",
-   "html": "<p class=\"quiet\">需要：写好系统的存储卡、两头弯头的 USB-C 短线、集线小板、充满电的充电宝</p><p><b>还没有写卡，就先做“写入系统”那一章。</b> 盒子合上以后，卡就拿不到了。</p><p>单板电脑断电。把卡推进背面的卡槽，在离天线座远的那一头。</p><p>弯头线插进<b>中间</b>的 USB-C 口，线头朝旁边另一个 USB-C 口，不要朝 HDMI 口。</p><p><b>装进盒子以前，先开机 10 次。</b> 板子放在干的木桌上，下面不能有金属。短线的另一头插进集线小板，转接板的插头直接插进充电宝，等 40 秒，集线小板的灯要亮。拔出来，再插。有一次不亮就停在这里，告诉我们。</p><p><b>注意：</b>现在就把卡和线插好。装进盒子以后，没有地方插拔。</p>"
+   "html": "<p class=\"quiet\">需要：写好系统的存储卡、两头弯头的 <span style=\"white-space:nowrap\">USB-C</span> 短线、集线小板、充满电的充电宝</p><p><b>还没有写卡，就先做“写入系统”那一章。</b> 盒子合上以后，卡就拿不到了。</p><p>单板电脑断电。把卡推进背面的卡槽，在离天线座远的那一头。</p><p>弯头线插进<b>中间</b>的 <span style=\"white-space:nowrap\">USB-C</span> 口，线头朝旁边另一个 <span style=\"white-space:nowrap\">USB-C</span> 口，不要朝 HDMI 口。</p><p><b>装进盒子以前，先开机 10 次。</b> 板子放在干的木桌上，下面不能有金属。短线的另一头插进集线小板，转接板的插头直接插进充电宝，等 40 秒，集线小板的灯要亮。拔出来，再插。有一次不亮就停在这里，告诉我们。</p><p><b>注意：</b>现在就把卡和线插好。装进盒子以后，没有地方插拔。</p>"
   },
   {
    "number": 4,
@@ -969,20 +969,20 @@
    "number": 11,
    "chapter": "集线盒",
    "title": "先在桌上试四个口",
-   "html": "<p class=\"quiet\">需要：集线小板、能传数据的 USB-C 线、电脑、检查页、一片检查过的触摸板或者一只装好的夹爪</p><p>用 USB-C 线把集线小板接到电脑。用装好的夹爪试最简单。没装好的触摸板，要用带小插头的 USB 线。</p><p>检查页是软件包里的 <b>检查页.html</b>。右键点它，“打开方式”，Windows 选 Microsoft Edge，Mac 选 Google Chrome。</p><p>在检查页里选 <b>“腰带记录仪”</b>。照屏幕上的话，把同一样东西依次插进四个口。</p><p>四个口都是 ✓，再往盒子里装。</p><p class=\"quiet\">有一个口怎么插都没有反应，换一片触摸板再试。还是没有，这块集线小板就退掉。</p>",
+   "html": "<p class=\"quiet\">需要：集线小板、能传数据的 <span style=\"white-space:nowrap\">USB-C</span> 线、电脑、检查页、一片检查过的触摸板或者一只装好的夹爪</p><p>用 <span style=\"white-space:nowrap\">USB-C</span> 线把集线小板接到电脑。用装好的夹爪试最简单。没装好的触摸板，要用带小插头的 USB 线。</p><p>检查页是软件包里的 <b>检查页.html</b>。右键点它，“打开方式”，Windows 选 Microsoft Edge，Mac 选 Google Chrome。</p><p>在检查页里选 <b>“腰带记录仪”</b>。照屏幕上的话，把同一样东西依次插进四个口。</p><p>四个口都是 ✓，再往盒子里装。</p><p class=\"quiet\">有一个口怎么插都没有反应，换一片触摸板再试。还是没有，这块集线小板就退掉。</p>",
    "picture": "<img src=\"/writing/guides/pictures/software-check-belt.webp\" width=\"1200\" height=\"784\" loading=\"lazy\" decoding=\"async\" alt=\"\">"
   },
   {
    "number": 12,
    "chapter": "集线盒",
    "title": "剪开线口",
-   "html": "<p class=\"quiet\">需要：集线盒底、集线小板、斜口钳、细砂纸</p><p>集线小板先放进集线盒底：指示灯朝上，四个大插口对着四个线口，USB-C 口朝两个斜角。</p><p>看 USB-C 口偏向哪一边。线要拐到<b>另一边</b>的斜角出去，把那个斜角里<b>薄的一层</b>剪掉，边上磨平。另一个角不要动。</p><table><thead><tr><th scope=\"col\">USB-C 口偏向</th><th scope=\"col\">剪哪个角</th></tr></thead><tbody><tr><td data-of=\"USB-C 口偏向\">标着<b>“左”</b>的那一边（图上这样）</td><td data-of=\"剪哪个角\">标着“右”的那一边，有按钮的</td></tr><tr><td data-of=\"USB-C 口偏向\">标着<b>“右”</b>的那一边</td><td data-of=\"剪哪个角\">标着“左”的那一边</td></tr></tbody></table><p class=\"quiet\">USB-C 口离正中间不到 5 mm：小板往一边挪 3 mm 再试。还是放不下，先不要剪，量一下口的位置，拍照发给我们。</p>"
+   "html": "<p class=\"quiet\">需要：集线盒底、集线小板、斜口钳、细砂纸</p><p>集线小板先放进集线盒底：指示灯朝上，四个大插口对着四个线口，<span style=\"white-space:nowrap\">USB-C</span> 口朝两个斜角。</p><p>看 <span style=\"white-space:nowrap\">USB-C</span> 口偏向哪一边。线要拐到<b>另一边</b>的斜角出去，把那个斜角里<b>薄的一层</b>剪掉，边上磨平。另一个角不要动。</p><table><thead><tr><th scope=\"col\"><span style=\"white-space:nowrap\">USB-C</span> 口偏向</th><th scope=\"col\">剪哪个角</th></tr></thead><tbody><tr><td data-of=\"USB-C 口偏向\">标着<b>“左”</b>的那一边（图上这样）</td><td data-of=\"剪哪个角\">标着“右”的那一边，有按钮的</td></tr><tr><td data-of=\"USB-C 口偏向\">标着<b>“右”</b>的那一边</td><td data-of=\"剪哪个角\">标着“左”的那一边</td></tr></tbody></table><p class=\"quiet\"><span style=\"white-space:nowrap\">USB-C</span> 口离正中间不到 5 mm：小板往一边挪 3 mm 再试。还是放不下，先不要剪，量一下口的位置，拍照发给我们。</p>"
   },
   {
    "number": 13,
    "chapter": "集线盒",
    "title": "放进集线小板",
-   "html": "<p class=\"quiet\">需要：集线盒底、集线小板、两头弯头的 USB-C 短线、2 条扎带、尖嘴钳、斜口钳</p><p>短线的一头已经在腰带盒里。另一头插进集线小板的 USB-C 口，推到底。</p><p>小板放在两条垫条上，插口的一边顶住前面的台阶。</p><p>线压进剪开的口子。在口子<b>里面</b>给线扎<b>两条扎带</b>：第一条紧贴着壁，第二条再往里 5 mm。扎带的头朝上，用钳子拉紧，剪平尾巴。</p><p>用力往外拉一下线：扎带顶在壁上，插头不能动。</p>"
+   "html": "<p class=\"quiet\">需要：集线盒底、集线小板、两头弯头的 <span style=\"white-space:nowrap\">USB-C</span> 短线、2 条扎带、尖嘴钳、斜口钳</p><p>短线的一头已经在腰带盒里。另一头插进集线小板的 <span style=\"white-space:nowrap\">USB-C</span> 口，推到底。</p><p>小板放在两条垫条上，插口的一边顶住前面的台阶。</p><p>线压进剪开的口子。在口子<b>里面</b>给线扎<b>两条扎带</b>：第一条紧贴着壁，第二条再往里 5 mm。扎带的头朝上，用钳子拉紧，剪平尾巴。</p><p>用力往外拉一下线：扎带顶在壁上，插头不能动。</p>"
   },
   {
    "number": 14,
@@ -1012,7 +1012,7 @@
    "number": 18,
    "chapter": "腰带",
    "title": "插上左手和右手",
-   "html": "<p>打开盖子。靠 <b>“左”</b> 字的口插左手，靠 <b>“右”</b> 字的口插右手。<b>先把插头推到底，再把线和扎带压下去。</b> 扎带要在盒子里面。</p><p>推入充电宝，等 40 秒，集线盒的灯亮。打开手机 App。</p><p><b>第一次用，先试左右。</b> 只拿一个设备，四个口一个一个插一遍，看 App 说是左手还是右手。哪个口说反了，就在那个口旁边贴一张贴纸，写上对的字。</p><p><b>接了夹爪，再告诉它是哪一种。</b> 电脑连上记录仪的 Wi-Fi，打开安装工具，选 <b>7</b>，照着选左手或右手，PiPER、Metal 或 YAM。新的记录仪把两边都当成 PiPER，不改，张开多少就会算错。手套不用选。</p><p>都插好了，盖上盖子。每根线轻轻拉三下，手机上的画面不能断。</p><p class=\"quiet\">平时不用拔。换一只手、换一样设备，才打开盖子。先把线和扎带往上提出口子，再拔插头，另一个拇指按住小板。</p>"
+   "html": "<p>打开盖子。靠 <b>“左”</b> 字的口插左手，靠 <b>“右”</b> 字的口插右手。<b>先把插头推到底，再把线和扎带压下去。</b> 扎带要在盒子里面。</p><p>推入充电宝，等 40 秒，集线盒的灯亮。打开手机 App。</p><p><b>第一次用，先试左右。</b> 只拿一个设备，四个口一个一个插一遍，看 App 说是左手还是右手。哪个口说反了，就在那个口旁边贴一张贴纸，写上对的字。</p><p><b>接了夹爪，再告诉它是哪一种。</b> 电脑连上记录仪的 <span style=\"white-space:nowrap\">Wi-Fi</span>，打开安装工具，选 <b>7</b>，照着选左手或右手，PiPER、Metal 或 YAM。新的记录仪把两边都当成 PiPER，不改，张开多少就会算错。手套不用选。</p><p>都插好了，盖上盖子。每根线轻轻拉三下，手机上的画面不能断。</p><p class=\"quiet\">平时不用拔。换一只手、换一样设备，才打开盖子。先把线和扎带往上提出口子，再拔插头，另一个拇指按住小板。</p>"
   }
  ]
 }
