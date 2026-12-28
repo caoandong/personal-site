@@ -1,0 +1,1459 @@
+{
+ "title": "通用手持夹爪",
+ "version": "Metal 前端，触觉版，2026-12-27",
+ "state": [
+  "Metal 前端，触觉版，2026 年 12 月 27 日。",
+  "还没有制作和实测。重量和强度都是算出来的。"
+ ],
+ "chapters": [
+  {
+   "id": "start",
+   "title": "先看这一页",
+   "blocks": [
+    {
+     "kind": "head",
+     "html": "<h3>它是什么</h3>"
+    },
+    {
+     "kind": "text",
+     "html": "<p>一把拿在手里的夹爪。爪头和 MakerMods Metal 的原厂夹爪一样，手柄拿起来像手电钻，食指和中指拉拨杆，夹爪就开合。</p>"
+    },
+    {
+     "kind": "text",
+     "html": "<p>相机录下画面。每根夹指的软帽下面有一块触摸板，<b>512 个点</b>，记下手指上哪里受力、受多大力。人做一遍动作，机械臂照着学。</p>"
+    },
+    {
+     "kind": "text",
+     "html": "<p>夹爪里没有电池，不用充电。一根 1.5 m 的 USB 线从手柄尾部出来，<b>先接电脑，以后接腰带记录仪</b>。</p>"
+    },
+    {
+     "kind": "wide",
+     "html": "<div class=\"wide\"><svg xmlns=\"http://www.w3.org/2000/svg\" class=\"draw\" viewBox=\"0 0 480 232\" role=\"img\" aria-label=\"手持夹爪用一根 1.5 米的 USB 线接到电脑，以后接到腰带记录仪\">\n<rect x=\"6\" y=\"62\" width=\"150\" height=\"116\" rx=\"10\" fill=\"#ececec\"/>\n<text x=\"81\" y=\"50\" text-anchor=\"middle\">手持夹爪</text>\n<rect x=\"20\" y=\"78\" width=\"122\" height=\"38\" rx=\"4\" fill=\"#dfe8dc\"/>\n<text x=\"81\" y=\"102\" text-anchor=\"middle\" style=\"font-size:15px\">两根触觉夹指</text>\n<rect x=\"20\" y=\"126\" width=\"122\" height=\"38\" rx=\"4\" fill=\"#dfe8dc\"/>\n<text x=\"81\" y=\"150\" text-anchor=\"middle\" style=\"font-size:15px\">相机</text>\n\n<path d=\"M156 120H236\" stroke=\"#1a1a1a\" stroke-width=\"5\"/>\n<text x=\"196\" y=\"106\" text-anchor=\"middle\" style=\"font-size:15px\">1.5 m</text>\n<text x=\"196\" y=\"146\" text-anchor=\"middle\" style=\"font-size:15px\">USB 线</text>\n<path d=\"M236 120C262 120 256 58 290 58\" stroke=\"#1a1a1a\" stroke-width=\"5\"/>\n<path d=\"M236 120C262 120 256 184 290 184\" stroke=\"#1a1a1a\" stroke-width=\"3\" stroke-dasharray=\"7 7\"/>\n<rect x=\"290\" y=\"26\" width=\"184\" height=\"64\" rx=\"8\" fill=\"#ececec\"/>\n<text x=\"382\" y=\"53\" text-anchor=\"middle\">先接电脑</text>\n<text x=\"382\" y=\"76\" text-anchor=\"middle\" style=\"font-size:14px\">写程序，测试</text>\n<rect x=\"290\" y=\"152\" width=\"184\" height=\"64\" rx=\"8\" fill=\"#ececec\"/>\n<text x=\"382\" y=\"179\" text-anchor=\"middle\">以后接腰带记录仪</text>\n<text x=\"382\" y=\"202\" text-anchor=\"middle\" style=\"font-size:14px\">离开桌子采集数据</text>\n</svg>\n</div>"
+    },
+    {
+     "kind": "head",
+     "html": "<h3>一共要做什么</h3>"
+    },
+    {
+     "kind": "table",
+     "html": "<table data-kind=\"wrap\"><thead><tr><th scope=\"col\">阶段</th><th scope=\"col\">做什么</th><th scope=\"col\">看到什么才往下做</th><th scope=\"col\">大约多久</th></tr></thead><tbody><tr><td data-of=\"阶段\">一 · 先量，先试</td><td data-of=\"做什么\">量相机和小板，看导轨和打印件</td><td data-of=\"看到什么才往下做\">数都合格</td><td data-of=\"大约多久\">1 小时</td></tr><tr><td data-of=\"阶段\">二 · 触摸板</td><td data-of=\"做什么\">写程序，在桌上测</td><td data-of=\"看到什么才往下做\">每块 512 个点都有反应</td><td data-of=\"大约多久\">1 小时</td></tr><tr><td data-of=\"阶段\">三 · 电子件</td><td data-of=\"做什么\">剪线，焊 16 个点，在桌上接起来试</td><td data-of=\"看到什么才往下做\">相机和两根夹指都在</td><td data-of=\"大约多久\">3 小时</td></tr><tr><td data-of=\"阶段\">四 · 夹指</td><td data-of=\"做什么\">白点、触摸板、导电膜、软帽</td><td data-of=\"看到什么才往下做\">按到哪里，哪里亮</td><td data-of=\"大约多久\">1 小时，另等胶干</td></tr><tr><td data-of=\"阶段\">五 · 机械</td><td data-of=\"做什么\">手柄、导轨、夹指、相机盒</td><td data-of=\"看到什么才往下做\">开合顺滑，没有响声</td><td data-of=\"大约多久\">2 小时</td></tr><tr><td data-of=\"阶段\">六 · 标定和验收</td><td data-of=\"做什么\">标定相机，用重物试，填验收记录表</td><td data-of=\"看到什么才往下做\">每一项都合格</td><td data-of=\"大约多久\">2 小时</td></tr></tbody></table>"
+    },
+    {
+     "kind": "text",
+     "html": "<p class=\"quiet\">时间是估计的，第一次做可以多留一倍。前面一步没有合格，不要往下做。</p>"
+    },
+    {
+     "kind": "head",
+     "html": "<h3>这是哪一版</h3>"
+    },
+    {
+     "kind": "text",
+     "html": "<p>这本手册写的是<b>触觉版的 Metal 前端</b>，2026 年 12 月 27 日。</p>"
+    },
+    {
+     "kind": "text",
+     "html": "<p>和前几天的五点版比，<b>夹指、相机盒、相机后盖、软帽和尾塞都换了</b>，还多了触摸板和集线小板。旧的这几样打印件不能用。买来的导轨、滑块、轴承、销子、螺丝和相机都照用。</p>"
+    },
+    {
+     "kind": "text",
+     "html": "<p>另外两种前端，横梁、夹指、曲柄和连杆都不同，另有手册，不能混着装。</p>"
+    },
+    {
+     "kind": "head",
+     "html": "<h3>还没有确认的事</h3>"
+    },
+    {
+     "kind": "text",
+     "html": "<p class=\"open\"><b>先比一比原厂的夹指。</b> 零件照原厂的图纸画，没有和真的比过。把新夹指的底部放在原厂的旁边，四个螺丝孔要对得上。</p>"
+    },
+    {
+     "kind": "text",
+     "html": "<p class=\"open\"><b>触摸板还没有做过一块真的。</b> 收到以后先测一块，再装。</p>"
+    },
+    {
+     "kind": "text",
+     "html": "<p class=\"open\"><b>重量、强度和力都是算出来的。</b> 第一把做好以后，照验收记录表量一遍。</p>"
+    }
+   ]
+  },
+  {
+   "id": "safety",
+   "title": "安全",
+   "blocks": [
+    {
+     "kind": "text",
+     "html": "<p><b>先拔线，再动手。</b> 插着电的时候不要焊，不要碰焊点，螺丝刀不要伸进盒子里。</p>"
+    },
+    {
+     "kind": "text",
+     "html": "<p><b>手指不要放在两根夹指中间。</b> 夹爪合上的时候会夹到手。</p>"
+    },
+    {
+     "kind": "text",
+     "html": "<p><b>离转动的机器远一点。</b> 钻床、搅拌机、车床会卷住<b>长头发</b>、线、带子和手套，把人拉进去。用这些机器时，把设备都摘下来，长头发扎好，塞进帽子里。</p>"
+    },
+    {
+     "kind": "text",
+     "html": "<p><b>手套不是防护手套。</b> 它不防割、不防烫、不防化学品。夹爪也不要夹烫的、尖的、会流出来的东西。</p>"
+    },
+    {
+     "kind": "text",
+     "html": "<p><b>戴着头戴记录仪不要骑车、开车、爬梯子。</b> 两边的视野会被挡住一点。</p>"
+    },
+    {
+     "kind": "text",
+     "html": "<p><b>用线的时候看脚下。</b> 腰带记录仪到手上的线，用魔术贴绑在手臂上，不要拖在地上。</p>"
+    },
+    {
+     "kind": "text",
+     "html": "<p><b>录像会拍到旁边的人。</b> 开始以前先告诉他们。头戴记录仪的白灯亮着，就是摄像头通着电。</p>"
+    },
+    {
+     "kind": "text",
+     "html": "<p><b>这些设备都不防水。</b> 淋到雨就停，拔线，拔充电宝。</p>"
+    },
+    {
+     "kind": "text",
+     "html": "<p><b>闻到焦味、摸着烫手、看到冒烟，马上拔线、拔充电宝。</b> 放到不会着火的地方，等凉了再看。</p>"
+    },
+    {
+     "kind": "text",
+     "html": "<p class=\"quiet\">这些设备都是自己做的样机，没有做过安全认证。不要给孩子用，也不要没人看着的时候一直通电。</p>"
+    }
+   ]
+  },
+  {
+   "id": "printed",
+   "title": "打印的零件",
+   "blocks": [
+    {
+     "kind": "text",
+     "html": "<div class=\"parts\"><figure><img src=\"/writing/guides/pictures/metal-p-left.webp\" width=\"640\" height=\"480\" loading=\"lazy\" decoding=\"async\" alt=\"手柄左半，1 个\"><figcaption>手柄左半，1 个<span>1 号<br>154×125×34 mm，白色或浅灰色</span></figcaption></figure><figure><img src=\"/writing/guides/pictures/metal-p-right.webp\" width=\"640\" height=\"480\" loading=\"lazy\" decoding=\"async\" alt=\"手柄右半，1 个\"><figcaption>手柄右半，1 个<span>2 号<br>154×121×26 mm，白色或浅灰色</span></figcaption></figure><figure><img src=\"/writing/guides/pictures/metal-p-lever.webp\" width=\"640\" height=\"480\" loading=\"lazy\" decoding=\"async\" alt=\"拨杆，1 个\"><figcaption>拨杆，1 个<span>3 号<br>85×53×18 mm</span></figcaption></figure><figure><img src=\"/writing/guides/pictures/metal-p-roller.webp\" width=\"640\" height=\"480\" loading=\"lazy\" decoding=\"async\" alt=\"滚轮，1 个\"><figcaption>滚轮，1 个<span>4 号<br>8×8×10 mm</span></figcaption></figure><figure><img src=\"/writing/guides/pictures/metal-p-plug.webp\" width=\"640\" height=\"480\" loading=\"lazy\" decoding=\"async\" alt=\"尾塞，1 个\"><figcaption>尾塞，1 个<span>5 号<br>45×28×51 mm</span></figcaption></figure><figure><img src=\"/writing/guides/pictures/metal-p-bar.webp\" width=\"640\" height=\"480\" loading=\"lazy\" decoding=\"async\" alt=\"横梁，1 个\"><figcaption>横梁，1 个<span>10 号<br>170×67×20 mm</span></figcaption></figure><figure><img src=\"/writing/guides/pictures/metal-p-finger.webp\" width=\"640\" height=\"480\" loading=\"lazy\" decoding=\"async\" alt=\"触觉夹指，2 个\"><figcaption>触觉夹指，2 个<span>11 号<br>80×40×22 mm</span></figcaption></figure><figure><img src=\"/writing/guides/pictures/metal-p-plate.webp\" width=\"640\" height=\"480\" loading=\"lazy\" decoding=\"async\" alt=\"转接板，2 个\"><figcaption>转接板，2 个<span>12 号<br>40×10×22 mm</span></figcaption></figure><figure><img src=\"/writing/guides/pictures/metal-p-crank.webp\" width=\"640\" height=\"480\" loading=\"lazy\" decoding=\"async\" alt=\"曲柄，1 个\"><figcaption>曲柄，1 个<span>13 号<br>68×38×11 mm</span></figcaption></figure><figure><img src=\"/writing/guides/pictures/metal-p-link.webp\" width=\"640\" height=\"480\" loading=\"lazy\" decoding=\"async\" alt=\"连杆，2 个\"><figcaption>连杆，2 个<span>14 号<br>48×8×5 mm</span></figcaption></figure><figure><img src=\"/writing/guides/pictures/metal-p-bracket.webp\" width=\"640\" height=\"480\" loading=\"lazy\" decoding=\"async\" alt=\"相机盒，1 个\"><figcaption>相机盒，1 个<span>24 号<br>56×43×38 mm</span></figcaption></figure><figure><img src=\"/writing/guides/pictures/metal-p-cover.webp\" width=\"640\" height=\"480\" loading=\"lazy\" decoding=\"async\" alt=\"相机后盖，1 个\"><figcaption>相机后盖，1 个<span>25 号<br>42×42×46 mm</span></figcaption></figure><figure><img src=\"/writing/guides/pictures/metal-p-cap.webp\" width=\"640\" height=\"480\" loading=\"lazy\" decoding=\"async\" alt=\"触觉软帽，2 个\"><figcaption>触觉软帽，2 个<span>26 号<br>74×23×5 mm，TPU 95A</span></figcaption></figure></div>"
+    },
+    {
+     "kind": "text",
+     "html": "<p>手柄两半是白色或浅灰色，软帽是黑色的软料 TPU 95A，其余都是黑色 PETG。编号写在零件袋上。</p>"
+    },
+    {
+     "kind": "text",
+     "html": "<p>一包是三把夹爪、三台机械臂、腰带盒和一只手套的量。图下写的是<b>这一把</b>要用的个数，其余的先收好。</p>"
+    },
+    {
+     "kind": "text",
+     "html": "<p class=\"quiet\">摆放、支撑和填充已经写在 3MF 文件里，不要改，也不要缩放。</p>"
+    }
+   ]
+  },
+  {
+   "id": "parts",
+   "title": "买来的零件",
+   "blocks": [
+    {
+     "kind": "head",
+     "html": "<h3>电子件</h3>"
+    },
+    {
+     "kind": "table",
+     "html": "<table data-kind=\"list\"><thead><tr><th scope=\"col\">名称</th><th scope=\"col\">规格</th><th scope=\"col\">数量</th><th scope=\"col\">去哪里买</th></tr></thead><tbody><tr><td data-of=\"名称\">USB 鱼眼相机</td><td data-of=\"规格\">DECXIN-2633V2，彩色，全局快门，1280×960，120 帧/秒，178°，板子 38×38 mm，孔距 34×34 mm。不要黑白的、窄角的、“无畸变”的</td><td data-of=\"数量\">1 个</td><td data-of=\"去哪里买\"><a href=\"https://detail.tmall.com/item.htm?id=1065739580644\" target=\"_blank\" rel=\"noreferrer\">DECXIN旗舰店</a>，选“178度有畸变；960P”，约 ¥173</td></tr><tr><td data-of=\"名称\">USB 集线小板，一拖四，焊接用</td><td data-of=\"规格\">芯片 FE1.1s，29.5×18.9×1.6 mm，只有焊孔，没有插座。背面印着 USB_IN、USB1 到 USB4。板子必须是 29.5×18.9 mm。不要买带 USB 插座的</td><td data-of=\"数量\">1 块</td><td data-of=\"去哪里买\"><a href=\"https://detail.1688.com/offer/744097406276.html\" target=\"_blank\" rel=\"noreferrer\">深圳市彬雄电子有限公司</a>，约 ¥3.8</td></tr><tr><td data-of=\"名称\">小转接板，两头 SH1.0 插座</td><td data-of=\"规格\">22.8×8 mm，两头各一个 SH1.0 四针插座，中间四个 2.54 mm 孔（不用）。两头都要有插座。不要买只有一个插座的</td><td data-of=\"数量\">2 块</td><td data-of=\"去哪里买\"><a href=\"https://detail.1688.com/offer/749174497936.html\" target=\"_blank\" rel=\"noreferrer\">深圳市科麦科技有限公司</a>，约 ¥2</td></tr><tr><td data-of=\"名称\">直插电阻 5.1 kΩ</td><td data-of=\"规格\">1/8 W，±1%，本体长 3.3 mm，两头有细脚</td><td data-of=\"数量\">1 个</td><td data-of=\"去哪里买\"><a href=\"https://so.szlcsc.com/global.html?k=C58676\" target=\"_blank\" rel=\"noreferrer\">立创商城</a>，选“C58676”，约 ¥0.02</td></tr></tbody></table>"
+    },
+    {
+     "kind": "head",
+     "html": "<h3>电路板</h3>"
+    },
+    {
+     "kind": "table",
+     "html": "<table data-kind=\"list\"><thead><tr><th scope=\"col\">名称</th><th scope=\"col\">规格</th><th scope=\"col\">数量</th><th scope=\"col\">去哪里买</th></tr></thead><tbody><tr><td data-of=\"名称\">手指触摸板，元件由工厂焊好</td><td data-of=\"规格\">来图加工，21.4×68.6×0.8 mm，4 层，每块 14 个元件。文件和下单步骤见手册最后一章“订触摸板”。12 月 26 日的旧文件不能用，要用 12 月 27 日的</td><td data-of=\"数量\">2 块</td><td data-of=\"去哪里买\"><a href=\"https://pcb.jlc.com/newOrder/#/pcb/pcbPlaceOrder\" target=\"_blank\" rel=\"noreferrer\">深圳嘉立创科技集团股份有限公司（嘉立创）</a>，选“做 5 拼，贴 3 拼”，约 ¥550（12 块）</td></tr></tbody></table>"
+    },
+    {
+     "kind": "head",
+     "html": "<h3>线材</h3>"
+    },
+    {
+     "kind": "table",
+     "html": "<table data-kind=\"list\"><thead><tr><th scope=\"col\">名称</th><th scope=\"col\">规格</th><th scope=\"col\">数量</th><th scope=\"col\">去哪里买</th></tr></thead><tbody><tr><td data-of=\"名称\">USB 2.0 延长线</td><td data-of=\"规格\"><span style=\"white-space:nowrap\">USB-A</span> 公对母，四芯，1.5 m。剪掉母头用。不要买只能充电的两芯线，不要买 USB 3.0 的（太粗）。外皮粗 3.2 到 4.5 mm 才穿得过</td><td data-of=\"数量\">1 根</td><td data-of=\"去哪里买\"><a href=\"https://detail.1688.com/offer/713627941309.html\" target=\"_blank\" rel=\"noreferrer\">深圳市榕智兴电子有限公司</a>，选“1.5米”，约 ¥3.9</td></tr><tr><td data-of=\"名称\">夹指线 SH1.0，两头插头</td><td data-of=\"规格\">QT转QT，4 芯，28 AWG，150 mm，1 脚对 1 脚。不要买“同向”的：1 脚和 4 脚是反的，会烧芯片</td><td data-of=\"数量\">2 根</td><td data-of=\"去哪里买\"><a href=\"https://detail.1688.com/offer/899934337915.html\" target=\"_blank\" rel=\"noreferrer\">深圳市盛嘉业电子有限公司</a>，选“QT转QT电缆，150mm”，约 ¥1.2</td></tr><tr><td data-of=\"名称\">盒内线 SH1.0，两头插头</td><td data-of=\"规格\">QT转QT，4 芯，28 AWG，100 mm。一根从中间剪开，做两条盒内线。另一根做下载线。同上，不要“同向”的</td><td data-of=\"数量\">2 根</td><td data-of=\"去哪里买\"><a href=\"https://detail.1688.com/offer/899934337915.html\" target=\"_blank\" rel=\"noreferrer\">深圳市盛嘉业电子有限公司</a>，选“QT转QT电缆，100mm”，约 ¥1</td></tr><tr><td data-of=\"名称\">蛇皮编织网管</td><td data-of=\"规格\">PET，黑色，直径 3 mm</td><td data-of=\"数量\">0.2 m</td><td data-of=\"去哪里买\"><a href=\"https://detail.1688.com/offer/550692993088.html\" target=\"_blank\" rel=\"noreferrer\">玉林市迅发电子科技有限公司</a>，选“黑色 3mm”，约 ¥0.99</td></tr><tr><td data-of=\"名称\">尼龙扎带</td><td data-of=\"规格\">2.5×100 mm，黑色，100 条左右一包</td><td data-of=\"数量\">6 条</td><td data-of=\"去哪里买\"><a href=\"https://detail.1688.com/offer/899423710131.html\" target=\"_blank\" rel=\"noreferrer\">义乌市物昇日用品厂</a>，选“黑色小号2.5*100mm”，约 ¥0.8（100 条）</td></tr><tr><td data-of=\"名称\">魔术贴扎带</td><td data-of=\"规格\">12×150 mm，黑色</td><td data-of=\"数量\">3 条</td><td data-of=\"去哪里买\"><a href=\"https://detail.1688.com/offer/905195465209.html\" target=\"_blank\" rel=\"noreferrer\">深圳市三扣魔术贴有限公司</a>，选“12*150mm 黑色”，约 ¥0.05</td></tr></tbody></table>"
+    },
+    {
+     "kind": "head",
+     "html": "<h3>导轨和轴</h3>"
+    },
+    {
+     "kind": "table",
+     "html": "<table data-kind=\"list\"><thead><tr><th scope=\"col\">名称</th><th scope=\"col\">规格</th><th scope=\"col\">数量</th><th scope=\"col\">去哪里买</th></tr></thead><tbody><tr><td data-of=\"名称\">微型直线导轨 MGN7</td><td data-of=\"规格\">宽 7 mm，孔距 15 mm。PiPER 152 mm，Metal 165 mm</td><td data-of=\"数量\">1 根，165 mm，11 个孔</td><td data-of=\"去哪里买\"><a href=\"https://item.taobao.com/item.htm?id=570924265589\" target=\"_blank\" rel=\"noreferrer\">德博尔自动化（淘宝）</a>，选“MGN7 导轨，请店家切好”</td></tr><tr><td data-of=\"名称\">滑块 MGN7C</td><td data-of=\"规格\">短款，普通间隙</td><td data-of=\"数量\">2 个</td><td data-of=\"去哪里买\"><a href=\"https://item.taobao.com/item.htm?id=570924265589\" target=\"_blank\" rel=\"noreferrer\">德博尔自动化（淘宝）</a>，选“MGN7C 标准块”，约 ¥8</td></tr><tr><td data-of=\"名称\">轴承 695ZZ</td><td data-of=\"规格\">5×13×4 mm</td><td data-of=\"数量\">1 个</td><td data-of=\"去哪里买\"><a href=\"https://detail.1688.com/offer/597408363954.html\" target=\"_blank\" rel=\"noreferrer\">宁波正盈轴承有限公司</a>，选“695ZZ”，约 ¥0.28</td></tr><tr><td data-of=\"名称\">圆柱销 5×16 mm</td><td data-of=\"规格\">淬火，磨光</td><td data-of=\"数量\">2 根</td><td data-of=\"去哪里买\"><a href=\"https://detail.1688.com/offer/851647070107.html\" target=\"_blank\" rel=\"noreferrer\">东莞市和宝模具五金有限公司</a>，选“5×16”，约 ¥0.41</td></tr><tr><td data-of=\"名称\">圆柱销 5×20 mm</td><td data-of=\"规格\">淬火，磨光</td><td data-of=\"数量\">1 根</td><td data-of=\"去哪里买\"><a href=\"https://detail.1688.com/offer/851647070107.html\" target=\"_blank\" rel=\"noreferrer\">东莞市和宝模具五金有限公司</a>，选“5×20”，约 ¥0.41</td></tr><tr><td data-of=\"名称\">圆柱销 5×30 mm</td><td data-of=\"规格\">淬火，磨光</td><td data-of=\"数量\">1 根</td><td data-of=\"去哪里买\"><a href=\"https://detail.1688.com/offer/851647070107.html\" target=\"_blank\" rel=\"noreferrer\">东莞市和宝模具五金有限公司</a>，选“5×30”，约 ¥0.51</td></tr></tbody></table>"
+    },
+    {
+     "kind": "head",
+     "html": "<h3>螺丝</h3>"
+    },
+    {
+     "kind": "table",
+     "html": "<table data-kind=\"list\"><thead><tr><th scope=\"col\">名称</th><th scope=\"col\">规格</th><th scope=\"col\">数量</th><th scope=\"col\">去哪里买</th></tr></thead><tbody><tr><td data-of=\"名称\">内六角螺丝 M2×6</td><td data-of=\"规格\">圆柱头，12.9 级</td><td data-of=\"数量\">19 颗</td><td data-of=\"去哪里买\"><a href=\"https://detail.tmall.com/item.htm?id=896513193943\" target=\"_blank\" rel=\"noreferrer\">以瑟官方旗舰店</a></td></tr><tr><td data-of=\"名称\">内六角螺丝 M3×12</td><td data-of=\"规格\">圆柱头，12.9 级</td><td data-of=\"数量\">12 颗</td><td data-of=\"去哪里买\"><a href=\"https://detail.tmall.com/item.htm?id=896513193943\" target=\"_blank\" rel=\"noreferrer\">以瑟官方旗舰店</a></td></tr><tr><td data-of=\"名称\">内六角螺丝 M3×20</td><td data-of=\"规格\">圆柱头，12.9 级</td><td data-of=\"数量\">4 颗</td><td data-of=\"去哪里买\"><a href=\"https://detail.tmall.com/item.htm?id=896513193943\" target=\"_blank\" rel=\"noreferrer\">以瑟官方旗舰店</a></td></tr><tr><td data-of=\"名称\">沉头内六角螺丝 M3×8</td><td data-of=\"规格\">12.9 级</td><td data-of=\"数量\">6 颗</td><td data-of=\"去哪里买\"><a href=\"https://detail.tmall.com/item.htm?id=693377485791\" target=\"_blank\" rel=\"noreferrer\">固万基官方旗舰店</a></td></tr><tr><td data-of=\"名称\">沉头内六角螺丝 M3×10</td><td data-of=\"规格\">12.9 级</td><td data-of=\"数量\">2 颗</td><td data-of=\"去哪里买\"><a href=\"https://detail.tmall.com/item.htm?id=693377485791\" target=\"_blank\" rel=\"noreferrer\">固万基官方旗舰店</a></td></tr><tr><td data-of=\"名称\">螺母 M3</td><td data-of=\"规格\">不锈钢 304，DIN 934</td><td data-of=\"数量\">8 颗</td><td data-of=\"去哪里买\"><a href=\"https://detail.1688.com/offer/631526788165.html\" target=\"_blank\" rel=\"noreferrer\">固万基官方旗舰店</a></td></tr></tbody></table>"
+    },
+    {
+     "kind": "head",
+     "html": "<h3>带子和垫子</h3>"
+    },
+    {
+     "kind": "table",
+     "html": "<table data-kind=\"list\"><thead><tr><th scope=\"col\">名称</th><th scope=\"col\">规格</th><th scope=\"col\">数量</th><th scope=\"col\">去哪里买</th></tr></thead><tbody><tr><td data-of=\"名称\">弹簧失手绳</td><td data-of=\"规格\">黑色弹簧绳，一头登山扣，一头铁圈</td><td data-of=\"数量\">1 根</td><td data-of=\"去哪里买\"><a href=\"https://detail.1688.com/offer/993242461957.html\" target=\"_blank\" rel=\"noreferrer\">义乌市超旗日用百货有限公司</a>，选“黑色扁扣+黑绳+铁圈”，约 ¥0.7</td></tr></tbody></table>"
+    },
+    {
+     "kind": "head",
+     "html": "<h3>材料</h3>"
+    },
+    {
+     "kind": "table",
+     "html": "<table data-kind=\"list\"><thead><tr><th scope=\"col\">名称</th><th scope=\"col\">规格</th><th scope=\"col\">数量</th><th scope=\"col\">去哪里买</th></tr></thead><tbody><tr><td data-of=\"名称\">黑色导电膜</td><td data-of=\"规格\">景研黑色导电袋 1 号，200×310 mm，剪开用</td><td data-of=\"数量\">2 小片，20×34 mm</td><td data-of=\"去哪里买\"><a href=\"https://detail.1688.com/offer/736238009835.html\" target=\"_blank\" rel=\"noreferrer\">深圳市景研包装制品有限公司</a>，选“1 号，200×310 mm”，约 ¥10.9</td></tr><tr><td data-of=\"名称\">白色塑料丝</td><td data-of=\"规格\">3D 打印用的耗材，1.75 mm 粗，PLA 或 PETG，白色，不透明。不要透明的，不要 2.85 mm 粗的</td><td data-of=\"数量\">10 cm</td><td data-of=\"去哪里买\">淘宝搜“白色 1.75mm PLA 耗材 小卷 10米”</td></tr><tr><td data-of=\"名称\">A4 不干胶纸</td><td data-of=\"规格\">哑面，白色。印定位码用</td><td data-of=\"数量\">1 张</td><td data-of=\"去哪里买\"><a href=\"https://detail.1688.com/offer/993182618044.html\" target=\"_blank\" rel=\"noreferrer\">宁波励健纸制品有限公司</a>，选“A4，哑面，书写纸”，约 ¥7.35（50 张）</td></tr></tbody></table>"
+    }
+   ]
+  },
+  {
+   "id": "screws",
+   "title": "螺丝",
+   "blocks": [
+    {
+     "kind": "text",
+     "html": "<p>图和真的一样大。把螺丝放在图上比一比，就知道是哪一种。</p>"
+    },
+    {
+     "kind": "text",
+     "html": "<div class=\"screws\"><figure><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"4.2mm\" height=\"8.4mm\" viewBox=\"-0.2 -0.2 4.2 8.4\"><path fill=\"#f1f1f1\" stroke=\"#1a1a1a\" stroke-width=\"0.22\" stroke-linejoin=\"round\" d=\"M0.8999999999999999 2V7.7l.3 .3h1.4l.3 -.3V2z\"/><path d=\"M0.8999999999999999 2.50l2 0.20M0.8999999999999999 2.90l2 0.20M0.8999999999999999 3.30l2 0.20M0.8999999999999999 3.70l2 0.20M0.8999999999999999 4.10l2 0.20M0.8999999999999999 4.50l2 0.20M0.8999999999999999 4.90l2 0.20M0.8999999999999999 5.30l2 0.20M0.8999999999999999 5.70l2 0.20M0.8999999999999999 6.10l2 0.20M0.8999999999999999 6.50l2 0.20M0.8999999999999999 6.90l2 0.20M0.8999999999999999 7.30l2 0.20\" fill=\"none\" stroke=\"#1a1a1a\" stroke-width=\".09\"/><rect fill=\"#f1f1f1\" stroke=\"#1a1a1a\" stroke-width=\"0.22\" stroke-linejoin=\"round\" width=\"3.8\" height=\"2\" rx=\".25\"/></svg><figcaption>M2×6<span>内六角圆柱头<br>19 颗</span></figcaption></figure><figure><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"5.9mm\" height=\"15.4mm\" viewBox=\"-0.2 -0.2 5.9 15.4\"><path fill=\"#f1f1f1\" stroke=\"#1a1a1a\" stroke-width=\"0.22\" stroke-linejoin=\"round\" d=\"M1.25 3V14.7l.3 .3h2.4l.3 -.3V3z\"/><path d=\"M1.25 3.50l3 0.25M1.25 4.00l3 0.25M1.25 4.50l3 0.25M1.25 5.00l3 0.25M1.25 5.50l3 0.25M1.25 6.00l3 0.25M1.25 6.50l3 0.25M1.25 7.00l3 0.25M1.25 7.50l3 0.25M1.25 8.00l3 0.25M1.25 8.50l3 0.25M1.25 9.00l3 0.25M1.25 9.50l3 0.25M1.25 10.00l3 0.25M1.25 10.50l3 0.25M1.25 11.00l3 0.25M1.25 11.50l3 0.25M1.25 12.00l3 0.25M1.25 12.50l3 0.25M1.25 13.00l3 0.25M1.25 13.50l3 0.25M1.25 14.00l3 0.25\" fill=\"none\" stroke=\"#1a1a1a\" stroke-width=\".09\"/><rect fill=\"#f1f1f1\" stroke=\"#1a1a1a\" stroke-width=\"0.22\" stroke-linejoin=\"round\" width=\"5.5\" height=\"3\" rx=\".25\"/></svg><figcaption>M3×12<span>内六角圆柱头<br>12 颗</span></figcaption></figure><figure><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"5.9mm\" height=\"23.4mm\" viewBox=\"-0.2 -0.2 5.9 23.4\"><path fill=\"#f1f1f1\" stroke=\"#1a1a1a\" stroke-width=\"0.22\" stroke-linejoin=\"round\" d=\"M1.25 3V22.7l.3 .3h2.4l.3 -.3V3z\"/><path d=\"M1.25 3.50l3 0.25M1.25 4.00l3 0.25M1.25 4.50l3 0.25M1.25 5.00l3 0.25M1.25 5.50l3 0.25M1.25 6.00l3 0.25M1.25 6.50l3 0.25M1.25 7.00l3 0.25M1.25 7.50l3 0.25M1.25 8.00l3 0.25M1.25 8.50l3 0.25M1.25 9.00l3 0.25M1.25 9.50l3 0.25M1.25 10.00l3 0.25M1.25 10.50l3 0.25M1.25 11.00l3 0.25M1.25 11.50l3 0.25M1.25 12.00l3 0.25M1.25 12.50l3 0.25M1.25 13.00l3 0.25M1.25 13.50l3 0.25M1.25 14.00l3 0.25M1.25 14.50l3 0.25M1.25 15.00l3 0.25M1.25 15.50l3 0.25M1.25 16.00l3 0.25M1.25 16.50l3 0.25M1.25 17.00l3 0.25M1.25 17.50l3 0.25M1.25 18.00l3 0.25M1.25 18.50l3 0.25M1.25 19.00l3 0.25M1.25 19.50l3 0.25M1.25 20.00l3 0.25M1.25 20.50l3 0.25M1.25 21.00l3 0.25M1.25 21.50l3 0.25M1.25 22.00l3 0.25\" fill=\"none\" stroke=\"#1a1a1a\" stroke-width=\".09\"/><rect fill=\"#f1f1f1\" stroke=\"#1a1a1a\" stroke-width=\"0.22\" stroke-linejoin=\"round\" width=\"5.5\" height=\"3\" rx=\".25\"/></svg><figcaption>M3×20<span>内六角圆柱头<br>4 颗</span></figcaption></figure><figure><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"6.4mm\" height=\"8.4mm\" viewBox=\"-0.2 -0.2 6.4 8.4\"><path fill=\"#f1f1f1\" stroke=\"#1a1a1a\" stroke-width=\"0.22\" stroke-linejoin=\"round\" d=\"M1.5 1.7V7.7l.3 .3h2.4l.3 -.3V1.7z\"/><path d=\"M1.5 2.20l3 0.25M1.5 2.70l3 0.25M1.5 3.20l3 0.25M1.5 3.70l3 0.25M1.5 4.20l3 0.25M1.5 4.70l3 0.25M1.5 5.20l3 0.25M1.5 5.70l3 0.25M1.5 6.20l3 0.25M1.5 6.70l3 0.25M1.5 7.20l3 0.25\" fill=\"none\" stroke=\"#1a1a1a\" stroke-width=\".09\"/><path fill=\"#f1f1f1\" stroke=\"#1a1a1a\" stroke-width=\"0.22\" stroke-linejoin=\"round\" d=\"M0 0H6V.2L4.5 1.7H1.5L0 .2z\"/></svg><figcaption>M3×8<span>内六角沉头<br>6 颗</span></figcaption></figure><figure><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"6.4mm\" height=\"10.4mm\" viewBox=\"-0.2 -0.2 6.4 10.4\"><path fill=\"#f1f1f1\" stroke=\"#1a1a1a\" stroke-width=\"0.22\" stroke-linejoin=\"round\" d=\"M1.5 1.7V9.7l.3 .3h2.4l.3 -.3V1.7z\"/><path d=\"M1.5 2.20l3 0.25M1.5 2.70l3 0.25M1.5 3.20l3 0.25M1.5 3.70l3 0.25M1.5 4.20l3 0.25M1.5 4.70l3 0.25M1.5 5.20l3 0.25M1.5 5.70l3 0.25M1.5 6.20l3 0.25M1.5 6.70l3 0.25M1.5 7.20l3 0.25M1.5 7.70l3 0.25M1.5 8.20l3 0.25M1.5 8.70l3 0.25M1.5 9.20l3 0.25\" fill=\"none\" stroke=\"#1a1a1a\" stroke-width=\".09\"/><path fill=\"#f1f1f1\" stroke=\"#1a1a1a\" stroke-width=\"0.22\" stroke-linejoin=\"round\" d=\"M0 0H6V.2L4.5 1.7H1.5L0 .2z\"/></svg><figcaption>M3×10<span>内六角沉头<br>2 颗</span></figcaption></figure><figure><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"6.750852961085884mm\" height=\"5.9mm\" viewBox=\"-0.2 -0.2 6.750852961085884 5.9\"><polygon fill=\"#f1f1f1\" stroke=\"#1a1a1a\" stroke-width=\"0.22\" stroke-linejoin=\"round\" points=\"6.35,2.75 4.76,5.50 1.59,5.50 0.00,2.75 1.59,0.00 4.76,0.00\"/><circle cx=\"3.1754264805429417\" cy=\"2.75\" r=\"1.5\" fill=\"#fff\" stroke=\"#1a1a1a\" stroke-width=\"0.22\"/></svg><figcaption>M3<span>螺母<br>8 颗</span></figcaption></figure><figure><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"5.4mm\" height=\"16.4mm\" viewBox=\"-0.2 -0.2 5.4 16.4\"><path fill=\"#f1f1f1\" stroke=\"#1a1a1a\" stroke-width=\"0.22\" stroke-linejoin=\"round\" d=\"M.4 0H4.6L5 .5V15.5L4.6 16H.4L0 15.5V.5z\"/><path d=\"M0 .5H5M0 15.5H5\" stroke=\"#1a1a1a\" stroke-width=\".12\"/></svg><figcaption>5×16<span>圆柱销<br>2 根</span></figcaption></figure><figure><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"5.4mm\" height=\"20.4mm\" viewBox=\"-0.2 -0.2 5.4 20.4\"><path fill=\"#f1f1f1\" stroke=\"#1a1a1a\" stroke-width=\"0.22\" stroke-linejoin=\"round\" d=\"M.4 0H4.6L5 .5V19.5L4.6 20H.4L0 19.5V.5z\"/><path d=\"M0 .5H5M0 19.5H5\" stroke=\"#1a1a1a\" stroke-width=\".12\"/></svg><figcaption>5×20<span>圆柱销<br>1 根</span></figcaption></figure><figure><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"5.4mm\" height=\"30.4mm\" viewBox=\"-0.2 -0.2 5.4 30.4\"><path fill=\"#f1f1f1\" stroke=\"#1a1a1a\" stroke-width=\"0.22\" stroke-linejoin=\"round\" d=\"M.4 0H4.6L5 .5V29.5L4.6 30H.4L0 29.5V.5z\"/><path d=\"M0 .5H5M0 29.5H5\" stroke=\"#1a1a1a\" stroke-width=\".12\"/></svg><figcaption>5×30<span>圆柱销<br>1 根</span></figcaption></figure><figure><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"13.4mm\" height=\"13.4mm\" viewBox=\"-0.2 -0.2 13.4 13.4\"><circle fill=\"#f1f1f1\" stroke=\"#1a1a1a\" stroke-width=\"0.22\" stroke-linejoin=\"round\" cx=\"6.5\" cy=\"6.5\" r=\"6.5\"/><circle cx=\"6.5\" cy=\"6.5\" r=\"5.3\" fill=\"none\" stroke=\"#1a1a1a\" stroke-width=\".12\"/><circle cx=\"6.5\" cy=\"6.5\" r=\"3.8\" fill=\"none\" stroke=\"#1a1a1a\" stroke-width=\".12\"/><circle cx=\"6.5\" cy=\"6.5\" r=\"2.5\" fill=\"#fff\" stroke=\"#1a1a1a\" stroke-width=\"0.22\"/></svg><figcaption>695ZZ 5×13×4<span>轴承<br>1 个</span></figcaption></figure></div>"
+    },
+    {
+     "kind": "text",
+     "html": "<p>沉头螺丝的长度连头一起算，圆柱头螺丝的长度不算头。</p>"
+    }
+   ]
+  },
+  {
+   "id": "tools",
+   "title": "工具",
+   "blocks": [
+    {
+     "kind": "head",
+     "html": "<h3>要买的</h3>"
+    },
+    {
+     "kind": "table",
+     "html": "<table data-kind=\"wrap\"><thead><tr><th scope=\"col\">名称</th><th scope=\"col\">规格</th><th scope=\"col\">去哪里买</th></tr></thead><tbody><tr><td data-of=\"名称\">焊接工具套装</td><td data-of=\"规格\">80 W 数显电烙铁、万用表、烙铁架、镊子、剥线钳等 18 件，220 V</td><td data-of=\"去哪里买\"><a href=\"https://detail.1688.com/offer/891263681698.html\" target=\"_blank\" rel=\"noreferrer\">深圳市百利威实业有限公司</a>，选“18件套数显80W（中规220V）黑色”，约 ¥35。下单前问清楚里面有没有万用表和剥线钳。已经有电烙铁和万用表就不买</td></tr><tr><td data-of=\"名称\">焊锡丝</td><td data-of=\"规格\">含松香，0.6 mm，50 g 一卷</td><td data-of=\"去哪里买\"><a href=\"https://detail.1688.com/offer/549253043163.html\" target=\"_blank\" rel=\"noreferrer\">中山市高焊电子有限公司</a>，选“50g 0.6mm 小黄人”，约 ¥2。含铅，焊完洗手</td></tr><tr><td data-of=\"名称\">USB 电压电流表</td><td data-of=\"规格\"><span style=\"white-space:nowrap\">USB-A</span> 公头和母座</td><td data-of=\"去哪里买\"><a href=\"https://detail.1688.com/offer/740293515836.html\" target=\"_blank\" rel=\"noreferrer\">深圳市福田区明志微电子商行</a>，约 ¥3。通电时一眼看出短路</td></tr><tr><td data-of=\"名称\">烧录夹 2.0 mm</td><td data-of=\"规格\">4 针，单排，<b>带夹口的</b>，带线</td><td data-of=\"去哪里买\"><a href=\"https://detail.1688.com/offer/1097086792663.html\" target=\"_blank\" rel=\"noreferrer\">义乌市购犸贸易商行</a>，选“2.0—单排—4P”，约 ¥6。给手指触摸板的第二个芯片写程序</td></tr><tr><td data-of=\"名称\">轻触按键</td><td data-of=\"规格\">6×6×5 mm，插件，10 个起</td><td data-of=\"去哪里买\"><a href=\"https://detail.1688.com/offer/1048670585384.html\" target=\"_blank\" rel=\"noreferrer\">深圳市辰金科技有限公司</a>，选“6*6*5”，约 ¥0.4。做下载线，用 1 个</td></tr><tr><td data-of=\"名称\">热缩管</td><td data-of=\"规格\">黑色，直径 2 mm 和 4 mm 各 1 m，普通的。6 mm 的 1 m，要 <b>3 倍收缩</b> 的</td><td data-of=\"去哪里买\">附近五金店，或者淘宝搜“热缩管 黑色 2mm 4mm”和“3倍热缩管 6mm”</td></tr><tr><td data-of=\"名称\">加长内六角扳手</td><td data-of=\"规格\">1.5、2、2.5 mm，长边 85 mm 以上</td><td data-of=\"去哪里买\">附近五金店，或者淘宝搜“加长内六角扳手 1.5 2 2.5”。普通的短扳手伸不进去</td></tr><tr><td data-of=\"名称\">标定海报</td><td data-of=\"规格\">914×610 mm，哑面纸，按原尺寸印。文件在软件包里</td><td data-of=\"去哪里买\">附近的图文打印店。头戴记录仪和夹爪用同一张</td></tr><tr><td data-of=\"名称\">钻头</td><td data-of=\"规格\">1.8 mm 和 5 mm，手拿着清孔用</td><td data-of=\"去哪里买\">附近五金店，或者淘宝搜“麻花钻头 1.8mm”</td></tr><tr><td data-of=\"名称\">硅脂</td><td data-of=\"规格\">白色，塑料件能用的，一小支</td><td data-of=\"去哪里买\">附近五金店，或者淘宝搜“白色硅脂 10g”。点在滚轮上和螺母槽里</td></tr><tr><td data-of=\"名称\">吸锡带</td><td data-of=\"规格\">宽 2 mm，一小卷</td><td data-of=\"去哪里买\">淘宝搜“吸锡带 2mm”。两个焊点连在一起时，用它吸掉多的锡</td></tr><tr><td data-of=\"名称\">助焊膏</td><td data-of=\"规格\">中性，一小盒</td><td data-of=\"去哪里买\">淘宝搜“助焊膏 中性”。焊点不圆、不亮时加一点</td></tr><tr><td data-of=\"名称\">洞洞板</td><td data-of=\"规格\">5×7 cm，两块</td><td data-of=\"去哪里买\">淘宝搜“洞洞板 5×7”。一块练习焊接，一块做下载线的底</td></tr><tr><td data-of=\"名称\">USB 转接头</td><td data-of=\"规格\">能传数据的，C 公头转 A 母口</td><td data-of=\"去哪里买\">附近电脑店。电脑有 <span style=\"white-space:nowrap\">USB-A</span> 口（长方形的），就不买</td></tr><tr><td data-of=\"名称\">铜箔胶带</td><td data-of=\"规格\">10 mm 宽，一小卷</td><td data-of=\"去哪里买\">淘宝搜“铜箔胶带 10mm”。只用来试导电膜</td></tr><tr><td data-of=\"名称\">红色绝缘胶带</td><td data-of=\"规格\">一小卷</td><td data-of=\"去哪里买\">附近五金店。贴在 5V 那根针旁边，免得放反</td></tr><tr><td data-of=\"名称\">酒精棉片</td><td data-of=\"规格\">75% 酒精，独立包装</td><td data-of=\"去哪里买\">药店就有。只擦触摸板的金色触点，不擦塑料件和镜头</td></tr><tr><td data-of=\"名称\">缝纫机油</td><td data-of=\"规格\">一小瓶</td><td data-of=\"去哪里买\">淘宝搜“缝纫机油”。点在导轨上</td></tr><tr><td data-of=\"名称\">快干胶</td><td data-of=\"规格\">一小支</td><td data-of=\"去哪里买\">附近文具店。粘白点用，不要沾到手和眼睛</td></tr><tr><td data-of=\"名称\">卡尺</td><td data-of=\"规格\">能量到 0.1 mm</td><td data-of=\"去哪里买\">附近五金店。量相机、集线小板和线的外皮</td></tr></tbody></table>"
+    },
+    {
+     "kind": "head",
+     "html": "<h3>家里有的就不用买</h3>"
+    },
+    {
+     "kind": "table",
+     "html": "<table data-kind=\"wrap\"><thead><tr><th scope=\"col\">名称</th><th scope=\"col\">规格</th><th scope=\"col\">做什么用</th></tr></thead><tbody><tr><td data-of=\"名称\">手机</td><td data-of=\"规格\">安卓 10 或更新。iPhone 版还没有发布</td><td data-of=\"做什么用\">每台记录仪一部</td></tr><tr><td data-of=\"名称\">电脑</td><td data-of=\"规格\">Windows 或苹果</td><td data-of=\"做什么用\">写芯片，用检查页</td></tr><tr><td data-of=\"名称\">5 V 充电头</td><td data-of=\"规格\">普通手机用的，<span style=\"white-space:nowrap\">USB-A</span> 口（长方形的）</td><td data-of=\"做什么用\">量下载线</td></tr><tr><td data-of=\"名称\">温度计</td><td data-of=\"规格\">能贴在外壳上的，或者测温枪</td><td data-of=\"做什么用\">验收时量外壳</td></tr><tr><td data-of=\"名称\">吹风机或打火机</td><td data-of=\"规格\"></td><td data-of=\"做什么用\">烤热缩管用</td></tr><tr><td data-of=\"名称\">镜头布，软毛刷</td><td data-of=\"规格\"></td><td data-of=\"做什么用\">擦镜头，清散热孔</td></tr><tr><td data-of=\"名称\">厨房秤</td><td data-of=\"规格\">能称到 5 kg</td><td data-of=\"做什么用\">把装水的瓶子称成 100 g、500 g、1 kg</td></tr><tr><td data-of=\"名称\">斜口钳，尖嘴钳，细砂纸，剪刀，直尺，绝缘胶带，纸胶带，记号笔</td><td data-of=\"规格\"></td><td data-of=\"做什么用\">剪线，夹扎带，打磨，做记号</td></tr><tr><td data-of=\"名称\">小刀，橡皮，小塑料袋，两瓶没开过的 500 毫升水</td><td data-of=\"规格\"></td><td data-of=\"做什么用\">修夹指的坑，测触摸板，包小板，用重物试</td></tr></tbody></table>"
+    }
+   ]
+  },
+  {
+   "id": "soldering",
+   "title": "第一次焊接",
+   "blocks": [
+    {
+     "kind": "text",
+     "html": "<p>以前没有焊过东西，也能做完这台设备。先看这一章，用一小时练手，再碰正式的零件。会焊接、会用万用表的人，可以跳过这一章。</p>"
+    },
+    {
+     "kind": "text",
+     "html": "<p><b>练手用什么：</b> 剪下来不要的线头，还有一小块洞洞板（淘宝搜“洞洞板 5×7”，约 ¥1）。连续焊好 10 个，再开始做正式的。</p>"
+    },
+    {
+     "kind": "step",
+     "title": "桌子和烙铁",
+     "pictures": [
+      "<svg xmlns=\"http://www.w3.org/2000/svg\" class=\"draw\" viewBox=\"0 0 480 268\" role=\"img\" aria-label=\"焊盘和线一起加热：烙铁头在一边，焊锡丝从另一边送\">\n<rect x=\"70\" y=\"214\" width=\"340\" height=\"20\" rx=\"2\" fill=\"#dfe8dc\"/>\n<rect x=\"196\" y=\"206\" width=\"88\" height=\"8\" rx=\"1\" fill=\"#d9b25a\" stroke=\"none\"/>\n<path d=\"M40 196H226\" stroke=\"#d0342c\" stroke-width=\"15\"/>\n<path d=\"M226 196H268\" stroke=\"#d9b25a\" stroke-width=\"9\"/>\n<g transform=\"translate(262 203) rotate(38)\"><path d=\"M0 0L-7 -34H7Z\" fill=\"#a8a8a8\" stroke=\"none\"/><rect x=\"-8\" y=\"-84\" width=\"16\" height=\"50\" rx=\"2\" fill=\"#d6d6d6\"/><rect x=\"-13\" y=\"-190\" width=\"26\" height=\"106\" rx=\"8\" fill=\"#ececec\"/></g>\n<path d=\"M120 84L214 188\" stroke=\"#8f959d\" stroke-width=\"5\"/>\n<text x=\"108\" y=\"74\" text-anchor=\"middle\">焊锡丝</text>\n<text x=\"388\" y=\"34\" text-anchor=\"middle\">烙铁</text>\n<text x=\"240\" y=\"256\" text-anchor=\"middle\">焊盘</text>\n<text x=\"58\" y=\"176\" text-anchor=\"middle\">线</text>\n</svg>\n"
+     ],
+     "html": "<p><b>注意：</b><b>烙铁的金属部分会烫伤人。</b> 不用时放回架子，离开桌子就拔掉插头。开窗通风。焊锡丝含铅，焊完洗手，桌上不要放吃的。</p><p>烙铁调到 <b>350 °C</b>，等 1 分钟。烙铁头先沾一点新锡，变亮了再用。</p><p>烙铁头碰住焊盘和线，数到二。焊锡丝从另一边送进去，不要送到烙铁头上。锡化开、铺平，先拿开焊锡丝，再拿开烙铁。</p><p>整个过程不超过 3 秒。线在 2 秒内不要动。</p>"
+    },
+    {
+     "kind": "step",
+     "title": "处理线头",
+     "pictures": [
+      "<svg xmlns=\"http://www.w3.org/2000/svg\" class=\"draw\" viewBox=\"0 0 480 218\" role=\"img\" aria-label=\"线头：剥掉 3 毫米外皮，拧紧，再上一层锡\">\n<path d=\"M20 44H196\" stroke=\"#d0342c\" stroke-width=\"15\"/>\n<path d=\"M196 40L238 36M196 44H240M196 48L238 53\" stroke=\"#d9b25a\" stroke-width=\"2.6\"/>\n<path d=\"M196 68V78M240 68V78M196 73H240\" stroke=\"#ff5a1f\" stroke-width=\"2\"/>\n<text x=\"218\" y=\"96\" text-anchor=\"middle\">3 mm</text>\n<text x=\"270\" y=\"50\" text-anchor=\"start\">剥皮，拧紧</text>\n<path d=\"M20 152H196\" stroke=\"#d0342c\" stroke-width=\"15\"/>\n<path d=\"M196 152H240\" stroke=\"#c9ced6\" stroke-width=\"9\"/>\n<text x=\"270\" y=\"158\" text-anchor=\"start\">上一层锡，变成银色</text>\n<text x=\"108\" y=\"200\" text-anchor=\"middle\">外皮不能烫焦</text>\n</svg>\n"
+     ],
+     "html": "<p>用剥线钳剥掉 <b>3 mm</b> 外皮，把铜丝拧紧。小板厚 1.6 mm，剥短了穿不过去。</p><p>烙铁头碰住铜丝，送一点锡，铜丝变成银色就好。这叫上锡。</p><p>外皮缩回去或者烫焦了，说明烫得太久。剪掉这一段，重新来。</p>"
+    },
+    {
+     "kind": "step",
+     "title": "焊到孔里",
+     "pictures": [
+      "<svg xmlns=\"http://www.w3.org/2000/svg\" class=\"draw\" viewBox=\"0 0 480 236\" role=\"img\" aria-label=\"焊孔：线从一面穿过去，在另一面焊，再剪短\">\n<rect x=\"30\" y=\"104\" width=\"170\" height=\"20\" rx=\"1\" fill=\"#dfe8dc\"/>\n<rect x=\"220\" y=\"104\" width=\"230\" height=\"20\" rx=\"1\" fill=\"#dfe8dc\"/>\n<rect x=\"182\" y=\"100\" width=\"18\" height=\"28\" rx=\"1\" fill=\"#d9b25a\" stroke=\"none\"/>\n<rect x=\"220\" y=\"100\" width=\"18\" height=\"28\" rx=\"1\" fill=\"#d9b25a\" stroke=\"none\"/>\n<path d=\"M210 20V92\" stroke=\"#d0342c\" stroke-width=\"14\"/>\n<path d=\"M210 92V176\" stroke=\"#d9b25a\" stroke-width=\"8\"/>\n<path d=\"M182 128Q200 134 204 162H216Q220 134 238 128Z\" fill=\"#c9ced6\"/>\n<path d=\"M176 184L246 168\" stroke=\"#6f6f6f\" stroke-width=\"1.6\" stroke-dasharray=\"5 5\"/>\n<text x=\"228\" y=\"40\" text-anchor=\"start\">线从这一面穿过去</text>\n<text x=\"256\" y=\"156\" text-anchor=\"start\">在这一面焊</text>\n<text x=\"256\" y=\"190\" text-anchor=\"start\">多出来的剪掉</text>\n</svg>\n"
+     ],
+     "html": "<p>集线小板上的焊点是小孔。上好锡的线从一面穿过去，在另一面焊。</p><p><b>焊以前，先用纸胶带把小板和线粘在桌上，</b> 两只手才空得出来：一只拿烙铁，一只送焊锡丝。</p><p>焊好以后，把穿出来的线头剪短，留不到 1 mm。剪的时候用手挡住，线头会弹出来，别对着眼睛。</p><p>一次只焊一根。焊好就轻轻拉一下，线不能动。</p>"
+    },
+    {
+     "kind": "step",
+     "title": "焊得好不好",
+     "pictures": [
+      "<svg xmlns=\"http://www.w3.org/2000/svg\" class=\"draw\" viewBox=\"0 0 480 222\" role=\"img\" aria-label=\"四种焊点：好的像小山坡，两边光滑；锡太少，线还露着；锡成了圆球，没有粘住；两个焊点连在一起\">\n<rect x=\"10\" y=\"96\" width=\"100\" height=\"14\" rx=\"1\" fill=\"#dfe8dc\"/><rect x=\"34\" y=\"90\" width=\"52\" height=\"6\" rx=\"1\" fill=\"#d9b25a\" stroke=\"none\"/><path d=\"M35 90Q52 86 54 52Q60 42 66 52Q68 86 85 90Z\" fill=\"#c9ced6\"/><path d=\"M60 48V24\" stroke=\"#d9b25a\" stroke-width=\"7\"/><path d=\"M51 146l6 7l12 -15\" stroke=\"#1f7a3f\" stroke-width=\"3\"/><text x=\"60\" y=\"184\" text-anchor=\"middle\">好</text><text x=\"60\" y=\"208\" text-anchor=\"middle\">像小山坡</text>\n<rect x=\"130\" y=\"96\" width=\"100\" height=\"14\" rx=\"1\" fill=\"#dfe8dc\"/><rect x=\"154\" y=\"90\" width=\"52\" height=\"6\" rx=\"1\" fill=\"#d9b25a\" stroke=\"none\"/><path d=\"M180 90V24\" stroke=\"#d9b25a\" stroke-width=\"7\"/><path d=\"M166 90Q176 88 176 80H184Q184 88 194 90Z\" fill=\"#c9ced6\"/><path d=\"M173 139l14 14m0 -14l-14 14\" stroke=\"#d0342c\" stroke-width=\"3\"/><text x=\"180\" y=\"184\" text-anchor=\"middle\">锡太少</text><text x=\"180\" y=\"208\" text-anchor=\"middle\">再加一点</text>\n<rect x=\"250\" y=\"96\" width=\"100\" height=\"14\" rx=\"1\" fill=\"#dfe8dc\"/><rect x=\"274\" y=\"90\" width=\"52\" height=\"6\" rx=\"1\" fill=\"#d9b25a\" stroke=\"none\"/><path d=\"M300 60V24\" stroke=\"#d9b25a\" stroke-width=\"7\"/><circle cx=\"300\" cy=\"67\" r=\"23\" fill=\"#c9ced6\"/><path d=\"M293 139l14 14m0 -14l-14 14\" stroke=\"#d0342c\" stroke-width=\"3\"/><text x=\"300\" y=\"184\" text-anchor=\"middle\">圆球</text><text x=\"300\" y=\"208\" text-anchor=\"middle\">没有粘住</text>\n<rect x=\"362\" y=\"96\" width=\"116\" height=\"14\" rx=\"1\" fill=\"#dfe8dc\"/>\n<rect x=\"374\" y=\"90\" width=\"34\" height=\"6\" rx=\"1\" fill=\"#d9b25a\" stroke=\"none\"/>\n<rect x=\"430\" y=\"90\" width=\"34\" height=\"6\" rx=\"1\" fill=\"#d9b25a\" stroke=\"none\"/>\n<path d=\"M391 62V24M447 62V24\" stroke=\"#d9b25a\" stroke-width=\"7\"/>\n<path d=\"M374 90Q382 58 391 56Q419 72 447 56Q456 58 464 90Z\" fill=\"#c9ced6\"/>\n<path d=\"M412 139l14 14m0 -14l-14 14\" stroke=\"#d0342c\" stroke-width=\"3\"/>\n<text x=\"419\" y=\"184\" text-anchor=\"middle\">连锡</text>\n<text x=\"419\" y=\"208\" text-anchor=\"middle\">会短路</text>\n</svg>\n"
+     ],
+     "html": "<p>好的焊点像小山坡，表面发亮，看得到线埋在里面。</p><p>锡太少：再加热，补一点锡。圆球：加一点助焊膏，再加热到锡铺开。</p><p>连锡：用干净的烙铁头从两个焊点中间划过去，把多的锡带走。带不走就用吸锡带：放在锡上，用烙铁压住，锡会被吸上来。</p>"
+    },
+    {
+     "kind": "step",
+     "title": "两根线接在一起",
+     "pictures": [
+      "<svg xmlns=\"http://www.w3.org/2000/svg\" class=\"draw\" viewBox=\"0 0 480 226\" role=\"img\" aria-label=\"两根线接在一起：先套热缩管，再并排焊，最后推过来吹热\">\n<path d=\"M16 42H150\" stroke=\"#d0342c\" stroke-width=\"13\"/>\n<path d=\"M150 42H206\" stroke=\"#c9ced6\" stroke-width=\"7\"/>\n<path d=\"M330 42H270\" stroke=\"#d0342c\" stroke-width=\"13\"/>\n<path d=\"M206 48H270\" stroke=\"#c9ced6\" stroke-width=\"7\"/>\n<path d=\"M150 42H236\" stroke=\"#c9ced6\" stroke-width=\"7\"/>\n<rect x=\"34\" y=\"30\" width=\"72\" height=\"24\" rx=\"3\" fill=\"#4a4a4a\" stroke=\"none\"/>\n<text x=\"70\" y=\"78\" text-anchor=\"middle\">先套上</text>\n<text x=\"212\" y=\"78\" text-anchor=\"middle\">并排焊</text>\n<path d=\"M16 156H330\" stroke=\"#d0342c\" stroke-width=\"13\"/>\n<rect x=\"138\" y=\"142\" width=\"146\" height=\"28\" rx=\"5\" fill=\"#4a4a4a\" stroke=\"none\"/>\n<text x=\"211\" y=\"200\" text-anchor=\"middle\">推过来，用打火机侧面或吹风机吹热</text>\n<text x=\"352\" y=\"162\" text-anchor=\"start\">看不到铜</text>\n</svg>\n"
+     ],
+     "html": "<p><b>先套热缩管，再焊。</b> 忘了套，就只能拆开重来。</p><p>两根上好锡的线并排放，重叠 5 mm，用烙铁碰一下，锡化在一起就好。</p><p>冷了以后把热缩管推到中间，吹热，它会收紧。最后看不到一点铜。</p>"
+    },
+    {
+     "kind": "step",
+     "title": "万用表常用这三挡",
+     "pictures": [
+      "<svg xmlns=\"http://www.w3.org/2000/svg\" class=\"draw\" viewBox=\"0 0 480 330\" role=\"img\" aria-label=\"万用表常用这三挡：蜂鸣挡听通不通，20 kΩ 挡量电阻，直流 20 V 挡量电压\">\n<rect x=\"26\" y=\"8\" width=\"180\" height=\"304\" rx=\"14\" fill=\"#ececec\"/>\n<rect x=\"44\" y=\"24\" width=\"144\" height=\"46\" rx=\"5\" fill=\"#dfe8dc\"/>\n<text x=\"176\" y=\"57\" text-anchor=\"end\" style=\"font-size:28px\">0.00</text>\n<circle cx=\"116\" cy=\"168\" r=\"54\" fill=\"#fff\"/>\n<g transform=\"rotate(-60 116 168)\"><path d=\"M116 110V100\" stroke=\"#ff5a1f\" stroke-width=\"5\"/></g>\n<g transform=\"rotate(0 116 168)\"><path d=\"M116 110V100\" stroke=\"#ff5a1f\" stroke-width=\"5\"/></g>\n<g transform=\"rotate(60 116 168)\"><path d=\"M116 110V100\" stroke=\"#ff5a1f\" stroke-width=\"5\"/></g>\n<path d=\"M108 168L116 122L124 168Z\" fill=\"#6f6f6f\" stroke=\"none\"/>\n<circle cx=\"116\" cy=\"168\" r=\"15\" fill=\"#a8a8a8\" stroke=\"none\"/>\n<text x=\"46\" y=\"130\" text-anchor=\"middle\" style=\"font-size:22px\">♪</text>\n<text x=\"116\" y=\"93\" text-anchor=\"middle\" style=\"font-size:16px\">Ω</text>\n<text x=\"189\" y=\"130\" text-anchor=\"middle\" style=\"font-size:16px\">V⎓</text>\n<circle cx=\"80\" cy=\"268\" r=\"10\" fill=\"#1a1a1a\" stroke=\"none\"/>\n<circle cx=\"152\" cy=\"268\" r=\"10\" fill=\"#d0342c\" stroke=\"none\"/>\n<text x=\"80\" y=\"300\" text-anchor=\"middle\" style=\"font-size:13px\">COM</text>\n<text x=\"152\" y=\"300\" text-anchor=\"middle\" style=\"font-size:13px\">VΩ</text>\n<text x=\"232\" y=\"44\" text-anchor=\"start\">♪ 蜂鸣挡</text>\n<text x=\"232\" y=\"68\" text-anchor=\"start\" style=\"font-size:15px\">两支表笔碰到的地方相通，就会响</text>\n<text x=\"232\" y=\"122\" text-anchor=\"start\">Ω 20k 挡</text>\n<text x=\"232\" y=\"146\" text-anchor=\"start\" style=\"font-size:15px\">量电阻。先断电</text>\n<text x=\"232\" y=\"200\" text-anchor=\"start\">V⎓ 20 挡</text>\n<text x=\"232\" y=\"224\" text-anchor=\"start\" style=\"font-size:15px\">量 5 V。黑表笔放 GND</text>\n<text x=\"232\" y=\"268\" text-anchor=\"start\" style=\"font-size:15px\">黑线插 COM，红线插 VΩ</text>\n<text x=\"232\" y=\"292\" text-anchor=\"start\" style=\"font-size:15px\">10A 孔永远不用</text>\n</svg>\n"
+     ],
+     "html": "<p><b>蜂鸣挡</b> 看两个地方通不通。先把两支表笔碰在一起，会响，才说明表是好的。</p><p><b>20k 挡</b> 量电阻，要先断电。5.1 kΩ 的电阻应该显示 5.0 到 5.2。只显示“1”或者“OL”，就是超过了这一挡，换大一挡。</p><p><b>直流 20 V 挡</b> 量电压。USB 的 5 V 应该在 4.75 到 5.25 之间。</p><p class=\"quiet\">试导电膜还要用 200k 和 2k 挡，见“先试黑色导电膜”。</p><p class=\"quiet\">表的显示不动，先看电池和红表笔插的孔。</p>"
+    },
+    {
+     "kind": "step",
+     "title": "认清 USB 线的四根线",
+     "pictures": [
+      "<svg xmlns=\"http://www.w3.org/2000/svg\" class=\"draw\" viewBox=\"0 0 480 330\" role=\"img\" aria-label=\"USB 线剪开以后有四根线：红 5V，白 D−，绿 D+，黑 GND。正对插头的口，塑料在下，从左到右是 GND、D+、D−、5V\">\n<rect x=\"12\" y=\"58\" width=\"44\" height=\"44\" rx=\"2\" fill=\"#a8a8a8\" stroke=\"none\"/>\n<rect x=\"56\" y=\"48\" width=\"64\" height=\"64\" rx=\"8\" fill=\"#ececec\"/>\n<path d=\"M120 80H262\" stroke=\"#1a1a1a\" stroke-width=\"14\"/>\n<path d=\"M262 70.4C296 70.4 296 32 326 32H372\" stroke=\"#d0342c\" stroke-width=\"5\"/><path d=\"M372 32H392\" stroke=\"#d9b25a\" stroke-width=\"3\"/><text x=\"404\" y=\"38\" text-anchor=\"start\">红 5V</text>\n<path d=\"M262 76.8C296 76.8 296 64 326 64H372\" stroke=\"#b9bcc1\" stroke-width=\"5\"/><path d=\"M372 64H392\" stroke=\"#d9b25a\" stroke-width=\"3\"/><text x=\"404\" y=\"70\" text-anchor=\"start\">白 D−</text>\n<path d=\"M262 83.2C296 83.2 296 96 326 96H372\" stroke=\"#1f7a3f\" stroke-width=\"5\"/><path d=\"M372 96H392\" stroke=\"#d9b25a\" stroke-width=\"3\"/><text x=\"404\" y=\"102\" text-anchor=\"start\">绿 D+</text>\n<path d=\"M262 89.6C296 89.6 296 128 326 128H372\" stroke=\"#1a1a1a\" stroke-width=\"5\"/><path d=\"M372 128H392\" stroke=\"#d9b25a\" stroke-width=\"3\"/><text x=\"404\" y=\"134\" text-anchor=\"start\">黑 GND</text>\n<g transform=\"translate(0 176)\">\n<rect x=\"96\" y=\"10\" width=\"288\" height=\"96\" rx=\"9\" fill=\"none\"/>\n<rect x=\"103\" y=\"17\" width=\"274\" height=\"82\" rx=\"4\" fill=\"none\"/>\n<path d=\"M103 60H377v35q0 4-4 4H107q-4 0-4-4z\" fill=\"#ececec\"/>\n<rect x=\"142\" y=\"53\" width=\"28\" height=\"7\" rx=\"0\" fill=\"#d9b25a\" stroke=\"none\"/><text x=\"156\" y=\"132\" text-anchor=\"middle\">GND</text>\n<rect x=\"202\" y=\"53\" width=\"28\" height=\"7\" rx=\"0\" fill=\"#d9b25a\" stroke=\"none\"/><text x=\"216\" y=\"132\" text-anchor=\"middle\">D+</text>\n<rect x=\"250\" y=\"53\" width=\"28\" height=\"7\" rx=\"0\" fill=\"#d9b25a\" stroke=\"none\"/><text x=\"264\" y=\"132\" text-anchor=\"middle\">D−</text>\n<rect x=\"310\" y=\"53\" width=\"28\" height=\"7\" rx=\"0\" fill=\"#d9b25a\" stroke=\"none\"/><text x=\"324\" y=\"132\" text-anchor=\"middle\">5V</text>\n</g>\n</svg>\n"
+     ],
+     "html": "<p>线剪开以后，里面有四根。多数是红、白、绿、黑，<b>但是颜色不能信，每一根都要量。</b></p><p>用蜂鸣挡：一支表笔碰剪开的线头，另一支碰插头里的触点。正对插头的口，塑料在下，从左到右是 <b>GND、D+、D−、5V</b>。</p><p>量好以后，在每根线上贴一小块纸写上名字。</p><p class=\"quiet\">有的线外面还有一层铝箔或者编织的铜丝，那是屏蔽层。剪短，用绝缘胶带包好，不要碰到别的焊点。</p>"
+    },
+    {
+     "kind": "step",
+     "title": "通电以前，先量短路",
+     "pictures": [
+      "<svg xmlns=\"http://www.w3.org/2000/svg\" class=\"draw\" viewBox=\"0 0 480 214\" role=\"img\" aria-label=\"通电以前：蜂鸣挡，一支表笔碰 5V，一支碰 GND，不能一直响\">\n<rect x=\"150\" y=\"104\" width=\"180\" height=\"78\" rx=\"4\" fill=\"#dfe8dc\"/>\n<circle cx=\"190\" cy=\"128\" r=\"9\" fill=\"#d9b25a\" stroke=\"none\"/>\n<circle cx=\"223\" cy=\"128\" r=\"9\" fill=\"#d9b25a\" stroke=\"none\"/>\n<circle cx=\"257\" cy=\"128\" r=\"9\" fill=\"#d9b25a\" stroke=\"none\"/>\n<circle cx=\"290\" cy=\"128\" r=\"9\" fill=\"#d9b25a\" stroke=\"none\"/>\n<text x=\"190\" y=\"166\" text-anchor=\"middle\" style=\"font-size:15px\">5V</text>\n<text x=\"223\" y=\"166\" text-anchor=\"middle\" style=\"font-size:15px\">D−</text>\n<text x=\"257\" y=\"166\" text-anchor=\"middle\" style=\"font-size:15px\">D+</text>\n<text x=\"290\" y=\"166\" text-anchor=\"middle\" style=\"font-size:15px\">GND</text>\n<path d=\"M190 122L142 30\" stroke=\"#d0342c\" stroke-width=\"7\"/>\n<path d=\"M290 122L338 30\" stroke=\"#1a1a1a\" stroke-width=\"7\"/>\n<text x=\"112\" y=\"34\" text-anchor=\"end\">红表笔</text>\n<text x=\"368\" y=\"34\" text-anchor=\"start\">黑表笔</text>\n<text x=\"240\" y=\"206\" text-anchor=\"middle\">响一声就停可以，一直响就是短路</text>\n</svg>\n"
+     ],
+     "html": "<p><b>每次焊完都要做。</b> 不插电，用蜂鸣挡，一支表笔碰 5V，一支碰 GND。</p><p>响一声就停，正常，那是电容在充电。<b>一直响就是短路，绝对不能插电。</b> 先找连锡的地方。</p><p>再量相邻的两个焊点：5V 和 D−，D− 和 D+，D+ 和 GND，都不能一直响。</p>"
+    },
+    {
+     "kind": "step",
+     "title": "第一次通电",
+     "pictures": [
+      "<svg xmlns=\"http://www.w3.org/2000/svg\" class=\"draw\" viewBox=\"0 0 480 178\" role=\"img\" aria-label=\"第一次通电：充电头或电脑，USB 电压电流表，再接设备\">\n<rect x=\"10\" y=\"48\" width=\"104\" height=\"66\" rx=\"8\" fill=\"#ececec\"/>\n<text x=\"62\" y=\"87\" text-anchor=\"middle\">电脑</text>\n<path d=\"M114 81H158\" stroke=\"#1a1a1a\" stroke-width=\"9\"/>\n<rect x=\"158\" y=\"38\" width=\"150\" height=\"86\" rx=\"8\" fill=\"#ececec\"/>\n<rect x=\"172\" y=\"50\" width=\"122\" height=\"40\" rx=\"4\" fill=\"#fff\"/>\n<text x=\"233\" y=\"78\" text-anchor=\"middle\" style=\"font-size:15px\">5.02 V  0.18 A</text>\n<text x=\"233\" y=\"114\" text-anchor=\"middle\" style=\"font-size:14px\">电压电流表</text>\n<path d=\"M308 81H352\" stroke=\"#1a1a1a\" stroke-width=\"9\"/>\n<rect x=\"352\" y=\"48\" width=\"118\" height=\"66\" rx=\"8\" fill=\"#ececec\"/>\n<text x=\"411\" y=\"87\" text-anchor=\"middle\">夹爪或手套</text>\n<text x=\"240\" y=\"164\" text-anchor=\"middle\">电流超过旁边写的数，马上拔掉</text>\n</svg>\n"
+     ],
+     "html": "<p>中间接上 USB 电压电流表，再插到电脑上，手不要离开插头。</p><p>电压应该在 4.75 到 5.25 V。电流正常以后会稳定下来。</p><p>插头是 <span style=\"white-space:nowrap\">USB-C</span> 的接不上这个表。那就看灯亮不亮，再摸芯片有没有发烫。</p><p><b>电流超过 0.6 A、有东西发烫、有焦味、电脑提示 USB 用电过大，马上拔掉。</b> 回到上一步找短路。</p><p>正常了，再等 1 分钟，用手指摸每一个芯片，温温的可以，烫手不行。</p>"
+    }
+   ]
+  },
+  {
+   "id": "measure",
+   "title": "先量",
+   "blocks": [
+    {
+     "kind": "text",
+     "html": "<p>零件到了先量，合格再往下做。<b>前三项要在打印以前量</b>：尺寸不对，打印件就要改。</p>"
+    },
+    {
+     "kind": "step",
+     "title": "相机，量四个数",
+     "pictures": [
+      "<svg xmlns=\"http://www.w3.org/2000/svg\" class=\"draw\" viewBox=\"0 0 480 250\" role=\"img\" aria-label=\"相机量四个数：从板子背面到镜头最前面 21 到 24 毫米，镜头最粗处不超过 15.5 毫米，线粗 2.8 到 3.9 毫米，螺丝孔距 34 毫米\">\n<rect x=\"36\" y=\"170\" width=\"152\" height=\"8\" rx=\"1\" fill=\"#dfe8dc\"/>\n<rect x=\"80\" y=\"118\" width=\"64\" height=\"52\" rx=\"2\" fill=\"#d6d6d6\"/>\n<rect x=\"86\" y=\"84\" width=\"52\" height=\"34\" rx=\"3\" fill=\"#a8a8a8\"/>\n<path d=\"M88 84Q112 62 136 84Z\" fill=\"#ececec\"/>\n<rect x=\"150\" y=\"178\" width=\"26\" height=\"14\" rx=\"2\" fill=\"#ffffff\"/>\n<path d=\"M163 192V214C163 230 176 232 206 232\" stroke=\"#1a1a1a\" stroke-width=\"9\"/>\n<path d=\"M86 37V51M138 37V51M86 44H138\" stroke=\"#ff5a1f\" stroke-width=\"2\"/><text x=\"112.0\" y=\"32\" text-anchor=\"middle\">≤ 15.5</text>\n<path d=\"M86 51V82M138 51V82\" stroke=\"#9a9a9a\" stroke-width=\"1\"/>\n<path d=\"M199 73H213M199 178H213M206 73V178\" stroke=\"#ff5a1f\" stroke-width=\"2\"/><text x=\"222\" y=\"131.5\" text-anchor=\"start\">21 到 24</text>\n<path d=\"M116 73H199M190 178H199\" stroke=\"#9a9a9a\" stroke-width=\"1\"/>\n<text x=\"218\" y=\"238\" text-anchor=\"start\">线粗 2.8 到 3.9</text>\n<rect x=\"334\" y=\"66\" width=\"122\" height=\"122\" rx=\"4\" fill=\"#dfe8dc\"/>\n<circle cx=\"347\" cy=\"79\" r=\"6.5\" fill=\"#fff\"/>\n<circle cx=\"347\" cy=\"175\" r=\"6.5\" fill=\"#fff\"/>\n<circle cx=\"443\" cy=\"79\" r=\"6.5\" fill=\"#fff\"/>\n<circle cx=\"443\" cy=\"175\" r=\"6.5\" fill=\"#fff\"/>\n<path d=\"M347 39V53M443 39V53M347 46H443\" stroke=\"#ff5a1f\" stroke-width=\"2\"/><text x=\"395.0\" y=\"34\" text-anchor=\"middle\">34</text>\n<path d=\"M347 53V70M443 53V70\" stroke=\"#9a9a9a\" stroke-width=\"1\"/>\n<text x=\"395\" y=\"134\" text-anchor=\"middle\">背面</text>\n<text x=\"395\" y=\"216\" text-anchor=\"middle\">四个孔</text>\n</svg>\n"
+     ],
+     "html": "<p>只量一个，几个都是一样的。</p><p class=\"open\">从板子背面到镜头最前面，21 到 24 mm。</p><p class=\"open\">镜头最粗的地方，不超过 15.5 mm。</p><p class=\"open\">相机自己的线，外皮粗 2.8 到 3.9 mm。</p><p class=\"open\">四个螺丝孔，相邻两个的中心相距 34 mm。</p><p>再插到电脑上看画面。照后面“检查页”那一章打开检查页，选“手持夹爪”，点“开始”，再点最上面一排的 <b>“2 摄像头”</b>。</p><p class=\"open\">有画面，是彩色的。把尺子放在镜头前 10 cm，画面的短边至少看得到 27 cm。</p>"
+    },
+    {
+     "kind": "step",
+     "title": "集线小板，量三个数",
+     "pictures": [
+      "<svg xmlns=\"http://www.w3.org/2000/svg\" class=\"draw\" viewBox=\"0 0 480 176\" role=\"img\" aria-label=\"集线小板：长 29.5 毫米，宽 18.9 毫米，从板面到最高的元件顶上不超过 4.6 毫米\">\n<rect x=\"44\" y=\"118\" width=\"236\" height=\"13\" rx=\"1\" fill=\"#dfe8dc\"/>\n<rect x=\"66\" y=\"80\" width=\"84\" height=\"38\" rx=\"10\" fill=\"#c9ced6\"/>\n<text x=\"108\" y=\"106\" text-anchor=\"middle\">晶振</text>\n<rect x=\"178\" y=\"106\" width=\"64\" height=\"12\" rx=\"1\" fill=\"#1a1a1a\" stroke=\"none\"/>\n<path d=\"M44 147V161M280 147V161M44 154H280\" stroke=\"#ff5a1f\" stroke-width=\"2\"/><text x=\"162.0\" y=\"180\" text-anchor=\"middle\"></text>\n<text x=\"162\" y=\"176\" text-anchor=\"middle\">29.5</text>\n<path d=\"M311 80H325M311 118H325M318 80V118\" stroke=\"#ff5a1f\" stroke-width=\"2\"/><text x=\"334\" y=\"105.0\" text-anchor=\"start\">≤ 4.6</text>\n<path d=\"M152 80H311M282 118H311\" stroke=\"#9a9a9a\" stroke-width=\"1\"/>\n<text x=\"108\" y=\"40\" text-anchor=\"middle\">银色的金属块最高</text>\n<path d=\"M108 48V74\" stroke=\"#6f6f6f\" stroke-width=\"1.4\"/>\n</svg>\n"
+     ],
+     "html": "<p class=\"open\">从板面到最高的元件顶上，不超过 <b>4.6 mm</b>。</p><p class=\"open\">板子长不超过 29.8 mm，宽不超过 19.2 mm。一头印着 USB_IN，另一头有一个小圆孔。</p>"
+    },
+    {
+     "kind": "step",
+     "title": "小转接板和 USB 线",
+     "pictures": [
+      "<svg xmlns=\"http://www.w3.org/2000/svg\" class=\"draw\" viewBox=\"0 0 480 214\" role=\"img\" aria-label=\"小转接板：长不超过 23 毫米，宽不超过 8.2 毫米，板厚 1.4 到 1.8 毫米，两头各一个插座\">\n<rect x=\"60\" y=\"62\" width=\"228\" height=\"80\" rx=\"3\" fill=\"#dfe8dc\"/>\n<rect x=\"60\" y=\"74\" width=\"58\" height=\"56\" rx=\"3\" fill=\"#ececec\"/>\n<rect x=\"230\" y=\"74\" width=\"58\" height=\"56\" rx=\"3\" fill=\"#ececec\"/>\n<circle cx=\"138\" cy=\"102\" r=\"7\" fill=\"#d9b25a\"/>\n<circle cx=\"162\" cy=\"102\" r=\"7\" fill=\"#d9b25a\"/>\n<circle cx=\"186\" cy=\"102\" r=\"7\" fill=\"#d9b25a\"/>\n<circle cx=\"210\" cy=\"102\" r=\"7\" fill=\"#d9b25a\"/>\n<path d=\"M60 33V47M288 33V47M60 40H288\" stroke=\"#ff5a1f\" stroke-width=\"2\"/><text x=\"174.0\" y=\"28\" text-anchor=\"middle\">≤ 23.0</text>\n<path d=\"M60 47V60M288 47V60\" stroke=\"#9a9a9a\" stroke-width=\"1\"/>\n<path d=\"M311 62H325M311 142H325M318 62V142\" stroke=\"#ff5a1f\" stroke-width=\"2\"/><text x=\"334\" y=\"108.0\" text-anchor=\"start\">≤ 8.2</text>\n<path d=\"M290 62H311M290 142H311\" stroke=\"#9a9a9a\" stroke-width=\"1\"/>\n<rect x=\"60\" y=\"182\" width=\"228\" height=\"11\" rx=\"1\" fill=\"#dfe8dc\"/>\n<rect x=\"60\" y=\"164\" width=\"58\" height=\"18\" rx=\"2\" fill=\"#ececec\"/>\n<rect x=\"230\" y=\"164\" width=\"58\" height=\"18\" rx=\"2\" fill=\"#ececec\"/>\n<path d=\"M311 182H325M311 193H325M318 182V193\" stroke=\"#ff5a1f\" stroke-width=\"2\"/><text x=\"334\" y=\"193.5\" text-anchor=\"start\">板厚 1.4 到 1.8</text>\n</svg>\n",
+      "<svg xmlns=\"http://www.w3.org/2000/svg\" class=\"draw\" viewBox=\"0 0 480 150\" role=\"img\" aria-label=\"线的外皮：用卡尺夹住量，USB 延长线 3.2 到 4.5 毫米\">\n<path d=\"M20 78H300\" stroke=\"#1a1a1a\" stroke-width=\"30\"/>\n<path d=\"M176 34V60M176 96V122\" stroke=\"#ff5a1f\" stroke-width=\"2\"/>\n<path d=\"M170 54L176 62L182 54M170 102L176 94L182 102\" stroke=\"#ff5a1f\" stroke-width=\"2\"/>\n<path d=\"M184 62H330M184 94H330\" stroke=\"#9a9a9a\" stroke-width=\"1\"/>\n<path d=\"M331 62H345M331 94H345M338 62V94\" stroke=\"#ff5a1f\" stroke-width=\"2\"/><text x=\"354\" y=\"84.0\" text-anchor=\"start\">3.2 到 4.5</text>\n<text x=\"20\" y=\"40\" text-anchor=\"start\" style=\"font-size:16px\">轻轻夹住，不要压扁</text>\n</svg>\n"
+     ],
+     "html": "<p class=\"open\">小转接板长不超过 23.0 mm，宽不超过 8.2 mm，板厚 1.4 到 1.8 mm。</p><p class=\"open\">USB 延长线外皮粗 3.2 到 4.5 mm。</p><p class=\"quiet\">有一项超出范围，先停下，把量到的数告诉我们，再打印。</p>"
+    },
+    {
+     "kind": "step",
+     "title": "夹指线，看颜色",
+     "pictures": [
+      "<svg xmlns=\"http://www.w3.org/2000/svg\" class=\"draw\" viewBox=\"0 0 480 316\" role=\"img\" aria-label=\"把夹指线对折，两个插头并排，口朝同一边，同一面朝上。两根黑线在同一边是对的，不在同一边的不能用\">\n<path d=\"M67 80C67 10 147 10 147 80\" stroke=\"#8f959d\" stroke-width=\"13\"/><path d=\"M49 150V112Q49 92 61 78\" stroke=\"#1a1a1a\" stroke-width=\"5\"/><path d=\"M61 150V112Q61 92 65 78\" stroke=\"#d0342c\" stroke-width=\"5\"/><path d=\"M73 150V112Q73 92 69 78\" stroke=\"#2c62b8\" stroke-width=\"5\"/><path d=\"M85 150V112Q85 92 73 78\" stroke=\"#d9a400\" stroke-width=\"5\"/><rect x=\"40\" y=\"148\" width=\"54\" height=\"40\" rx=\"3\" fill=\"#f7f5ee\"/><rect x=\"46\" y=\"158\" width=\"6\" height=\"13\" rx=\"1\" fill=\"#c9ced6\"/><rect x=\"58\" y=\"158\" width=\"6\" height=\"13\" rx=\"1\" fill=\"#c9ced6\"/><rect x=\"70\" y=\"158\" width=\"6\" height=\"13\" rx=\"1\" fill=\"#c9ced6\"/><rect x=\"82\" y=\"158\" width=\"6\" height=\"13\" rx=\"1\" fill=\"#c9ced6\"/><path d=\"M129 150V112Q129 92 141 78\" stroke=\"#1a1a1a\" stroke-width=\"5\"/><path d=\"M141 150V112Q141 92 145 78\" stroke=\"#d0342c\" stroke-width=\"5\"/><path d=\"M153 150V112Q153 92 149 78\" stroke=\"#2c62b8\" stroke-width=\"5\"/><path d=\"M165 150V112Q165 92 153 78\" stroke=\"#d9a400\" stroke-width=\"5\"/><rect x=\"120\" y=\"148\" width=\"54\" height=\"40\" rx=\"3\" fill=\"#f7f5ee\"/><rect x=\"126\" y=\"158\" width=\"6\" height=\"13\" rx=\"1\" fill=\"#c9ced6\"/><rect x=\"138\" y=\"158\" width=\"6\" height=\"13\" rx=\"1\" fill=\"#c9ced6\"/><rect x=\"150\" y=\"158\" width=\"6\" height=\"13\" rx=\"1\" fill=\"#c9ced6\"/><rect x=\"162\" y=\"158\" width=\"6\" height=\"13\" rx=\"1\" fill=\"#c9ced6\"/><path d=\"M49 222V200M43 207L49 199L55 207\" stroke=\"#ff5a1f\" stroke-width=\"2.6\"/><path d=\"M129 222V200M123 207L129 199L135 207\" stroke=\"#ff5a1f\" stroke-width=\"2.6\"/><path d=\"M98 246l6 7l12 -15\" stroke=\"#1f7a3f\" stroke-width=\"3\"/><text x=\"107\" y=\"280\" text-anchor=\"middle\">黑线都在左边</text><text x=\"107\" y=\"304\" text-anchor=\"middle\">可以用</text>\n<path d=\"M240 30V300\" stroke=\"#d6d6d6\" stroke-width=\"1.4\"/>\n<path d=\"M333 80C333 10 413 10 413 80\" stroke=\"#8f959d\" stroke-width=\"13\"/><path d=\"M315 150V112Q315 92 327 78\" stroke=\"#1a1a1a\" stroke-width=\"5\"/><path d=\"M327 150V112Q327 92 331 78\" stroke=\"#d0342c\" stroke-width=\"5\"/><path d=\"M339 150V112Q339 92 335 78\" stroke=\"#2c62b8\" stroke-width=\"5\"/><path d=\"M351 150V112Q351 92 339 78\" stroke=\"#d9a400\" stroke-width=\"5\"/><rect x=\"306\" y=\"148\" width=\"54\" height=\"40\" rx=\"3\" fill=\"#f7f5ee\"/><rect x=\"312\" y=\"158\" width=\"6\" height=\"13\" rx=\"1\" fill=\"#c9ced6\"/><rect x=\"324\" y=\"158\" width=\"6\" height=\"13\" rx=\"1\" fill=\"#c9ced6\"/><rect x=\"336\" y=\"158\" width=\"6\" height=\"13\" rx=\"1\" fill=\"#c9ced6\"/><rect x=\"348\" y=\"158\" width=\"6\" height=\"13\" rx=\"1\" fill=\"#c9ced6\"/><path d=\"M395 150V112Q395 92 407 78\" stroke=\"#d9a400\" stroke-width=\"5\"/><path d=\"M407 150V112Q407 92 411 78\" stroke=\"#2c62b8\" stroke-width=\"5\"/><path d=\"M419 150V112Q419 92 415 78\" stroke=\"#d0342c\" stroke-width=\"5\"/><path d=\"M431 150V112Q431 92 419 78\" stroke=\"#1a1a1a\" stroke-width=\"5\"/><rect x=\"386\" y=\"148\" width=\"54\" height=\"40\" rx=\"3\" fill=\"#f7f5ee\"/><rect x=\"392\" y=\"158\" width=\"6\" height=\"13\" rx=\"1\" fill=\"#c9ced6\"/><rect x=\"404\" y=\"158\" width=\"6\" height=\"13\" rx=\"1\" fill=\"#c9ced6\"/><rect x=\"416\" y=\"158\" width=\"6\" height=\"13\" rx=\"1\" fill=\"#c9ced6\"/><rect x=\"428\" y=\"158\" width=\"6\" height=\"13\" rx=\"1\" fill=\"#c9ced6\"/><path d=\"M315 222V200M309 207L315 199L321 207\" stroke=\"#ff5a1f\" stroke-width=\"2.6\"/><path d=\"M431 222V200M425 207L431 199L437 207\" stroke=\"#ff5a1f\" stroke-width=\"2.6\"/><path d=\"M366 239l14 14m0 -14l-14 14\" stroke=\"#d0342c\" stroke-width=\"3\"/><text x=\"373\" y=\"280\" text-anchor=\"middle\">黑线一左一右</text><text x=\"373\" y=\"304\" text-anchor=\"middle\">不能用</text>\n</svg>\n"
+     ],
+     "html": "<p>把线<b>对折</b>，两个插头并排放：口朝同一边，同一面朝上。</p><p class=\"open\">两个插头的<b>黑线在同一边</b>。150 mm 的和 100 mm 的，每一根都看。</p><p><b>注意：</b>黑线不在同一边的叫“同向”线，插上去芯片就坏，不能用。</p><p class=\"quiet\">触摸板到了，再不通电量一次。线的一头插进板上的 J1，用蜂鸣挡：另一头黑线的触点和板上的 <b>G</b> 要响，黄线的触点和 G 不能一直响。换另一头插，再量一次，也要这样。</p>"
+    },
+    {
+     "kind": "step",
+     "title": "导轨和滑块",
+     "pictures": [
+      "<svg xmlns=\"http://www.w3.org/2000/svg\" class=\"draw\" viewBox=\"0 0 480 160\" role=\"img\" aria-label=\"导轨：量全长，再量两端到第一个孔中心的距离，两端要一样\">\n<rect x=\"24\" y=\"62\" width=\"432\" height=\"42\" rx=\"2\" fill=\"#c9ced6\"/>\n<path d=\"M24 76H456M24 90H456\" stroke=\"#a8a8a8\" stroke-width=\"1\"/>\n<circle cx=\"48.0\" cy=\"83\" r=\"9\" fill=\"#fff\"/>\n<circle cx=\"90.7\" cy=\"83\" r=\"9\" fill=\"#fff\"/>\n<circle cx=\"133.3\" cy=\"83\" r=\"9\" fill=\"#fff\"/>\n<circle cx=\"176.0\" cy=\"83\" r=\"9\" fill=\"#fff\"/>\n<circle cx=\"218.7\" cy=\"83\" r=\"9\" fill=\"#fff\"/>\n<circle cx=\"261.4\" cy=\"83\" r=\"9\" fill=\"#fff\"/>\n<circle cx=\"304.0\" cy=\"83\" r=\"9\" fill=\"#fff\"/>\n<circle cx=\"346.7\" cy=\"83\" r=\"9\" fill=\"#fff\"/>\n<circle cx=\"389.4\" cy=\"83\" r=\"9\" fill=\"#fff\"/>\n<circle cx=\"432.0\" cy=\"83\" r=\"9\" fill=\"#fff\"/>\n<path d=\"M24 31V45M456 31V45M24 38H456\" stroke=\"#ff5a1f\" stroke-width=\"2\"/><text x=\"240.0\" y=\"26\" text-anchor=\"middle\">全长</text>\n<path d=\"M48 95V116\" stroke=\"#9a9a9a\" stroke-width=\"1\"/>\n<path d=\"M24 115V129M48 115V129M24 122H48\" stroke=\"#ff5a1f\" stroke-width=\"2\"/><text x=\"36.0\" y=\"148\" text-anchor=\"middle\"></text>\n<text x=\"36\" y=\"148\" text-anchor=\"middle\">a</text>\n<path d=\"M432 95V116\" stroke=\"#9a9a9a\" stroke-width=\"1\"/>\n<path d=\"M432 115V129M456 115V129M432 122H456\" stroke=\"#ff5a1f\" stroke-width=\"2\"/><text x=\"444.0\" y=\"148\" text-anchor=\"middle\"></text>\n<text x=\"444\" y=\"148\" text-anchor=\"middle\">b</text>\n<text x=\"240\" y=\"148\" text-anchor=\"middle\">a 和 b 要一样</text>\n</svg>\n"
+     ],
+     "html": "<p class=\"open\">长 165 mm，差 2 mm 以内没关系。11 个孔，两头到第一个孔都是 7.5 mm。图上画的是 PiPER 的，有 10 个孔。</p><p class=\"open\">滑块在导轨上滑得动，不涩，不晃。</p><p class=\"quiet\">太长：请卖家或者五金店用切割片切，普通钢锯锯不动。两头要留得一样多，切口锉平，擦掉钢屑，再装滑块。</p><p><b>注意：</b>滑块不要推出导轨，钢珠会掉。滑块中间的白色塑料条也不要拔。要装的时候，把塑料条顶住导轨的一头，再推过去。</p>"
+    },
+    {
+     "kind": "head",
+     "html": "<h3>打印的零件</h3>"
+    },
+    {
+     "kind": "text",
+     "html": "<p>按零件袋上的编号，把这一把要用的挑出来。</p>"
+    },
+    {
+     "kind": "text",
+     "html": "<p>打印支撑要拆干净。软帽的皮只有 0.6 mm 厚，慢慢撕。</p>"
+    },
+    {
+     "kind": "text",
+     "html": "<p class=\"open\">每个零件都没有缺口、裂缝和起翘。平的一面放在桌上不晃。</p>"
+    },
+    {
+     "kind": "text",
+     "html": "<p class=\"open\">轴承和圆柱销能用手压进孔里。太紧，就手拿 5 mm 钻头清一下孔。</p>"
+    },
+    {
+     "kind": "text",
+     "html": "<p class=\"open\">M3 螺丝在连杆的孔里能自由转，滚轮在圆柱销上也能转。</p>"
+    },
+    {
+     "kind": "text",
+     "html": "<p class=\"open\">手柄两半合上，中间没有缝。M3 螺母放得进六角坑，转不动。</p>"
+    },
+    {
+     "kind": "text",
+     "html": "<p class=\"open\">触摸板放进夹指的坑里是平的，软帽套得上，不会自己掉。</p>"
+    }
+   ]
+  },
+  {
+   "id": "film",
+   "title": "先试黑色导电膜",
+   "blocks": [
+    {
+     "kind": "text",
+     "html": "<p>触摸板靠这张膜才摸得到东西。<b>膜不合格，就先停下来换膜，别的都靠它。</b> 夹爪和手套用的是同一种膜，试一次就够。</p>"
+    },
+    {
+     "kind": "step",
+     "title": "平着量",
+     "pictures": [
+      "<svg xmlns=\"http://www.w3.org/2000/svg\" class=\"draw\" viewBox=\"0 0 480 280\" role=\"img\" aria-label=\"导电膜平着量：5×5 cm 的导电膜，两条对边各夹一条铜箔，万用表量两条铜箔之间\">\n<rect x=\"90\" y=\"46\" width=\"180\" height=\"180\" fill=\"#3b3d42\" stroke=\"none\"/>\n<text x=\"180\" y=\"142\" text-anchor=\"middle\" style=\"fill:#fff\">导电膜</text>\n<rect x=\"77\" y=\"36\" width=\"26\" height=\"200\" fill=\"#c4c7cc\"/>\n<rect x=\"257\" y=\"36\" width=\"26\" height=\"200\" fill=\"#c4c7cc\"/>\n<path class=\"length\" d=\"M90 14V26M90 20H270M270 14V26\"/>\n<text x=\"180\" y=\"12\" text-anchor=\"middle\">5 cm</text>\n<path d=\"M46 136H77\"/>\n<text x=\"40\" y=\"142\" text-anchor=\"end\">铜箔</text>\n<path d=\"M270 236V252H400V200\" stroke=\"#d0342c\" stroke-width=\"2.5\"/>\n<path d=\"M90 236V272H436V200\" stroke=\"#1a1a1a\" stroke-width=\"2.5\"/>\n<rect class=\"solid\" x=\"372\" y=\"60\" width=\"92\" height=\"140\" rx=\"9\"/>\n<rect x=\"384\" y=\"74\" width=\"68\" height=\"42\" rx=\"3\" fill=\"#fff\"/>\n<text x=\"418.0\" y=\"102\" text-anchor=\"middle\">Ω</text>\n<circle cx=\"418.0\" cy=\"152\" r=\"18\" fill=\"#fff\"/>\n<path d=\"M418.0 152V138\"/>\n<text x=\"418.0\" y=\"50\" text-anchor=\"middle\">万用表</text>\n</svg>\n"
+     ],
+     "html": "<p class=\"quiet\">需要：导电膜、铜箔胶带、万用表、剪刀、直尺</p><p>铜箔胶带有胶的一面不导电，<b>没有胶的一面朝着膜</b>。</p><p>剪一块 5×5 cm 的，两条对边各夹一条铜箔，用万用表的 <b>200k 挡</b> 量两条铜箔之间。转 90° 再量一次。</p><p><b>200k 挡上，屏幕上的数是千欧。</b> 显示 3.0 到 30.0，就是 3,000 到 30,000 Ω，合格。显示 8.5 不是 8.5 Ω，是 8,500 Ω。</p><p>只显示“1”或者“OL”，就是超过了这一挡，换大一挡。不要以为是坏的。</p><p class=\"open\">两次都在 3,000 到 30,000 Ω 之间，屏幕上是 3.0 到 30.0。</p>"
+    },
+    {
+     "kind": "step",
+     "title": "压着量",
+     "pictures": [
+      "<svg xmlns=\"http://www.w3.org/2000/svg\" class=\"draw\" viewBox=\"0 0 480 250\" role=\"img\" aria-label=\"导电膜压着量：一块 10×10 mm 的导电膜夹在两片铜箔之间，上面垫一块硬塑料片，再压重物，万用表量两片铜箔之间\">\n<path d=\"M137 10H223L236 96H124Z\" class=\"solid\"/>\n<text x=\"180\" y=\"60\" text-anchor=\"middle\">100 g</text>\n<rect class=\"solid\" x=\"138\" y=\"99\" width=\"84\" height=\"14\" rx=\"1\"/>\n<rect x=\"148\" y=\"116\" width=\"150\" height=\"6\" fill=\"#d9b25a\" stroke=\"none\"/>\n<rect x=\"150\" y=\"124\" width=\"60\" height=\"9\" fill=\"#3b3d42\" stroke=\"none\"/>\n<rect x=\"62\" y=\"135\" width=\"150\" height=\"6\" fill=\"#d9b25a\" stroke=\"none\"/>\n<path d=\"M104 144H336\"/>\n<path d=\"M112 106H138M270 104V116\"/>\n<text x=\"106\" y=\"112\" text-anchor=\"end\">硬塑料片</text>\n<text x=\"76\" y=\"162\">铜箔</text>\n<text x=\"270\" y=\"98\" text-anchor=\"middle\">铜箔</text>\n<path class=\"length\" d=\"M150 160V172M150 166H210M210 160V172\"/>\n<text x=\"180\" y=\"192\" text-anchor=\"middle\">导电膜 10×10 mm</text>\n<path d=\"M292 119H330V212H400V178\" stroke=\"#d0342c\" stroke-width=\"2.5\"/>\n<path d=\"M68 138V228H436V178\" stroke=\"#1a1a1a\" stroke-width=\"2.5\"/>\n<rect class=\"solid\" x=\"372\" y=\"38\" width=\"92\" height=\"140\" rx=\"9\"/>\n<rect x=\"384\" y=\"52\" width=\"68\" height=\"42\" rx=\"3\" fill=\"#fff\"/>\n<text x=\"418.0\" y=\"80\" text-anchor=\"middle\">Ω</text>\n<circle cx=\"418.0\" cy=\"130\" r=\"18\" fill=\"#fff\"/>\n<path d=\"M418.0 130V116\"/>\n<text x=\"418.0\" y=\"28\" text-anchor=\"middle\">万用表</text>\n</svg>\n"
+     ],
+     "html": "<p>剪一块 <b>10×10 mm</b> 的膜，夹在两片铜箔中间，放在平的桌上。上面垫一小块平的硬塑料，比如从旧卡上剪一块。表笔夹在铜箔伸出来的两头，用 <b>2k 挡</b>。</p><p>先用手指压十次，再放重物量。瓶子用手扶着，不要往下按。</p><p class=\"open\">越重，读数越小。没有砝码，就用厨房秤称好装水的瓶子。</p><table><thead><tr><th scope=\"col\">放多重</th><th scope=\"col\">按计算约</th><th scope=\"col\">2k 挡显示约</th></tr></thead><tbody><tr><td data-of=\"放多重\">100 g</td><td data-of=\"按计算约\">330 Ω</td><td data-of=\"2k 挡显示约\">0.330</td></tr><tr><td data-of=\"放多重\">500 g</td><td data-of=\"按计算约\">66 Ω</td><td data-of=\"2k 挡显示约\">0.066</td></tr><tr><td data-of=\"放多重\">1 kg</td><td data-of=\"按计算约\">33 Ω</td><td data-of=\"2k 挡显示约\">0.033</td></tr></tbody></table><p class=\"quiet\">有的万用表自己换挡，不用选。看屏幕边上的字：kΩ 是千欧，Ω 是欧。</p>"
+    }
+   ]
+  },
+  {
+   "id": "check-page",
+   "title": "检查页",
+   "blocks": [
+    {
+     "kind": "text",
+     "html": "<p>检查页是一个网页文件，叫 <b>检查页.html</b>，在软件包里。它不用安装，不联网。<b>哪里不对，屏幕上会说怎么修。</b></p>"
+    },
+    {
+     "kind": "text",
+     "html": "<p>先把整个软件包<b>解压</b>到桌面。Windows：右键，“全部解压缩”。Mac：双击。不要在压缩包里直接打开。</p>"
+    },
+    {
+     "kind": "step",
+     "title": "打开它",
+     "pictures": [
+      "<img src=\"/writing/guides/pictures/software-check-open.webp\" width=\"1200\" height=\"784\" loading=\"lazy\" decoding=\"async\" alt=\"\">"
+     ],
+     "html": "<p>Windows：右键点这个文件，打开方式，选 <b>Microsoft Edge</b>。</p><p>苹果电脑：右键点这个文件，打开方式，选 <b>Google Chrome</b>。</p><p>手机和 Safari 不行。</p><p>选你要检查的设备，点“开始”。</p>"
+    },
+    {
+     "kind": "step",
+     "title": "存下结果",
+     "pictures": [
+      "<img src=\"/writing/guides/pictures/software-check-sheet.webp\" width=\"1200\" height=\"784\" loading=\"lazy\" decoding=\"async\" alt=\"\">"
+     ],
+     "html": "<p>最后一步是结果单。写上设备编号，存成文件，或者打印出来，和验收记录表放在一起。</p><p>以后设备出了毛病，再查一次，和这一张比。</p>"
+    },
+    {
+     "kind": "head",
+     "html": "<h3>检查页出了问题</h3>"
+    },
+    {
+     "kind": "table",
+     "html": "<table data-kind=\"wrap\"><thead><tr><th scope=\"col\">看到什么</th><th scope=\"col\">怎么办</th></tr></thead><tbody><tr><td data-of=\"看到什么\">“打不开。多半是别的程序或另一个网页正在用它”</td><td data-of=\"怎么办\">关掉别的网页和写芯片的程序，拔下来再插</td></tr><tr><td data-of=\"看到什么\">“插着，但是没有数据”</td><td data-of=\"怎么办\">拔下来，等 3 秒，再插</td></tr><tr><td data-of=\"看到什么\">“没有回应”</td><td data-of=\"怎么办\">那个芯片再写一次程序。还不行，照屏幕上说的做</td></tr><tr><td data-of=\"看到什么\">“第 n 行有一半没有反应”，“第 n 列整列没有反应”</td><td data-of=\"怎么办\">用力再按一次。还不行，照屏幕上说的做</td></tr><tr><td data-of=\"看到什么\">“没人碰，却有几个点一直显示被按住”</td><td data-of=\"怎么办\">取下软帽（手套是揭开外皮）和膜，用酒精棉片把金色的触点擦干净，晾干</td></tr><tr><td data-of=\"看到什么\">“放上 500 克时只显示约 n 克”</td><td data-of=\"怎么办\">重物要全部压在膜上。差一半或者多一倍都正常</td></tr><tr><td data-of=\"看到什么\">“摄像头打不开”</td><td data-of=\"怎么办\">关掉微信、会议软件和别的网页</td></tr><tr><td data-of=\"看到什么\">“没有得到使用摄像头的允许”</td><td data-of=\"怎么办\">点地址栏旁边的摄像头标志，选“允许”。Windows 还要看“设置”里的“隐私和安全性”，“摄像头”</td></tr><tr><td data-of=\"看到什么\">画面很小很慢</td><td data-of=\"怎么办\">一次只接一个摄像头，直接插电脑</td></tr></tbody></table>"
+    },
+    {
+     "kind": "step",
+     "title": "接上触摸板",
+     "pictures": [
+      "<img src=\"/writing/guides/pictures/software-check-connect.webp\" width=\"1200\" height=\"784\" loading=\"lazy\" decoding=\"async\" alt=\"\">"
+     ],
+     "html": "<p>插好 USB 线，点 <b>“找到触摸板”</b>。浏览器会弹出一个小窗口，名字是 Touch tile 或者“USB 串行设备”。点它，再点“连接”。</p><p>有几片，就做几次。</p><p class=\"quiet\">小窗口里是空的：线没有插紧，这根线只能充电，或者芯片还没有写程序。刚写完程序的，拔下来等三秒再插。</p>"
+    },
+    {
+     "kind": "step",
+     "title": "检查一片",
+     "pictures": [
+      "<img src=\"/writing/guides/pictures/software-check-weight.webp\" width=\"1200\" height=\"821\" loading=\"lazy\" decoding=\"async\" alt=\"\">"
+     ],
+     "html": "<p>点 <b>“检查这一片”</b>。先不要碰，然后按屏幕上的圆圈，再把整片按一遍，最后放上 500 克。</p><p>没有砝码，就用一瓶没开过的 500 毫升水。</p><p>出现 <b>“这一片没有发现问题”</b> 就好了。有问题，画面上用红框标出来，旁边写着怎么修。</p>"
+    }
+   ]
+  },
+  {
+   "id": "touch-boards",
+   "title": "触摸板",
+   "blocks": [
+    {
+     "kind": "text",
+     "html": "<p>工厂把四块触摸板做在一张大板上，元件已经焊好。还没有订，先看“订触摸板”一章。</p>"
+    },
+    {
+     "kind": "text",
+     "html": "<p><b>先剪开，看一遍，写程序，测好，再往夹指里装。</b> 一把夹爪用两块。</p>"
+    }
+   ],
+   "steps": [
+    1,
+    7
+   ]
+  },
+  {
+   "id": "electronics",
+   "title": "电子件，都在桌上做",
+   "blocks": [
+    {
+     "kind": "text",
+     "html": "<p>这一章把所有要焊的都焊好，在电脑上试好，再装进夹爪。<b>装进盒子以后，就不用再焊了。</b></p>"
+    },
+    {
+     "kind": "text",
+     "html": "<p>线的颜色有两种规矩，不要混：</p>"
+    },
+    {
+     "kind": "table",
+     "html": "<table data-kind=\"wrap\"><thead><tr><th scope=\"col\">线</th><th scope=\"col\">5V</th><th scope=\"col\">D−</th><th scope=\"col\">D+</th><th scope=\"col\">GND</th></tr></thead><tbody><tr><td data-of=\"线\">USB 延长线、相机线</td><td data-of=\"5V\">红</td><td data-of=\"D−\">白</td><td data-of=\"D+\">绿</td><td data-of=\"GND\">黑</td></tr><tr><td data-of=\"线\">夹指线、盒内线（小插头 SH1.0）</td><td data-of=\"5V\"><b>黄</b></td><td data-of=\"D−\">蓝</td><td data-of=\"D+\"><b>红</b></td><td data-of=\"GND\">黑</td></tr></tbody></table>"
+    },
+    {
+     "kind": "text",
+     "html": "<p><b>注意：</b>夹指线里的<b>红线不是 5V</b>。接错会烧坏芯片，所以每一根都要用万用表量过再焊。</p>"
+    },
+    {
+     "kind": "wide",
+     "html": "<div class=\"wide\"><svg xmlns=\"http://www.w3.org/2000/svg\" class=\"draw\" viewBox=\"0 0 480 500\" role=\"img\" aria-label=\"集线小板的接线：USB 线焊到 USB_IN，相机焊到 USB1，夹指 A 焊到 USB2，夹指 B 焊到 USB3，USB4 空着\">\n<rect x=\"170\" y=\"150\" width=\"236\" height=\"152\" rx=\"3\" fill=\"#dfe8dc\"/><circle cx=\"218\" cy=\"165\" r=\"6.5\" fill=\"#d9b25a\"/><circle cx=\"241\" cy=\"165\" r=\"6.5\" fill=\"#d9b25a\"/><circle cx=\"264\" cy=\"165\" r=\"6.5\" fill=\"#d9b25a\"/><circle cx=\"287\" cy=\"165\" r=\"6.5\" fill=\"#d9b25a\"/><circle cx=\"320\" cy=\"165\" r=\"6.5\" fill=\"#d9b25a\"/><circle cx=\"343\" cy=\"165\" r=\"6.5\" fill=\"#d9b25a\"/><circle cx=\"366\" cy=\"165\" r=\"6.5\" fill=\"#d9b25a\"/><circle cx=\"389\" cy=\"165\" r=\"6.5\" fill=\"#d9b25a\"/><circle cx=\"218\" cy=\"287\" r=\"6.5\" fill=\"#d9b25a\"/><circle cx=\"241\" cy=\"287\" r=\"6.5\" fill=\"#d9b25a\"/><circle cx=\"264\" cy=\"287\" r=\"6.5\" fill=\"#d9b25a\"/><circle cx=\"287\" cy=\"287\" r=\"6.5\" fill=\"#d9b25a\"/><circle cx=\"320\" cy=\"287\" r=\"6.5\" fill=\"#d9b25a\"/><circle cx=\"343\" cy=\"287\" r=\"6.5\" fill=\"#d9b25a\"/><circle cx=\"366\" cy=\"287\" r=\"6.5\" fill=\"#d9b25a\"/><circle cx=\"389\" cy=\"287\" r=\"6.5\" fill=\"#d9b25a\"/><circle cx=\"187\" cy=\"191.5\" r=\"6.5\" fill=\"#d9b25a\"/><circle cx=\"187\" cy=\"214.5\" r=\"6.5\" fill=\"#d9b25a\"/><circle cx=\"187\" cy=\"237.5\" r=\"6.5\" fill=\"#d9b25a\"/><circle cx=\"187\" cy=\"260.5\" r=\"6.5\" fill=\"#d9b25a\"/><text x=\"252\" y=\"195\" text-anchor=\"middle\" style=\"font-size:15px\">USB1</text><text x=\"354\" y=\"195\" text-anchor=\"middle\" style=\"font-size:15px\">USB2</text><text x=\"252\" y=\"269\" text-anchor=\"middle\" style=\"font-size:15px\">USB4</text><text x=\"354\" y=\"269\" text-anchor=\"middle\" style=\"font-size:15px\">USB3</text><text x=\"226\" y=\"231.0\" text-anchor=\"middle\" style=\"font-size:15px\">USB_IN</text>\n<path d=\"M218 165V139Q218 121 238.0 109V61\" stroke=\"#d0342c\" stroke-width=\"5\"/><path d=\"M241 165V139Q241 121 247.7 109V61\" stroke=\"#b9bcc1\" stroke-width=\"5\"/><path d=\"M264 165V139Q264 121 257.3 109V61\" stroke=\"#1f7a3f\" stroke-width=\"5\"/><path d=\"M287 165V139Q287 121 267.0 109V61\" stroke=\"#1a1a1a\" stroke-width=\"5\"/>\n<path d=\"M320 165V139Q320 121 340.0 109V61\" stroke=\"#e3ad00\" stroke-width=\"5\"/><path d=\"M343 165V139Q343 121 349.7 109V61\" stroke=\"#2f6fd0\" stroke-width=\"5\"/><path d=\"M366 165V139Q366 121 359.3 109V61\" stroke=\"#d0342c\" stroke-width=\"5\"/><path d=\"M389 165V139Q389 121 369.0 109V61\" stroke=\"#1a1a1a\" stroke-width=\"5\"/>\n<path d=\"M320 287V313Q320 331 340.0 343V391\" stroke=\"#1a1a1a\" stroke-width=\"5\"/><path d=\"M343 287V313Q343 331 349.7 343V391\" stroke=\"#d0342c\" stroke-width=\"5\"/><path d=\"M366 287V313Q366 331 359.3 343V391\" stroke=\"#2f6fd0\" stroke-width=\"5\"/><path d=\"M389 287V313Q389 331 369.0 343V391\" stroke=\"#e3ad00\" stroke-width=\"5\"/>\n<path d=\"M187 191.5H153Q139 191.5 129 211.5H47\" stroke=\"#1a1a1a\" stroke-width=\"5\"/><path d=\"M187 214.5H153Q139 214.5 129 221.2H47\" stroke=\"#1f7a3f\" stroke-width=\"5\"/><path d=\"M187 237.5H153Q139 237.5 129 230.8H47\" stroke=\"#b9bcc1\" stroke-width=\"5\"/><path d=\"M187 260.5H153Q139 260.5 129 240.5H47\" stroke=\"#d0342c\" stroke-width=\"5\"/>\n<text x=\"252\" y=\"48\" text-anchor=\"middle\">相机</text>\n<text x=\"354\" y=\"48\" text-anchor=\"middle\">夹指 A</text>\n<text x=\"354\" y=\"412\" text-anchor=\"middle\">夹指 B</text>\n<text x=\"40\" y=\"196\" text-anchor=\"middle\">USB 线</text>\n<text x=\"252\" y=\"330\" text-anchor=\"middle\" style=\"font-size:15px\">空着不焊</text>\n<text x=\"8\" y=\"456\" text-anchor=\"start\">USB 线，相机</text><path d=\"M136 450h20\" stroke=\"#d0342c\" stroke-width=\"6\"/><text x=\"162\" y=\"456\" text-anchor=\"start\">5V</text><path d=\"M220 450h20\" stroke=\"#b9bcc1\" stroke-width=\"6\"/><text x=\"246\" y=\"456\" text-anchor=\"start\">D−</text><path d=\"M304 450h20\" stroke=\"#1f7a3f\" stroke-width=\"6\"/><text x=\"330\" y=\"456\" text-anchor=\"start\">D+</text><path d=\"M388 450h20\" stroke=\"#1a1a1a\" stroke-width=\"6\"/><text x=\"414\" y=\"456\" text-anchor=\"start\">GND</text>\n<text x=\"8\" y=\"490\" text-anchor=\"start\">夹指线</text><path d=\"M136 484h20\" stroke=\"#e3ad00\" stroke-width=\"6\"/><text x=\"162\" y=\"490\" text-anchor=\"start\">5V</text><path d=\"M220 484h20\" stroke=\"#2f6fd0\" stroke-width=\"6\"/><text x=\"246\" y=\"490\" text-anchor=\"start\">D−</text><path d=\"M304 484h20\" stroke=\"#d0342c\" stroke-width=\"6\"/><text x=\"330\" y=\"490\" text-anchor=\"start\">D+</text><path d=\"M388 484h20\" stroke=\"#1a1a1a\" stroke-width=\"6\"/><text x=\"414\" y=\"490\" text-anchor=\"start\">GND</text>\n</svg>\n</div>"
+    }
+   ],
+   "steps": [
+    8,
+    12
+   ]
+  },
+  {
+   "id": "fingers",
+   "title": "夹指",
+   "blocks": [
+    {
+     "kind": "text",
+     "html": "<p>两根夹指是一样的打印件，装好以后才分左右。<b>先装一根，测好了，再装另一根。</b></p>"
+    }
+   ],
+   "steps": [
+    13,
+    16
+   ]
+  },
+  {
+   "id": "handle",
+   "title": "手柄",
+   "blocks": [
+    {
+     "kind": "text",
+     "html": "<p>三种前端的手柄都一样：左半厚，右半薄。平放在桌上，开口朝上。</p>"
+    },
+    {
+     "kind": "text",
+     "html": "<p class=\"quiet\">图里深色的是这一步新装的，橙色的是小零件，浅灰的是已经装好的。</p>"
+    }
+   ],
+   "steps": [
+    17,
+    20
+   ]
+  },
+  {
+   "id": "front-end",
+   "title": "横梁和相机盒",
+   "blocks": [],
+   "steps": [
+    21,
+    25
+   ]
+  },
+  {
+   "id": "rail",
+   "title": "导轨和夹指",
+   "blocks": [],
+   "steps": [
+    26,
+    31
+   ]
+  },
+  {
+   "id": "last",
+   "title": "相机和最后几步",
+   "blocks": [],
+   "steps": [
+    32,
+    35
+   ]
+  },
+  {
+   "id": "tests",
+   "title": "测试",
+   "blocks": [
+    {
+     "kind": "text",
+     "html": "<p>装好以后，按顺序做一遍，结果写进最后的验收记录表。</p>"
+    },
+    {
+     "kind": "head",
+     "html": "<h3>用手试</h3>"
+    },
+    {
+     "kind": "text",
+     "html": "<p class=\"open\">慢慢开合 20 次，一直顺滑，没有响声，没有地方卡住。</p>"
+    },
+    {
+     "kind": "text",
+     "html": "<p class=\"open\">两根夹指在正中间碰到一起，软帽对齐，差不超过 1 mm。</p>"
+    },
+    {
+     "kind": "text",
+     "html": "<p class=\"open\">开合的时候，两根夹指线跟着动，不绷紧，也不会夹在中间。</p>"
+    },
+    {
+     "kind": "text",
+     "html": "<p class=\"open\">轻轻拉一下 USB 线，盒子里的线不动。</p>"
+    },
+    {
+     "kind": "head",
+     "html": "<h3>用检查页试</h3>"
+    },
+    {
+     "kind": "text",
+     "html": "<p>插到电脑上，打开检查页，选“手持夹爪”，从头到尾做一遍：两片触摸板、摄像头、起名字、结果单。</p>"
+    },
+    {
+     "kind": "text",
+     "html": "<p class=\"open\">两片都“没有发现问题”。夹爪开到一半，十个白点都看得见。</p>"
+    },
+    {
+     "kind": "text",
+     "html": "<p class=\"open\">检查页开着，再开合 20 次，画面和读数都没有断过。</p>"
+    },
+    {
+     "kind": "step",
+     "title": "用重物试",
+     "pictures": [
+      "<img src=\"/writing/guides/pictures/metal-weigh.webp\" width=\"1200\" height=\"900\" loading=\"lazy\" decoding=\"async\" alt=\"\">"
+     ],
+     "html": "<p class=\"quiet\">需要：两瓶装满的 500 毫升水、一个薄塑料袋、厨房秤</p><p><b>先装一瓶做一次，再装两瓶做一次。</b> 先称一称，两瓶约 1 kg。</p><p>把两个提手拧成一股，用两个软帽夹住，提起来，等 10 秒，写下读数。袋子不能滑，夹爪不能有响声。</p><p>放下以后等 10 秒，两根夹指的读数都要回到零附近。</p><p class=\"quiet\">夹得多紧，就是手上用多大的力。这一步不是量最大的力，不要挂更重的东西。</p>"
+    },
+    {
+     "kind": "step",
+     "title": "看夹爪的摄像头",
+     "pictures": [
+      "<img src=\"/writing/guides/pictures/software-check-camera-metal.webp\" width=\"1200\" height=\"784\" loading=\"lazy\" decoding=\"async\" alt=\"\">"
+     ],
+     "html": "<p>在检查页选“手持夹爪”，点“开始”。查完两片触摸板，点“下一步：摄像头”，再点“打开摄像头”。浏览器问能不能用摄像头，点“允许”。</p><p>选好是哪种夹爪，把夹爪开到<b>一半</b>。画面里夹指应该朝上，十个白点上都有蓝色的圈。完全张开的时候，最靠根部的点会跑出画面，是正常的。</p><p>下面几行都打了勾，点“记下来”。</p><p class=\"quiet\">有的白点上没有圈：擦干净镜头和白点，开灯，不要对着窗。画面倒了：相机装反了，取下后盖，拧下四颗 M2×6，把相机转半圈再装。</p><p class=\"quiet\">开口只是估计的，差几毫米没关系。标定以后才准。</p>"
+    },
+    {
+     "kind": "step",
+     "title": "给两根夹指起名字",
+     "pictures": [
+      "<img src=\"/writing/guides/pictures/software-check-names.webp\" width=\"1200\" height=\"784\" loading=\"lazy\" decoding=\"async\" alt=\"\">"
+     ],
+     "html": "<p>拿着手柄，指尖朝前，相机在上面：<b>右边是夹指 A，左边是夹指 B</b>。画面里也是这样。</p><p>屏幕上叫到哪一根，就用两根手指捏住它的触摸面，捏两秒。</p>"
+    }
+   ]
+  },
+  {
+   "id": "calibration",
+   "title": "标定",
+   "blocks": [
+    {
+     "kind": "text",
+     "html": "<p>标定就是量出相机和十个白点的准确位置。不标定也能录，只是开合的读数会差几毫米。</p>"
+    },
+    {
+     "kind": "text",
+     "html": "<p><b>每一把夹爪标定一次。</b> 换过相机、夹指，或者摔过，要重新做。</p>"
+    },
+    {
+     "kind": "step",
+     "title": "印标定海报",
+     "pictures": [
+      "<svg xmlns=\"http://www.w3.org/2000/svg\" class=\"draw\" viewBox=\"0 0 480 300\" role=\"img\" aria-label=\"标定海报宽 914 毫米、高 610 毫米，左下角有一条 100 毫米的线，印好以后用直尺量\">\n<rect x=\"90\" y=\"46\" width=\"300\" height=\"200\" rx=\"1\" fill=\"#ffffff\"/>\n<rect x=\"129\" y=\"56\" width=\"11\" height=\"11\" rx=\"0\" fill=\"#1a1a1a\" stroke=\"none\"/><rect x=\"175\" y=\"56\" width=\"11\" height=\"11\" rx=\"0\" fill=\"#1a1a1a\" stroke=\"none\"/><rect x=\"221\" y=\"56\" width=\"11\" height=\"11\" rx=\"0\" fill=\"#1a1a1a\" stroke=\"none\"/><rect x=\"267\" y=\"56\" width=\"11\" height=\"11\" rx=\"0\" fill=\"#1a1a1a\" stroke=\"none\"/><rect x=\"313\" y=\"56\" width=\"11\" height=\"11\" rx=\"0\" fill=\"#1a1a1a\" stroke=\"none\"/><rect x=\"359\" y=\"56\" width=\"11\" height=\"11\" rx=\"0\" fill=\"#1a1a1a\" stroke=\"none\"/><rect x=\"106\" y=\"76\" width=\"11\" height=\"11\" rx=\"0\" fill=\"#1a1a1a\" stroke=\"none\"/><rect x=\"152\" y=\"76\" width=\"11\" height=\"11\" rx=\"0\" fill=\"#1a1a1a\" stroke=\"none\"/><rect x=\"198\" y=\"76\" width=\"11\" height=\"11\" rx=\"0\" fill=\"#1a1a1a\" stroke=\"none\"/><rect x=\"244\" y=\"76\" width=\"11\" height=\"11\" rx=\"0\" fill=\"#1a1a1a\" stroke=\"none\"/><rect x=\"290\" y=\"76\" width=\"11\" height=\"11\" rx=\"0\" fill=\"#1a1a1a\" stroke=\"none\"/><rect x=\"336\" y=\"76\" width=\"11\" height=\"11\" rx=\"0\" fill=\"#1a1a1a\" stroke=\"none\"/><rect x=\"129\" y=\"96\" width=\"11\" height=\"11\" rx=\"0\" fill=\"#1a1a1a\" stroke=\"none\"/><rect x=\"175\" y=\"96\" width=\"11\" height=\"11\" rx=\"0\" fill=\"#1a1a1a\" stroke=\"none\"/><rect x=\"221\" y=\"96\" width=\"11\" height=\"11\" rx=\"0\" fill=\"#1a1a1a\" stroke=\"none\"/><rect x=\"267\" y=\"96\" width=\"11\" height=\"11\" rx=\"0\" fill=\"#1a1a1a\" stroke=\"none\"/><rect x=\"313\" y=\"96\" width=\"11\" height=\"11\" rx=\"0\" fill=\"#1a1a1a\" stroke=\"none\"/><rect x=\"359\" y=\"96\" width=\"11\" height=\"11\" rx=\"0\" fill=\"#1a1a1a\" stroke=\"none\"/><rect x=\"106\" y=\"116\" width=\"11\" height=\"11\" rx=\"0\" fill=\"#1a1a1a\" stroke=\"none\"/><rect x=\"152\" y=\"116\" width=\"11\" height=\"11\" rx=\"0\" fill=\"#1a1a1a\" stroke=\"none\"/><rect x=\"198\" y=\"116\" width=\"11\" height=\"11\" rx=\"0\" fill=\"#1a1a1a\" stroke=\"none\"/><rect x=\"244\" y=\"116\" width=\"11\" height=\"11\" rx=\"0\" fill=\"#1a1a1a\" stroke=\"none\"/><rect x=\"290\" y=\"116\" width=\"11\" height=\"11\" rx=\"0\" fill=\"#1a1a1a\" stroke=\"none\"/><rect x=\"336\" y=\"116\" width=\"11\" height=\"11\" rx=\"0\" fill=\"#1a1a1a\" stroke=\"none\"/><rect x=\"129\" y=\"136\" width=\"11\" height=\"11\" rx=\"0\" fill=\"#1a1a1a\" stroke=\"none\"/><rect x=\"175\" y=\"136\" width=\"11\" height=\"11\" rx=\"0\" fill=\"#1a1a1a\" stroke=\"none\"/><rect x=\"221\" y=\"136\" width=\"11\" height=\"11\" rx=\"0\" fill=\"#1a1a1a\" stroke=\"none\"/><rect x=\"267\" y=\"136\" width=\"11\" height=\"11\" rx=\"0\" fill=\"#1a1a1a\" stroke=\"none\"/><rect x=\"313\" y=\"136\" width=\"11\" height=\"11\" rx=\"0\" fill=\"#1a1a1a\" stroke=\"none\"/><rect x=\"359\" y=\"136\" width=\"11\" height=\"11\" rx=\"0\" fill=\"#1a1a1a\" stroke=\"none\"/><rect x=\"106\" y=\"156\" width=\"11\" height=\"11\" rx=\"0\" fill=\"#1a1a1a\" stroke=\"none\"/><rect x=\"152\" y=\"156\" width=\"11\" height=\"11\" rx=\"0\" fill=\"#1a1a1a\" stroke=\"none\"/><rect x=\"198\" y=\"156\" width=\"11\" height=\"11\" rx=\"0\" fill=\"#1a1a1a\" stroke=\"none\"/><rect x=\"244\" y=\"156\" width=\"11\" height=\"11\" rx=\"0\" fill=\"#1a1a1a\" stroke=\"none\"/><rect x=\"290\" y=\"156\" width=\"11\" height=\"11\" rx=\"0\" fill=\"#1a1a1a\" stroke=\"none\"/><rect x=\"336\" y=\"156\" width=\"11\" height=\"11\" rx=\"0\" fill=\"#1a1a1a\" stroke=\"none\"/><rect x=\"129\" y=\"176\" width=\"11\" height=\"11\" rx=\"0\" fill=\"#1a1a1a\" stroke=\"none\"/><rect x=\"175\" y=\"176\" width=\"11\" height=\"11\" rx=\"0\" fill=\"#1a1a1a\" stroke=\"none\"/><rect x=\"221\" y=\"176\" width=\"11\" height=\"11\" rx=\"0\" fill=\"#1a1a1a\" stroke=\"none\"/><rect x=\"267\" y=\"176\" width=\"11\" height=\"11\" rx=\"0\" fill=\"#1a1a1a\" stroke=\"none\"/><rect x=\"313\" y=\"176\" width=\"11\" height=\"11\" rx=\"0\" fill=\"#1a1a1a\" stroke=\"none\"/><rect x=\"359\" y=\"176\" width=\"11\" height=\"11\" rx=\"0\" fill=\"#1a1a1a\" stroke=\"none\"/><rect x=\"106\" y=\"196\" width=\"11\" height=\"11\" rx=\"0\" fill=\"#1a1a1a\" stroke=\"none\"/><rect x=\"152\" y=\"196\" width=\"11\" height=\"11\" rx=\"0\" fill=\"#1a1a1a\" stroke=\"none\"/><rect x=\"198\" y=\"196\" width=\"11\" height=\"11\" rx=\"0\" fill=\"#1a1a1a\" stroke=\"none\"/><rect x=\"244\" y=\"196\" width=\"11\" height=\"11\" rx=\"0\" fill=\"#1a1a1a\" stroke=\"none\"/><rect x=\"290\" y=\"196\" width=\"11\" height=\"11\" rx=\"0\" fill=\"#1a1a1a\" stroke=\"none\"/><rect x=\"336\" y=\"196\" width=\"11\" height=\"11\" rx=\"0\" fill=\"#1a1a1a\" stroke=\"none\"/><rect x=\"129\" y=\"216\" width=\"11\" height=\"11\" rx=\"0\" fill=\"#1a1a1a\" stroke=\"none\"/><rect x=\"175\" y=\"216\" width=\"11\" height=\"11\" rx=\"0\" fill=\"#1a1a1a\" stroke=\"none\"/><rect x=\"221\" y=\"216\" width=\"11\" height=\"11\" rx=\"0\" fill=\"#1a1a1a\" stroke=\"none\"/><rect x=\"267\" y=\"216\" width=\"11\" height=\"11\" rx=\"0\" fill=\"#1a1a1a\" stroke=\"none\"/><rect x=\"313\" y=\"216\" width=\"11\" height=\"11\" rx=\"0\" fill=\"#1a1a1a\" stroke=\"none\"/><rect x=\"359\" y=\"216\" width=\"11\" height=\"11\" rx=\"0\" fill=\"#1a1a1a\" stroke=\"none\"/>\n<path d=\"M90 19V33M390 19V33M90 26H390\" stroke=\"#ff5a1f\" stroke-width=\"2\"/><text x=\"240.0\" y=\"14\" text-anchor=\"middle\">914</text>\n<path d=\"M403 46H417M403 246H417M410 46V246\" stroke=\"#ff5a1f\" stroke-width=\"2\"/><text x=\"426\" y=\"152.0\" text-anchor=\"start\">610</text>\n<path d=\"M98 239H131\" stroke=\"#1a1a1a\" stroke-width=\"3\"/>\n<path d=\"M114 246V268\" stroke=\"#6f6f6f\" stroke-width=\"1.4\"/>\n<text x=\"90\" y=\"288\" text-anchor=\"start\">这条线正好 100 毫米</text>\n</svg>\n"
+     ],
+     "html": "<p class=\"quiet\">需要：标定海报、打印店、直尺、硬板或平的桌子、胶带</p><p>文件是软件包里“打印文件”、“标定”文件夹的 <b>标定海报</b>。请打印店用<b>哑面纸</b>，按原尺寸印，<b>914×610 mm</b>，不要缩放。</p><p>先量纸上那条线，要正好 <b>100 mm</b>。不对就重新印。</p><p>平贴在硬板或桌子上，不能有气泡和折痕。</p>"
+    },
+    {
+     "kind": "step",
+     "title": "录一段标定录像",
+     "pictures": [
+      "<img src=\"/writing/guides/pictures/metal-calibrate.webp\" width=\"1200\" height=\"900\" loading=\"lazy\" decoding=\"async\" alt=\"\">"
+     ],
+     "html": "<p class=\"quiet\">需要：装好的夹爪、海报、腰带记录仪、手机</p><p>接上腰带记录仪，在手机上点红色按钮开始录。</p><p>拿着夹爪在海报上方慢慢画大圈，指尖朝下，离海报 <b>5 到 20 cm</b>，一会儿高，一会儿低。一边移动，一边往前、后、左、右各倾斜一次，录 <b>20 到 30 秒</b>。</p><p>中间把夹爪慢慢全开、全合，做三次，不要夹东西。海报一直要在画面里。</p><p>点红色按钮停下，把录像的名字改成“标定”，加上夹爪的编号。</p>"
+    },
+    {
+     "kind": "head",
+     "html": "<h3>发给我们，装上标定文件</h3>"
+    },
+    {
+     "kind": "text",
+     "html": "<p>照腰带记录仪手册的“拷贝录像，更新程序”，在菜单里选 5，把这一段复制到电脑。<b>整个文件夹</b>一起发给我们。</p>"
+    },
+    {
+     "kind": "text",
+     "html": "<p>我们算好以后，发回一个标定文件，名字以 <b>标定-</b> 开头。把它放在桌面上，让电脑连上腰带记录仪的 <span style=\"white-space:nowrap\">Wi-Fi</span>，双击软件包里的 <b>安装到记录仪</b>：</p>"
+    },
+    {
+     "kind": "text",
+     "html": "<p>第一次用，先选 <b>7</b>，告诉它哪一边是哪种夹爪。</p>"
+    },
+    {
+     "kind": "text",
+     "html": "<p>再选 <b>8</b>。它问哪一边，左手输入 1，右手输入 2，按回车。</p>"
+    },
+    {
+     "kind": "text",
+     "html": "<p><b>把标定文件拖进那个窗口，松手，按回车。</b> 问密码，就输入 radxa，再按回车。输入的时候屏幕上什么都不显示，是正常的。</p>"
+    },
+    {
+     "kind": "text",
+     "html": "<p>看到 <b>“标定数据已经写好”</b>，就完成了，不用重启。</p>"
+    },
+    {
+     "kind": "text",
+     "html": "<p>在手柄上贴一个“左”或者“右”。这个文件只属于这一把，<b>以后一直插在同一边</b>。</p>"
+    },
+    {
+     "kind": "text",
+     "html": "<p class=\"quiet\">以后在 7 里换了夹爪的种类，标定会清空，要再选一次 8。</p>"
+    },
+    {
+     "kind": "text",
+     "html": "<p class=\"quiet\">还没有腰带记录仪，标定先放着，不影响别的步骤。</p>"
+    }
+   ]
+  },
+  {
+   "id": "use",
+   "title": "每天怎么用",
+   "blocks": [
+    {
+     "kind": "head",
+     "html": "<h3>开始以前</h3>"
+    },
+    {
+     "kind": "text",
+     "html": "<p>把插头插进集线盒，开记录仪，等手机上出现画面。看一眼：两根夹指都有读数。夹爪开到一半，十个白点都在画面里。把失手绳的带子套在手腕上。</p>"
+    },
+    {
+     "kind": "head",
+     "html": "<h3>录一段</h3>"
+    },
+    {
+     "kind": "text",
+     "html": "<p>拿稳手柄，食指和中指拉拨杆。<b>一段动作录一段</b>：拿起来，做完，放下，停。</p>"
+    },
+    {
+     "kind": "text",
+     "html": "<p><b>快速合两次</b> 就开始录：合到底、张开、再合到底，一秒里做完。再快速合两次就停。也可以点手机上的红色按钮。白点看不清的时候，只能点按钮。</p>"
+    },
+    {
+     "kind": "text",
+     "html": "<p>一段一般 10 秒到 2 分钟。录完马上看一眼：画面清楚，两根夹指都有读数。</p>"
+    },
+    {
+     "kind": "head",
+     "html": "<h3>怎么录得好</h3>"
+    },
+    {
+     "kind": "table",
+     "html": "<table data-kind=\"wrap\"><thead><tr><th scope=\"col\">要这样</th><th scope=\"col\">为什么</th></tr></thead><tbody><tr><td data-of=\"要这样\">动作放慢一点，像教别人一样</td><td data-of=\"为什么\">机械臂比手慢，太快了学不会</td></tr><tr><td data-of=\"要这样\">相机前面不要挡住，不要对着灯和窗</td><td data-of=\"为什么\">看不到白点，就不知道开合了多少</td></tr><tr><td data-of=\"要这样\">每次从同一个地方开始，东西每次换一点位置</td><td data-of=\"为什么\">机械臂要学会找东西</td></tr><tr><td data-of=\"要这样\">夹住东西以后再抬起来，不要拖</td><td data-of=\"为什么\">触觉读数才干净</td></tr><tr><td data-of=\"要这样\">做坏了，接着再做一遍</td><td data-of=\"为什么\">录完点铅笔，名字改成“不要”。也可以删掉，7 天内还找得回来</td></tr></tbody></table>"
+    },
+    {
+     "kind": "head",
+     "html": "<h3>用完以后</h3>"
+    },
+    {
+     "kind": "text",
+     "html": "<p>先停止录像，再拔线。用湿布擦软帽和手柄。线松松地绕成圈，用魔术贴扎带扎好。夹爪放着的时候，不要压着软帽。</p>"
+    }
+   ]
+  },
+  {
+   "id": "charging",
+   "title": "充电和充电宝",
+   "blocks": [
+    {
+     "kind": "text",
+     "html": "<p>记录仪自己没有电池，电都来自充电宝。充电宝是买来的成品，<b>不要拆开，不要自己换电芯。</b></p>"
+    },
+    {
+     "kind": "head",
+     "html": "<h3>怎么充电</h3>"
+    },
+    {
+     "kind": "text",
+     "html": "<p>先停止录像：点手机上的红色方块。再捏住充电宝上下两条窄边抽出来。</p>"
+    },
+    {
+     "kind": "text",
+     "html": "<p>用普通的 <span style=\"white-space:nowrap\">USB-C</span> 充电头和线，插在充电宝的 <span style=\"white-space:nowrap\">USB-C</span> 口上。充电头 18 W 或更大，大约 2 小时充满（按容量估算，没有量过）。</p>"
+    },
+    {
+     "kind": "text",
+     "html": "<p>要用的时候再推回记录仪，等大约 40 秒，集线盒的灯亮。</p>"
+    },
+    {
+     "kind": "text",
+     "html": "<p><b>记录仪没有开关：推入就开机，拔出就关机。</b> 每次用完都把充电宝拔出来。</p>"
+    },
+    {
+     "kind": "text",
+     "html": "<p><b>注意：</b><b>不要把充电线插在记录仪上充电。</b> 记录仪上没有充电口。</p>"
+    },
+    {
+     "kind": "text",
+     "html": "<p class=\"quiet\">想录一整天，多买一个同样的充电宝轮流用。尺寸必须一样，约 112×48×9.7 mm。</p>"
+    },
+    {
+     "kind": "head",
+     "html": "<h3>一次能录多久</h3>"
+    },
+    {
+     "kind": "table",
+     "html": "<table><thead><tr><th scope=\"col\">设备</th><th scope=\"col\">按计算能录</th><th scope=\"col\">说明</th></tr></thead><tbody><tr><td data-of=\"设备\">头戴记录仪</td><td data-of=\"按计算能录\">1 到 2.5 小时</td><td data-of=\"说明\">画面越复杂，用电和存储越多</td></tr><tr><td data-of=\"设备\">腰带记录仪</td><td data-of=\"按计算能录\">2 到 3 小时</td><td data-of=\"说明\">接一个手上的设备约 3 小时，接两个约 2 小时</td></tr></tbody></table>"
+    },
+    {
+     "kind": "text",
+     "html": "<p>都没有实测。第一次充满电，从头录到自动关机，把时间记下来，以后按这个时间的八成来安排。</p>"
+    },
+    {
+     "kind": "head",
+     "html": "<h3>充电宝的安全</h3>"
+    },
+    {
+     "kind": "text",
+     "html": "<p>充电宝外壳上要有清楚的 <b>3C 标志</b>。没有标志、标志看不清、或者被召回的，不能带上国内航班。充电宝只能随身带，不能托运。</p>"
+    },
+    {
+     "kind": "text",
+     "html": "<p>录像时外壳温热是正常的。烫手（超过 45 °C）就停止录像，拔出来放凉。</p>"
+    },
+    {
+     "kind": "text",
+     "html": "<p><b>鼓包、漏液、有甜味或者焦味、摔变形，马上停用。</b> 放到室外不会着火的地方，再送到电池回收点。不要扔进垃圾桶。</p>"
+    },
+    {
+     "kind": "text",
+     "html": "<p>不要放在汽车里、阳光下或者被子里充电。充电时旁边要有人。</p>"
+    },
+    {
+     "kind": "head",
+     "html": "<h3>放着不用的时候</h3>"
+    },
+    {
+     "kind": "text",
+     "html": "<p>充电宝不要留在记录仪里。</p>"
+    },
+    {
+     "kind": "text",
+     "html": "<p>超过一周不用，充到一半（约 50% 到 60%）再放，放在阴凉干燥的地方。每三个月拿出来充一次。</p>"
+    },
+    {
+     "kind": "text",
+     "html": "<p class=\"quiet\">充电宝用两三年，或者录像时间只剩新的时候的六成，就换一个新的。</p>"
+    }
+   ]
+  },
+  {
+   "id": "upkeep",
+   "title": "保养和维修",
+   "blocks": [
+    {
+     "kind": "head",
+     "html": "<h3>什么时候做什么</h3>"
+    },
+    {
+     "kind": "table",
+     "html": "<table data-kind=\"wrap\"><thead><tr><th scope=\"col\">什么时候</th><th scope=\"col\">做什么</th></tr></thead><tbody><tr><td data-of=\"什么时候\">每次用以前</td><td data-of=\"做什么\">开合五次，要顺滑。用镜头布擦镜头。十个白点都在、没有脏。软帽没有破</td></tr><tr><td data-of=\"什么时候\">每次用以后</td><td data-of=\"做什么\">用湿布擦软帽和手柄，擦干。线松松地绕成圈，不要绕在手柄上勒紧</td></tr><tr><td data-of=\"什么时候\">每周</td><td data-of=\"做什么\">看每一颗看得见的螺丝有没有松。导轨用不掉毛的布擦一下，滴一滴缝纫机油，开合十次</td></tr><tr><td data-of=\"什么时候\">每月</td><td data-of=\"做什么\">滚轮和拨杆的叉口点一点硅脂。用检查页查一遍，看两根夹指的触点都在</td></tr><tr><td data-of=\"什么时候\">换过相机、夹指或触摸板</td><td data-of=\"做什么\">重新标定相机，再照“用重物试”做一次</td></tr><tr><td data-of=\"什么时候\">摔过</td><td data-of=\"做什么\">先看手柄和两块转接板有没有裂，裂了就换。再看白点和相机盒有没有歪，然后重新标定</td></tr></tbody></table>"
+    },
+    {
+     "kind": "head",
+     "html": "<h3>会用坏的零件</h3>"
+    },
+    {
+     "kind": "text",
+     "html": "<p>次数是算出来的或者估计的，没有实测。先各备一份。</p>"
+    },
+    {
+     "kind": "table",
+     "html": "<table data-kind=\"wrap\"><thead><tr><th scope=\"col\">零件</th><th scope=\"col\">大约多久</th><th scope=\"col\">怎么看出来该换了</th><th scope=\"col\">怎么换</th></tr></thead><tbody><tr><td data-of=\"零件\">夹指线</td><td data-of=\"大约多久\">全开全合约 5,900 次，只开合一半能用得更久</td><td data-of=\"怎么看出来该换了\">一根夹指时有时无，动一下线就断</td><td data-of=\"怎么换\">新线先照第 10 步套好网管。取下软帽，拧开触摸板，剪掉旧扎带，照第 14 步换上新线，再扎好。不用焊，约 15 分钟</td></tr><tr><td data-of=\"零件\">触觉软帽</td><td data-of=\"大约多久\">看磨损</td><td data-of=\"怎么看出来该换了\">凸点磨平了，或者边上裂了</td><td data-of=\"怎么换\">拉下来，套上新的</td></tr><tr><td data-of=\"零件\">黑色导电膜</td><td data-of=\"大约多久\">看磨损</td><td data-of=\"怎么看出来该换了\">没有碰，读数也不归零</td><td data-of=\"怎么换\">取下软帽，剪一片新的换上</td></tr><tr><td data-of=\"零件\">USB 线</td><td data-of=\"大约多久\">看弯折</td><td data-of=\"怎么看出来该换了\">整个夹爪时有时无</td><td data-of=\"怎么换\">要打开相机盒和手柄，重新焊 4 根线。照第 8 步、第 11 步和第 18 步以后重做</td></tr><tr><td data-of=\"零件\">白点</td><td data-of=\"大约多久\">掉了才换</td><td data-of=\"怎么看出来该换了\">画面里少一个点</td><td data-of=\"怎么换\">清孔，滴胶，插一段新的白色耗材</td></tr></tbody></table>"
+    },
+    {
+     "kind": "text",
+     "html": "<p><b>夹指线可能坏得早得多。</b> 线里的铜丝如果和外皮粘在一起，只有上面次数的十分之一。所以手边一直留两根，都先套好网管。</p>"
+    },
+    {
+     "kind": "text",
+     "html": "<p class=\"quiet\">夹指线一根约 ¥1.2，买的时候已经多买了几根。先在相机盒那头拔下来、插上再试，松了也是这样。</p>"
+    },
+    {
+     "kind": "head",
+     "html": "<h3>不要这样做</h3>"
+    },
+    {
+     "kind": "text",
+     "html": "<p>不要拿着线提夹爪，不要让夹爪从桌上掉下来。按计算，从手上掉到硬地面，手柄可能会裂。</p>"
+    },
+    {
+     "kind": "text",
+     "html": "<p>不要泡水，不要用酒精或洗板水擦塑料件。相机盒里有电路，弄湿了马上拔掉线，打开晾两天。</p>"
+    },
+    {
+     "kind": "text",
+     "html": "<p>不要用来夹很烫（超过 50 °C）、很尖或者会流液体的东西。</p>"
+    },
+    {
+     "kind": "head",
+     "html": "<h3>放着不用，寄出去</h3>"
+    },
+    {
+     "kind": "text",
+     "html": "<p>放着不用：夹爪张开一点，不要压着软帽，放在干燥的地方。</p>"
+    },
+    {
+     "kind": "text",
+     "html": "<p>寄出去：两根夹指中间垫软布，相机盒外面包泡沫，线绕成松松的圈。</p>"
+    },
+    {
+     "kind": "text",
+     "html": "<p>触摸板里的程序不用自己更新。要更新的时候，我们会说。</p>"
+    }
+   ]
+  },
+  {
+   "id": "faults",
+   "title": "常见问题",
+   "blocks": [
+    {
+     "kind": "text",
+     "html": "<p>先试中间一栏。还不行，再看右边一栏。每次动手以前先拔线。</p>"
+    },
+    {
+     "kind": "table",
+     "html": "<table data-kind=\"wrap\"><thead><tr><th scope=\"col\">看到什么</th><th scope=\"col\">先试</th><th scope=\"col\">还不行</th></tr></thead><tbody><tr><td data-of=\"看到什么\">插上以后什么都没有</td><td data-of=\"先试\">换一个 USB 口，直接插电脑，不经过别的集线器</td><td data-of=\"还不行\">看电压电流表。0 A：5V 或 GND 那根线没焊好。有电流、电脑没反应：USB_IN 的 D+ 和 D− 接反了</td></tr><tr><td data-of=\"看到什么\">电流超过 0.6 A，或者有东西烫手</td><td data-of=\"先试\"><b>马上拔线</b></td><td data-of=\"还不行\">照“通电以前，先量短路”，一个口一个口地量</td></tr><tr><td data-of=\"看到什么\">有夹指，没有相机</td><td data-of=\"先试\">取下相机后盖，把相机上的小插头推到底</td><td data-of=\"还不行\">量 USB1 的四个焊点。D+ 和 D− 接反也是这样</td></tr><tr><td data-of=\"看到什么\">有相机，少一根夹指</td><td data-of=\"先试\">把两根夹指线在相机盒那头对调</td><td data-of=\"还不行\">毛病跟着夹指走：先换夹指线，还不行就换触摸板。毛病留在那个口：看盒里的半根线和小转接板</td></tr><tr><td data-of=\"看到什么\">一根夹指只有一半的点</td><td data-of=\"先试\">拔下来等 10 秒再插</td><td data-of=\"还不行\">有一个芯片没有程序。先拆下软帽和触摸板，再照“写程序”写一次</td></tr><tr><td data-of=\"看到什么\">有一行或一列不亮</td><td data-of=\"先试\">用力再按一次，软帽重新套好</td><td data-of=\"还不行\">取下软帽，看导电膜有没有铺平。还不行，换一块触摸板，把屏幕上的话发给我们</td></tr><tr><td data-of=\"看到什么\">没有碰，也有读数</td><td data-of=\"先试\">拔线再插。软帽拉下来重新套</td><td data-of=\"还不行\">取下软帽和膜，用酒精棉片把金色的触点擦干净，晾干。膜压出了印子，就换一片</td></tr><tr><td data-of=\"看到什么\">动一下夹爪，夹指就断</td><td data-of=\"先试\">把插头再推到底</td><td data-of=\"还不行\">夹指线里面断了，换一根新的，不用焊</td></tr><tr><td data-of=\"看到什么\">夹指 A 和 B 反了</td><td data-of=\"先试\">两根夹指线在相机盒那头对调</td><td data-of=\"还不行\"></td></tr><tr><td data-of=\"看到什么\">左手和右手反了</td><td data-of=\"先试\">两把夹爪的插头在集线盒上对调。先提起线和扎带，再拔</td><td data-of=\"还不行\"></td></tr><tr><td data-of=\"看到什么\">画面模糊</td><td data-of=\"先试\">用镜头布擦镜头</td><td data-of=\"还不行\">松开镜头座的小螺丝，慢慢转镜头，对着 30 cm 远的字转到最清楚，再拧紧，然后重新标定</td></tr><tr><td data-of=\"看到什么\">画面上下颠倒</td><td data-of=\"先试\">相机装反了。取下后盖，拧下四颗 M2×6，把相机转半圈再装</td><td data-of=\"还不行\">插座要在夹指 B 的一边</td></tr><tr><td data-of=\"看到什么\">开口读数不对，或者没有</td><td data-of=\"先试\">看十个白点是不是都在、干净、没有反光</td><td data-of=\"还不行\">重新标定相机</td></tr><tr><td data-of=\"看到什么\">快速合两次，没有开始录</td><td data-of=\"先试\">要在一秒里做完：合到底，张开，再合到底</td><td data-of=\"还不行\">点手机上的红色按钮。白点看不清也会这样</td></tr><tr><td data-of=\"看到什么\">开合不顺，有响声</td><td data-of=\"先试\">导轨擦干净，滴一滴油。滚轮点硅脂</td><td data-of=\"还不行\">导轨和连杆的螺丝拧得太紧，松四分之一圈</td></tr><tr><td data-of=\"看到什么\">夹爪合不拢</td><td data-of=\"先试\">看有没有线或软帽的边夹在中间</td><td data-of=\"还不行\">曲柄装偏了，重新装曲柄</td></tr><tr><td data-of=\"看到什么\">拉拨杆，夹爪反而张开</td><td data-of=\"先试\">两个连杆在曲柄上接反了</td><td data-of=\"还不行\">拧下曲柄上的两颗 M3×8，互换再装</td></tr><tr><td data-of=\"看到什么\">拨杆很紧，或者卡住</td><td data-of=\"先试\">看手柄两半中间有没有压到线</td><td data-of=\"还不行\">拆开手柄，把线重新压进槽里</td></tr><tr><td data-of=\"看到什么\">打印件裂了</td><td data-of=\"先试\">停下，不要用胶水粘</td><td data-of=\"还不行\">只补打这一件，文件在“以后补打”文件夹里</td></tr></tbody></table>"
+    },
+    {
+     "kind": "text",
+     "html": "<p class=\"quiet\">还是不行，就把检查页存下来的结果和一张照片发给我们。</p>"
+    }
+   ]
+  },
+  {
+   "id": "robot",
+   "title": "装到机械臂上",
+   "blocks": [
+    {
+     "kind": "text",
+     "html": "<p>机械臂用的，和手里这一把是<b>同样的夹指、同样的触摸板、同样的相机盒</b>。这样，两边看到的和摸到的才对得上。</p>"
+    },
+    {
+     "kind": "text",
+     "html": "<p><b>注意：</b><b>先请一个人托住机械臂，再关机、断电。</b> 它没有刹车，一断电就会掉下来。手不要放在夹爪中间。</p>"
+    },
+    {
+     "kind": "text",
+     "html": "<p class=\"open\"><b>这一步没有在真的 Metal 上试过。</b> 孔位只和原厂图纸对过，原厂的螺丝和连杆可能和图里不一样。</p>"
+    },
+    {
+     "kind": "text",
+     "html": "<p>先在桌上做好两样，方法和前面完全一样：</p>"
+    },
+    {
+     "kind": "text",
+     "html": "<p>第一，两根夹指，装好白点、触摸板、导电膜和软帽，测好。</p>"
+    },
+    {
+     "kind": "text",
+     "html": "<p>第二，集线小板，焊好相机线、两条盒内线和 USB 线，在电脑上试好。USB 线不用穿尾塞。</p>"
+    },
+    {
+     "kind": "head",
+     "html": "<h3>要准备的零件</h3>"
+    },
+    {
+     "kind": "table",
+     "html": "<table data-kind=\"list\"><thead><tr><th scope=\"col\">名称</th><th scope=\"col\">规格</th><th scope=\"col\">数量</th><th scope=\"col\">去哪里买</th></tr></thead><tbody><tr><td data-of=\"名称\">Metal 触觉夹指（11 号）</td><td data-of=\"规格\">3D 打印</td><td data-of=\"数量\">2 个</td><td data-of=\"去哪里买\">打印店做</td></tr><tr><td data-of=\"名称\">Metal 相机盒（24 号）</td><td data-of=\"规格\">3D 打印</td><td data-of=\"数量\">1 个</td><td data-of=\"去哪里买\">打印店做</td></tr><tr><td data-of=\"名称\">相机后盖（25 号）</td><td data-of=\"规格\">3D 打印</td><td data-of=\"数量\">1 个</td><td data-of=\"去哪里买\">打印店做</td></tr><tr><td data-of=\"名称\">触觉软帽（26 号）</td><td data-of=\"规格\">3D 打印</td><td data-of=\"数量\">2 个</td><td data-of=\"去哪里买\">打印店做</td></tr><tr><td data-of=\"名称\"><a href=\"https://pcb.jlc.com/newOrder/#/pcb/pcbPlaceOrder\" target=\"_blank\" rel=\"noreferrer\">手指触摸板，元件由工厂焊好</a></td><td data-of=\"规格\">来图加工，21.4×68.6×0.8 mm，4 层，每块 14 个元件。文件和下单步骤见手册最后一章“订触摸板”</td><td data-of=\"数量\">2 块</td><td data-of=\"去哪里买\">深圳嘉立创科技集团股份有限公司（嘉立创）</td></tr><tr><td data-of=\"名称\"><a href=\"https://detail.tmall.com/item.htm?id=1065739580644\" target=\"_blank\" rel=\"noreferrer\">USB 鱼眼相机</a></td><td data-of=\"规格\">DECXIN-2633V2，彩色，全局快门，1280×960，120 帧/秒，178°，板子 38×38 mm，孔距 34×34 mm</td><td data-of=\"数量\">1 个</td><td data-of=\"去哪里买\">DECXIN旗舰店</td></tr><tr><td data-of=\"名称\"><a href=\"https://detail.1688.com/offer/744097406276.html\" target=\"_blank\" rel=\"noreferrer\">USB 集线小板，一拖四，焊接用</a></td><td data-of=\"规格\">芯片 FE1.1s，29.5×18.9×1.6 mm，只有焊孔，没有插座。背面印着 USB_IN、USB1 到 USB4</td><td data-of=\"数量\">1 块</td><td data-of=\"去哪里买\">深圳市彬雄电子有限公司</td></tr><tr><td data-of=\"名称\"><a href=\"https://detail.1688.com/offer/749174497936.html\" target=\"_blank\" rel=\"noreferrer\">小转接板，两头 SH1.0 插座</a></td><td data-of=\"规格\">22.8×8 mm，两头各一个 SH1.0 四针插座，中间四个 2.54 mm 孔（不用）</td><td data-of=\"数量\">2 块</td><td data-of=\"去哪里买\">深圳市科麦科技有限公司</td></tr><tr><td data-of=\"名称\"><a href=\"https://detail.1688.com/offer/899934337915.html\" target=\"_blank\" rel=\"noreferrer\">夹指线 SH1.0，两头插头</a></td><td data-of=\"规格\">QT转QT，4 芯，28 AWG，150 mm，1 脚对 1 脚</td><td data-of=\"数量\">2 根</td><td data-of=\"去哪里买\">深圳市盛嘉业电子有限公司</td></tr><tr><td data-of=\"名称\"><a href=\"https://detail.1688.com/offer/899934337915.html\" target=\"_blank\" rel=\"noreferrer\">盒内线 SH1.0，两头插头</a></td><td data-of=\"规格\">QT转QT，4 芯，28 AWG，100 mm。一根从中间剪开，做两条盒内线。另一根做下载线</td><td data-of=\"数量\">1 根，从中间剪开</td><td data-of=\"去哪里买\">深圳市盛嘉业电子有限公司</td></tr><tr><td data-of=\"名称\"><a href=\"https://detail.1688.com/offer/713627941309.html\" target=\"_blank\" rel=\"noreferrer\">USB 2.0 延长线</a></td><td data-of=\"规格\"><span style=\"white-space:nowrap\">USB-A</span> 公对母，四芯，1.5 m。剪掉母头用</td><td data-of=\"数量\">1 根</td><td data-of=\"去哪里买\">深圳市榕智兴电子有限公司</td></tr><tr><td data-of=\"名称\"><a href=\"https://detail.1688.com/offer/550692993088.html\" target=\"_blank\" rel=\"noreferrer\">蛇皮编织网管</a></td><td data-of=\"规格\">PET，黑色，直径 3 mm</td><td data-of=\"数量\">14 cm</td><td data-of=\"去哪里买\">玉林市迅发电子科技有限公司</td></tr><tr><td data-of=\"名称\"><a href=\"https://detail.1688.com/offer/899423710131.html\" target=\"_blank\" rel=\"noreferrer\">尼龙扎带</a></td><td data-of=\"规格\">2.5×100 mm，黑色，100 条左右一包</td><td data-of=\"数量\">4 条</td><td data-of=\"去哪里买\">义乌市物昇日用品厂</td></tr><tr><td data-of=\"名称\"><a href=\"https://detail.1688.com/offer/905195465209.html\" target=\"_blank\" rel=\"noreferrer\">魔术贴扎带</a></td><td data-of=\"规格\">12×150 mm，黑色</td><td data-of=\"数量\">约 6 条</td><td data-of=\"去哪里买\">深圳市三扣魔术贴有限公司</td></tr><tr><td data-of=\"名称\"><a href=\"https://detail.1688.com/offer/736238009835.html\" target=\"_blank\" rel=\"noreferrer\">黑色导电膜</a></td><td data-of=\"规格\">景研黑色导电袋 1 号，200×310 mm，剪开用</td><td data-of=\"数量\">2 小片，20×34 mm</td><td data-of=\"去哪里买\">深圳市景研包装制品有限公司</td></tr><tr><td data-of=\"名称\">白色塑料丝</td><td data-of=\"规格\">3D 打印用的耗材，1.75 mm 粗，PLA 或 PETG，白色，不透明</td><td data-of=\"数量\">10 cm</td><td data-of=\"去哪里买\">请打印店随打印件附 1 米</td></tr><tr><td data-of=\"名称\"><a href=\"https://detail.tmall.com/item.htm?id=896513193943\" target=\"_blank\" rel=\"noreferrer\">内六角螺丝 M2×6</a></td><td data-of=\"规格\">圆柱头，12.9 级</td><td data-of=\"数量\">5 颗</td><td data-of=\"去哪里买\">以瑟官方旗舰店</td></tr><tr><td data-of=\"名称\"><a href=\"https://detail.tmall.com/item.htm?id=693377485791\" target=\"_blank\" rel=\"noreferrer\">沉头内六角螺丝 M3×8</a></td><td data-of=\"规格\">12.9 级</td><td data-of=\"数量\">4 颗</td><td data-of=\"去哪里买\">固万基官方旗舰店</td></tr><tr><td data-of=\"名称\">热缩管</td><td data-of=\"规格\">6 mm，3 倍收缩</td><td data-of=\"数量\">2 段，每段 10 mm</td><td data-of=\"去哪里买\">淘宝搜“3倍热缩管 6mm”</td></tr></tbody></table>"
+    },
+    {
+     "kind": "step",
+     "title": "换夹指",
+     "pictures": [
+      "<img src=\"/writing/guides/pictures/metal-robot-fingers.webp\" width=\"1200\" height=\"900\" loading=\"lazy\" decoding=\"async\" alt=\"\">"
+     ],
+     "html": "<p class=\"quiet\">需要：2 根装好的夹指（11 号），原厂夹指的螺丝，2 条扎带</p><p>拧下原厂夹指的螺丝，每根四颗。换上新夹指，螺丝用原来的。</p><p>白点朝相机一侧。四根线从前面那颗螺丝的头上绕过去，扎在小盒里，和手持的一样。</p>"
+    },
+    {
+     "kind": "step",
+     "title": "装相机盒",
+     "pictures": [
+      "<img src=\"/writing/guides/pictures/metal-robot-bracket.webp\" width=\"1200\" height=\"900\" loading=\"lazy\" decoding=\"async\" alt=\"\">"
+     ],
+     "html": "<p class=\"quiet\">需要：相机盒（24 号）、相机后盖（25 号）、同型号的相机，2 颗 M3×8 沉头螺丝、5 颗 M2×6 螺丝、加长的 2 mm 内六角扳手</p><p>相机盒上面的一条边搭在原厂横梁的相机座上，拧两颗 <b>M3×8 沉头</b>螺丝，拧法和手持的一样。</p>"
+    },
+    {
+     "kind": "head",
+     "html": "<h3>接线，再试一次</h3>"
+    },
+    {
+     "kind": "text",
+     "html": "<p>集线小板、相机、后盖、夹指线，装法和手持的一样。<b>夹指 A 在右边，夹指 B 在左边</b>，从手腕往指尖看，相机在上面。</p>"
+    },
+    {
+     "kind": "text",
+     "html": "<p>USB 线沿着机械臂走，每隔 15 cm 用魔术贴小带子绑一次。每个关节留一个弯，慢慢转到两头，线都不能绷紧。</p>"
+    },
+    {
+     "kind": "text",
+     "html": "<p>大插头插到控制机械臂的那台电脑上。先不要动机械臂，打开检查页，把两片触摸板和相机都查一遍。</p>"
+    },
+    {
+     "kind": "text",
+     "html": "<p>再让机械臂<b>慢慢地</b>空着开合十次，手放在急停旁边。</p>"
+    },
+    {
+     "kind": "text",
+     "html": "<p>相机也要标定一次，做法和手持的一样，只是把海报拿到相机前面慢慢转。录的时候，大插头临时插到腰带记录仪上，录完再插回电脑。标定文件不能和手持的混用。</p>"
+    },
+    {
+     "kind": "text",
+     "html": "<p class=\"quiet\">机械臂自己的控制程序不在这本手册里。</p>"
+    }
+   ]
+  },
+  {
+   "id": "spec",
+   "title": "规格",
+   "blocks": [
+    {
+     "kind": "table",
+     "html": "<table data-kind=\"wrap\"><thead><tr><th scope=\"col\">项目</th><th scope=\"col\">数值</th><th scope=\"col\">怎么来的</th></tr></thead><tbody><tr><td data-of=\"项目\">用途</td><td data-of=\"数值\">拿在手里做动作，录下来教机械臂</td><td data-of=\"怎么来的\"></td></tr><tr><td data-of=\"项目\">爪头</td><td data-of=\"数值\">照 Metal 原厂夹爪做，机械臂上换同样的夹指</td><td data-of=\"怎么来的\">厂家模型</td></tr><tr><td data-of=\"项目\">开口</td><td data-of=\"数值\">0 到 100 mm</td><td data-of=\"怎么来的\">图纸</td></tr><tr><td data-of=\"项目\">重量</td><td data-of=\"数值\">约 560 g，不含线</td><td data-of=\"怎么来的\">计算</td></tr><tr><td data-of=\"项目\">相机</td><td data-of=\"数值\">DECXIN-2633V2，1280×960，彩色，全局快门，鱼眼 178°</td><td data-of=\"怎么来的\">厂家</td></tr><tr><td data-of=\"项目\">录像速度</td><td data-of=\"数值\">30 帧/秒</td><td data-of=\"怎么来的\">程序</td></tr><tr><td data-of=\"项目\">触觉</td><td data-of=\"数值\">每根夹指 512 个点，按压和侧向都能测</td><td data-of=\"怎么来的\">图纸</td></tr><tr><td data-of=\"项目\">触觉速度</td><td data-of=\"数值\">每秒 200 次</td><td data-of=\"怎么来的\">在电脑里模拟过</td></tr><tr><td data-of=\"项目\">开合和位置</td><td data-of=\"数值\">相机看每根夹指上的 5 个白点算出来，误差目标 1 mm</td><td data-of=\"怎么来的\">计算</td></tr><tr><td data-of=\"项目\">供电</td><td data-of=\"数值\">USB 5 V，约 0.45 A，不超过 0.6 A</td><td data-of=\"怎么来的\">计算</td></tr><tr><td data-of=\"项目\">线</td><td data-of=\"数值\">一根，<span style=\"white-space:nowrap\">USB-A</span>，1.5 m</td><td data-of=\"怎么来的\"></td></tr><tr><td data-of=\"项目\">夹持力</td><td data-of=\"数值\">手上捏多紧就是多紧。夹指尖最多 40 N，约等于压 4 kg</td><td data-of=\"怎么来的\">计算</td></tr><tr><td data-of=\"项目\">使用温度</td><td data-of=\"数值\">0 到 40 °C，夹的东西不超过 50 °C</td><td data-of=\"怎么来的\">按 PETG 取</td></tr><tr><td data-of=\"项目\">防水</td><td data-of=\"数值\">不防水</td><td data-of=\"怎么来的\"></td></tr><tr><td data-of=\"项目\">材料</td><td data-of=\"数值\">PETG，软帽 TPU 95A</td><td data-of=\"怎么来的\"></td></tr><tr><td data-of=\"项目\">摔落</td><td data-of=\"数值\">从手上掉到硬地面，手柄可能会裂</td><td data-of=\"怎么来的\">计算</td></tr></tbody></table>"
+    },
+    {
+     "kind": "text",
+     "html": "<p class=\"quiet\">写着“计算”的数都没有实测。做好第一把以后，把实测值写进验收记录表。</p>"
+    }
+   ]
+  },
+  {
+   "id": "record",
+   "title": "验收记录表",
+   "blocks": [
+    {
+     "kind": "text",
+     "html": "<p>每把夹爪打印一张，做完一项写一项。有一项不合格，就先不要用。没有腰带记录仪，标定的两行先空着，不算不合格。</p>"
+    },
+    {
+     "kind": "table",
+     "html": "<table data-kind=\"record\"><thead><tr><th scope=\"col\">测什么</th><th scope=\"col\">合格</th></tr></thead><tbody><tr><td data-of=\"测什么\">设备编号和前端</td><td data-of=\"合格\">写在手柄上，比如 P1</td></tr><tr><td data-of=\"测什么\">四根线对 GND 没有短路</td><td data-of=\"合格\">不会一直响</td></tr><tr><td data-of=\"测什么\">第一次通电</td><td data-of=\"合格\">4.75 到 5.25 V，不超过 0.6 A</td></tr><tr><td data-of=\"测什么\">相机</td><td data-of=\"合格\">画面清楚。开到一半，十个白点都看得到</td></tr><tr><td data-of=\"测什么\">夹指 A、B</td><td data-of=\"合格\">每根 512 个点都有反应，A、B 没有接反</td></tr><tr><td data-of=\"测什么\">没有碰的时候</td><td data-of=\"合格\">读数回到零附近</td></tr><tr><td data-of=\"测什么\">开合 20 次</td><td data-of=\"合格\">顺滑，没有响声，触点不断线</td></tr><tr><td data-of=\"测什么\">标定以后开到 20、50、80 mm，用尺子量</td><td data-of=\"合格\">手机 App 里的毫米数，差不超过 1 mm</td></tr><tr><td data-of=\"测什么\">夹住一瓶 500 毫升水，再夹两瓶</td><td data-of=\"合格\">写下两次读数</td></tr><tr><td data-of=\"测什么\">装尾塞的时候，用力拉 USB 线</td><td data-of=\"合格\">纸胶带不动</td></tr><tr><td data-of=\"测什么\">连续开 1 小时</td><td data-of=\"合格\">不断线，相机盒温温的，不烫手</td></tr><tr><td data-of=\"测什么\">相机标定文件</td><td data-of=\"合格\">存在哪里</td></tr><tr><td data-of=\"测什么\">重量</td><td data-of=\"合格\">约 560 g</td></tr></tbody></table>"
+    }
+   ]
+  },
+  {
+   "id": "order-boards",
+   "title": "订触摸板",
+   "blocks": [
+    {
+     "kind": "text",
+     "html": "<p><b>这一章给下单的人看。板子已经在手上，就跳过。</b></p>"
+    },
+    {
+     "kind": "text",
+     "html": "<p>工厂做板，也把元件焊好，你不用焊。一次做 5 大张，工厂叫“5 拼”，每张 4 小块。只焊其中 3 张，得到 <b>12 块焊好的</b>，另有 8 块光板。一把夹爪用 2 块，一台机械臂也用 2 块。</p>"
+    },
+    {
+     "kind": "text",
+     "html": "<p>约 ¥550：板子约 ¥160，焊接约 ¥390。这是照公开的价格算的，<b>以网页显示的为准</b>。</p>"
+    },
+    {
+     "kind": "text",
+     "html": "<p class=\"open\"><b>导电膜先试过，合格了。</b> 不合格就先换膜，板子先不要做。</p>"
+    },
+    {
+     "kind": "text",
+     "html": "<p class=\"open\"><b>文件是 12 月 27 日的。</b> 更早的文件，插座画反了，插上线会烧坏芯片。</p>"
+    },
+    {
+     "kind": "head",
+     "html": "<h3>三个文件</h3>"
+    },
+    {
+     "kind": "text",
+     "html": "<p>在“电路板文件”压缩包的“夹爪触摸板”文件夹里。</p>"
+    },
+    {
+     "kind": "table",
+     "html": "<table><thead><tr><th scope=\"col\">文件</th><th scope=\"col\">用在哪里</th><th scope=\"col\">校验码开头</th></tr></thead><tbody><tr><td data-of=\"文件\">finger-panel-gerbers.zip</td><td data-of=\"用在哪里\">做板子。<b>不要解压，整个上传</b></td><td data-of=\"校验码开头\">c1e9c2dbb626</td></tr><tr><td data-of=\"文件\">finger-bom.csv</td><td data-of=\"用在哪里\">焊接：元件清单</td><td data-of=\"校验码开头\">b5dfbb4cf27b</td></tr><tr><td data-of=\"文件\">finger-cpl.csv</td><td data-of=\"用在哪里\">焊接：每个元件的位置</td><td data-of=\"校验码开头\">0ade04ec5f02</td></tr></tbody></table>"
+    },
+    {
+     "kind": "text",
+     "html": "<p class=\"quiet\">核对校验码：Mac 在终端里输入 shasum -a 256 和文件名。Windows 在命令窗口里输入 certutil -hashfile 文件名 SHA256。</p>"
+    },
+    {
+     "kind": "text",
+     "html": "<p class=\"quiet\">不会用命令窗口，就跳过这一步。文件是从“电路板文件-2026-12-27.zip”里拿的，就是对的。上传以后看网页的模拟图：每块小板上都印着 <b>TOUCH BOARD V2</b>。没有 V2，就是旧文件，停下。</p>"
+    },
+    {
+     "kind": "head",
+     "html": "<h3>做板子的选项</h3>"
+    },
+    {
+     "kind": "text",
+     "html": "<p>打开<a href=\"https://pcb.jlc.com/newOrder/#/pcb/pcbPlaceOrder\" target=\"_blank\" rel=\"noreferrer\">嘉立创 PCB 下单页</a>，登录，上传 <b>finger-panel-gerbers.zip</b>。表里没有写的，都不用改。</p>"
+    },
+    {
+     "kind": "table",
+     "html": "<table><thead><tr><th scope=\"col\">选项</th><th scope=\"col\">这样选</th></tr></thead><tbody><tr><td data-of=\"选项\">板材类别，层数</td><td data-of=\"这样选\"><b>FR-4，4 层</b></td></tr><tr><td data-of=\"选项\">板子尺寸</td><td data-of=\"这样选\">自己认出来，约 <b>9.16×8.66 cm</b>。不对就停下来</td></tr><tr><td data-of=\"选项\">板子数量</td><td data-of=\"这样选\"><b>5</b></td></tr><tr><td data-of=\"选项\">确认生产稿</td><td data-of=\"这样选\"><b>需要</b>。弹窗里选手动确认，确认 2 次</td></tr><tr><td data-of=\"选项\">拼板款数，出货方式</td><td data-of=\"这样选\"><b>1</b>，按上传的文件整片出货。不要让工厂再拼板</td></tr><tr><td data-of=\"选项\">板子厚度</td><td data-of=\"这样选\"><b>0.8 mm</b>。默认是 1.6，一定要改</td></tr><tr><td data-of=\"选项\">层压顺序</td><td data-of=\"这样选\">从上到下：GTL，G1，G2，GBL</td></tr><tr><td data-of=\"选项\">阻焊，字符</td><td data-of=\"这样选\">绿色，白色</td></tr><tr><td data-of=\"选项\">阻焊覆盖</td><td data-of=\"这样选\"><b>过孔盖油</b>。默认是过孔塞油，要改</td></tr><tr><td data-of=\"选项\">最小孔径</td><td data-of=\"这样选\"><b>0.25 mm</b> 那一档，外径 0.45</td></tr><tr><td data-of=\"选项\">焊盘喷镀</td><td data-of=\"这样选\"><b>沉金，1u\"</b></td></tr><tr><td data-of=\"选项\">铜厚</td><td data-of=\"这样选\">外层 1 盎司，内层 0.5 盎司</td></tr><tr><td data-of=\"选项\">品质赔付服务</td><td data-of=\"这样选\">按标准合同常规处理</td></tr><tr><td data-of=\"选项\">板上加标志</td><td data-of=\"这样选\">加嘉立创客编，<b>指定位置添加</b></td></tr><tr><td data-of=\"选项\">是否开钢网</td><td data-of=\"这样选\">不需要</td></tr><tr><td data-of=\"选项\">是否 SMT 贴片</td><td data-of=\"这样选\"><b>需要</b></td></tr></tbody></table>"
+    },
+    {
+     "kind": "text",
+     "html": "<p>弹窗问要不要加工艺边、定位孔或 MARK 点，选<b>不同意添加</b>。</p>"
+    },
+    {
+     "kind": "text",
+     "html": "<p class=\"quiet\">网页上的写法可能有一点不同，意思对就行。拿不准，先问网页上的客服，再付款。</p>"
+    },
+    {
+     "kind": "head",
+     "html": "<h3>板子的备注</h3>"
+    },
+    {
+     "kind": "text",
+     "html": "<p><b>第 2 条最重要。</b> 小孔就是触点，被油墨盖住，这块板就摸不到东西了。</p>"
+    },
+    {
+     "kind": "table",
+     "html": "<table data-kind=\"wrap\"><thead><tr><th scope=\"col\">照抄这七行</th></tr></thead><tbody><tr><td data-of=\"照抄这七行\">1、文件已拼好：一拼 4 块小板，91.6×86.6 mm，按 1 款做，整拼出货。不要再拼板，不要拆板，不要另加工艺边、MARK 点和定位孔。</td></tr><tr><td data-of=\"照抄这七行\">2、顶层每块小板有一个大开窗，是触摸区。窗内的焊盘和过孔全部开窗并沉金，不要盖油，不要塞油，不要塞孔。窗外的过孔盖油。</td></tr><tr><td data-of=\"照抄这七行\">3、顶层大开窗是设计需要，接受轻微外观问题。</td></tr><tr><td data-of=\"照抄这七行\">4、4 个 2.0 mm 孔和 4 个 3.2 mm 孔是非金属化孔。邮票孔按文件做，连接桥全部保留。</td></tr><tr><td data-of=\"照抄这七行\">5、板厚 0.8 mm。层压顺序：GTL、G1、G2、GBL。</td></tr><tr><td data-of=\"照抄这七行\">6、客编印在工艺边的 JLCJLCJLCJLC 处，不要印在小板上。</td></tr><tr><td data-of=\"照抄这七行\">7、说明图见压缩包内的 note.png。</td></tr></tbody></table>"
+    },
+    {
+     "kind": "head",
+     "html": "<h3>焊接的选项</h3>"
+    },
+    {
+     "kind": "table",
+     "html": "<table><thead><tr><th scope=\"col\">选项</th><th scope=\"col\">这样选</th></tr></thead><tbody><tr><td data-of=\"选项\">贴片类型</td><td data-of=\"这样选\"><b>标准型</b></td></tr><tr><td data-of=\"选项\">贴哪一面</td><td data-of=\"这样选\"><b>只贴底层</b></td></tr><tr><td data-of=\"选项\">贴几片</td><td data-of=\"这样选\"><b>3</b></td></tr><tr><td data-of=\"选项\">BOM 文件</td><td data-of=\"这样选\"><b>finger-bom.csv</b></td></tr><tr><td data-of=\"选项\">坐标文件</td><td data-of=\"这样选\"><b>finger-cpl.csv</b></td></tr><tr><td data-of=\"选项\">坐标文件生产方式</td><td data-of=\"这样选\"><b>拼板</b></td></tr><tr><td data-of=\"选项\">分板</td><td data-of=\"这样选\">不需要，自己剪开</td></tr></tbody></table>"
+    },
+    {
+     "kind": "table",
+     "html": "<table data-kind=\"wrap\"><thead><tr><th scope=\"col\">焊接的备注，照抄这六行</th></tr></thead><tbody><tr><td data-of=\"焊接的备注，照抄这六行\">1、只贴底层。顶层的金面是触摸区，没有元件：不要沾锡，不要贴胶纸，不要刮花，放治具时不要压伤。</td></tr><tr><td data-of=\"焊接的备注，照抄这六行\">2、板厚 0.8 mm，是薄板，需要时请用治具托住。工艺边、MARK 点、定位孔文件里都有，不用再加。</td></tr><tr><td data-of=\"焊接的备注，照抄这六行\">3、U1、U2：芯片第 1 脚（圆点）对准板上的白色圆点。</td></tr><tr><td data-of=\"焊接的备注，照抄这六行\">4、J1：插座开口朝板边。4 个触点和 2 个固定脚都要焊好。</td></tr><tr><td data-of=\"焊接的备注，照抄这六行\">5、T2 的 4 个长焊盘是测试点，不贴元件，不上锡。</td></tr><tr><td data-of=\"焊接的备注，照抄这六行\">6、坐标是整拼的坐标，位号后面的 _1 到 _4 是第几块小板。方向有疑问请先联系我，不要自己改。</td></tr></tbody></table>"
+    },
+    {
+     "kind": "head",
+     "html": "<h3>核对七种元件</h3>"
+    },
+    {
+     "kind": "text",
+     "html": "<p>网页会给每一行配好元件。<b>一行一行对，编号要完全一样。</b> 没有配上，就用编号去搜。</p>"
+    },
+    {
+     "kind": "table",
+     "html": "<table><thead><tr><th scope=\"col\">元件</th><th scope=\"col\">编号</th><th scope=\"col\">一张大板</th><th scope=\"col\">三张</th></tr></thead><tbody><tr><td data-of=\"元件\">芯片 CH32X035C8T6</td><td data-of=\"编号\"><b>C29779902</b></td><td data-of=\"一张大板\">8</td><td data-of=\"三张\">24</td></tr><tr><td data-of=\"元件\">排阻 4×2.2 kΩ</td><td data-of=\"编号\"><b>C12001</b></td><td data-of=\"一张大板\">16</td><td data-of=\"三张\">48</td></tr><tr><td data-of=\"元件\">电容 100 nF</td><td data-of=\"编号\"><b>C14663</b></td><td data-of=\"一张大板\">8</td><td data-of=\"三张\">24</td></tr><tr><td data-of=\"元件\">电容 4.7 µF</td><td data-of=\"编号\"><b>C19666</b></td><td data-of=\"一张大板\">8</td><td data-of=\"三张\">24</td></tr><tr><td data-of=\"元件\">电阻 100 kΩ</td><td data-of=\"编号\"><b>C25803</b></td><td data-of=\"一张大板\">8</td><td data-of=\"三张\">24</td></tr><tr><td data-of=\"元件\">自恢复保险丝 0.2 A</td><td data-of=\"编号\"><b>C135321</b></td><td data-of=\"一张大板\">4</td><td data-of=\"三张\">12</td></tr><tr><td data-of=\"元件\">插座 SH1.0 四针</td><td data-of=\"编号\"><b>C22461259</b></td><td data-of=\"一张大板\">4</td><td data-of=\"三张\">12</td></tr></tbody></table>"
+    },
+    {
+     "kind": "text",
+     "html": "<p class=\"quiet\">数量是表里的 4 倍，或者只有四分之一：“坐标文件生产方式”选错了，改回拼板。</p>"
+    },
+    {
+     "kind": "text",
+     "html": "<p><b>注意：</b><b>缺货就停下来，</b>不要用别的型号代替。</p>"
+    },
+    {
+     "kind": "step",
+     "title": "看方向，付款",
+     "pictures": [
+      "<img src=\"/writing/guides/pictures/grip-order-parts.webp\" width=\"1200\" height=\"792\" loading=\"lazy\" decoding=\"async\" alt=\"\">"
+     ],
+     "html": "<p>网页的模拟图里，每块小板看三处：芯片的圆点在白点旁边，插座的开口朝板边，T2 的四个长焊盘是空的。</p><p>方向不对，左键点那个元件，再点右键转。编号对了就可以先付款。</p><p>付款后 2 到 4 小时，在 SMT 订单列表里点 <b>“DFM检查结果”</b> 再看一次。还不对，马上找客服，先不要让它生产。</p>"
+    },
+    {
+     "kind": "step",
+     "title": "确认生产稿以前",
+     "pictures": [
+      "<img src=\"/writing/guides/pictures/grip-order-panel.webp\" width=\"1200\" height=\"672\" loading=\"lazy\" decoding=\"async\" alt=\"\">"
+     ],
+     "html": "<p>工厂会先把生产图发来，请你确认。对着图看：</p><p class=\"open\">四块小板，上下两条工艺边，没有多加东西。</p><p class=\"open\">触摸面的大窗全是金色，窗里的小孔是开着的。</p><p class=\"open\">元件面能正着读出 <b>G + − 5V</b>，一处在 T2，一处在 J1。</p><p class=\"open\">板厚 0.8 mm，沉金，绿色。</p>"
+    }
+   ]
+  }
+ ],
+ "steps": [
+  {
+   "number": 1,
+   "chapter": "触摸板",
+   "title": "剪开大板",
+   "html": "<p class=\"quiet\">需要：触摸板的大板、斜口钳、细砂纸、水</p><p>图上橙色的圈是 11 个小连接桥。用斜口钳<b>一个一个剪断</b>。</p><p>不要用手掰，掰弯了，芯片的焊点会裂。</p><p>边上剩下的小凸起，用细砂纸<b>蘸水</b>磨到和边一样平。不磨平，软帽套不上去。干磨的粉末不能吸进去。</p><p>磨完擦干净。<b>晾干了再量，再通电。</b></p>",
+   "picture": "<img src=\"/writing/guides/pictures/grip-panel.webp\" width=\"1200\" height=\"900\" loading=\"lazy\" decoding=\"async\" alt=\"\">"
+  },
+  {
+   "number": 2,
+   "chapter": "触摸板",
+   "title": "看一遍，量一遍",
+   "html": "<p class=\"quiet\">需要：手机、万用表</p><p>用手机放大，对着图看。一共 14 个元件，不能少，不能歪。</p><p>芯片上的圆点对着板上的白点。芯片的脚之间没有连在一起的锡。</p><p>用蜂鸣挡量左下角 <b>G</b> 和 <b>5V</b> 两个金色的点，不能一直响。</p><p class=\"quiet\">有一项不对，这块板先放一边，拍张照片发给我们。不要通电。</p>",
+   "picture": "<img src=\"/writing/guides/pictures/grip-board-parts.webp\" width=\"1200\" height=\"900\" loading=\"lazy\" decoding=\"async\" alt=\"\">"
+  },
+  {
+   "number": 3,
+   "chapter": "触摸板",
+   "title": "剪相机线",
+   "html": "<p class=\"quiet\">需要：试过的相机的 USB 线、剪刀、剥线钳、万用表、纸胶带、直尺、电烙铁、焊锡丝</p><p><b>注意：</b><b>剪以前，相机一定要先在电脑上出过画面。</b> 剪过的线不能退。</p><p>从<b>小插头</b>后面量 <b>60 mm</b>，剪断。带小插头的这一段留给相机，带大插头的一段做下载线。</p><p>两段都剥掉 <b>20 mm</b> 外皮，四根线头各剥 <b>3 mm</b>，上锡。小板厚 1.6 mm，剥短了穿不过去。</p><p>带大插头的那一段，用万用表量出哪种颜色通到大插头的哪个触点，贴上 5V、D−、D+、GND。两段的颜色是一样的，短的一段贴上同样的名字。</p>",
+   "picture": "<img src=\"/writing/guides/pictures/grip-camera-lead.webp\" width=\"1200\" height=\"900\" loading=\"lazy\" decoding=\"async\" alt=\"\">"
+  },
+  {
+   "number": 4,
+   "chapter": "触摸板",
+   "title": "做下载线",
+   "html": "<p class=\"quiet\">需要：带大插头的那一段线、2.0 mm 的烧录夹、1 根 100 mm 的盒内线、按键、1 个带脚的 5.1 kΩ 电阻、1 块洞洞板、电烙铁、焊锡丝、剥线钳、斜口钳、绝缘胶带、红胶带、万用表、5 V 充电头</p><p>先把 100 mm 的盒内线从<b>正中间</b>剪开，只用一半，另一半留着备用。<b>黄线是 5V，蓝线是 D−，红线是 D+，黑线是 GND。</b></p><p>烧录夹的四根针从一头数起，定为 <b>5V、D−、D+、GND</b>，量出每根针是哪根线。5V 那一头贴一圈<b>红胶带</b>。线尾巴上有插头，就剪掉。</p><p>所有线头剥 3 mm，照图插进洞洞板，在背面焊。同一行用锡连起来，隔得远的搭一段剪下来的电阻脚。<b>行和行之间不能连。</b></p><p>按键只有一个方向插得进。离得近的两只脚，用蜂鸣挡量：不按不响，按下才响。</p><p>焊好以后两面都包上绝缘胶带，把线的外皮也包进去。</p><p><b>注意：</b>先插到充电头上，用万用表量，<b>两个头都要量</b>。红表笔放 5V，黑表笔放 GND，要显示约 <b>+5 V</b>。反了会烧坏芯片。小插头碰侧面小窗里的金属，黄线的是 5V，黑线的是 GND。</p><p class=\"quiet\">做一根就够，所有的触摸板都用它。做过手套的下载线，在同一块洞洞板上再接这个烧录夹就行。手套的烧录针也带电，先用绝缘胶带包好。</p>",
+   "drawing": "<svg xmlns=\"http://www.w3.org/2000/svg\" class=\"draw\" viewBox=\"0 0 480 322\" role=\"img\" aria-label=\"下载线：USB 线的四根线分成两个头，一个是 2.0 毫米烧录夹，5V 那一头贴红胶带，一个是小插头，按键和 5.1 kΩ 电阻串联，接在 5V 和 D+ 之间\">\n<rect x=\"4\" y=\"101\" width=\"42\" height=\"42\" rx=\"1\" fill=\"#d6d6d6\"/>\n<rect x=\"46\" y=\"92\" width=\"62\" height=\"60\" rx=\"7\" fill=\"#ececec\"/>\n<path d=\"M108 122H138\" stroke=\"#1a1a1a\" stroke-width=\"9\"/>\n<text x=\"56\" y=\"182\" text-anchor=\"middle\">USB 大插头</text>\n<path d=\"M138 122L160 52H386\" stroke=\"#d0342c\" stroke-width=\"2.5\"/>\n<path d=\"M138 122L160 112H386\" stroke=\"#b9bcc1\" stroke-width=\"2.5\"/>\n<path d=\"M138 122L160 152H386\" stroke=\"#1f7a3f\" stroke-width=\"2.5\"/>\n<path d=\"M138 122L160 192H386\" stroke=\"#1a1a1a\" stroke-width=\"2.5\"/>\n<path d=\"M366 52V262\" stroke=\"#d9a400\" stroke-width=\"2.5\"/>\n<circle cx=\"366\" cy=\"52\" r=\"4.5\" fill=\"#1a1a1a\" stroke=\"none\"/>\n<rect x=\"384\" y=\"46\" width=\"26\" height=\"12\" rx=\"1\" fill=\"#d9b25a\" stroke=\"none\"/>\n<path d=\"M410 48.5H424L430 52L424 55.5H410Z\" fill=\"#d9b25a\" stroke=\"none\"/>\n<text x=\"440\" y=\"58\" text-anchor=\"start\" style=\"font-size:15px\">5V</text>\n<path d=\"M352 112V262\" stroke=\"#2c62b8\" stroke-width=\"2.5\"/>\n<circle cx=\"352\" cy=\"112\" r=\"4.5\" fill=\"#1a1a1a\" stroke=\"none\"/>\n<rect x=\"384\" y=\"106\" width=\"26\" height=\"12\" rx=\"1\" fill=\"#d9b25a\" stroke=\"none\"/>\n<path d=\"M410 108.5H424L430 112L424 115.5H410Z\" fill=\"#d9b25a\" stroke=\"none\"/>\n<text x=\"440\" y=\"118\" text-anchor=\"start\" style=\"font-size:15px\">D−</text>\n<path d=\"M338 152V262\" stroke=\"#d0342c\" stroke-width=\"2.5\"/>\n<circle cx=\"338\" cy=\"152\" r=\"4.5\" fill=\"#1a1a1a\" stroke=\"none\"/>\n<rect x=\"384\" y=\"146\" width=\"26\" height=\"12\" rx=\"1\" fill=\"#d9b25a\" stroke=\"none\"/>\n<path d=\"M410 148.5H424L430 152L424 155.5H410Z\" fill=\"#d9b25a\" stroke=\"none\"/>\n<text x=\"440\" y=\"158\" text-anchor=\"start\" style=\"font-size:15px\">D+</text>\n<path d=\"M324 192V262\" stroke=\"#1a1a1a\" stroke-width=\"2.5\"/>\n<circle cx=\"324\" cy=\"192\" r=\"4.5\" fill=\"#1a1a1a\" stroke=\"none\"/>\n<rect x=\"384\" y=\"186\" width=\"26\" height=\"12\" rx=\"1\" fill=\"#d9b25a\" stroke=\"none\"/>\n<path d=\"M410 188.5H424L430 192L424 195.5H410Z\" fill=\"#d9b25a\" stroke=\"none\"/>\n<text x=\"440\" y=\"198\" text-anchor=\"start\" style=\"font-size:15px\">GND</text>\n<path d=\"M232 52V68\" stroke=\"#6f6f6f\" stroke-width=\"2\"/>\n<rect x=\"217\" y=\"68\" width=\"30\" height=\"26\" rx=\"4\" fill=\"#ececec\"/>\n<circle cx=\"232\" cy=\"81\" r=\"7.5\" fill=\"#fff\"/>\n<path d=\"M232 94V101\" stroke=\"#6f6f6f\" stroke-width=\"2\"/>\n<rect x=\"224\" y=\"101\" width=\"16\" height=\"36\" rx=\"2\" fill=\"#ffffff\"/>\n<path d=\"M232 137V152\" stroke=\"#6f6f6f\" stroke-width=\"2\"/>\n<circle cx=\"232\" cy=\"52\" r=\"4.5\" fill=\"#d0342c\" stroke=\"none\"/>\n<circle cx=\"232\" cy=\"152\" r=\"4.5\" fill=\"#1f7a3f\" stroke=\"none\"/>\n<text x=\"208\" y=\"87\" text-anchor=\"end\">按键</text>\n<text x=\"218\" y=\"134\" text-anchor=\"end\" style=\"font-size:15px\">5.1 kΩ</text>\n<rect x=\"314\" y=\"262\" width=\"62\" height=\"22\" rx=\"3\" fill=\"#f7f5ee\"/>\n<text x=\"345\" y=\"308\" text-anchor=\"middle\">小插头 SH1.0</text>\n<text x=\"472\" y=\"22\" text-anchor=\"end\">烧录夹 2.0 mm</text>\n<rect x=\"384\" y=\"41\" width=\"12\" height=\"22\" rx=\"2\" fill=\"#d0342c\"/>\n<path d=\"M390 41V34H352\" stroke=\"#6f6f6f\" stroke-width=\"1.4\"/>\n<text x=\"346\" y=\"39\" text-anchor=\"end\" style=\"font-size:15px\">贴红胶带</text>\n</svg>\n<svg xmlns=\"http://www.w3.org/2000/svg\" class=\"draw\" viewBox=\"0 0 480 420\" role=\"img\" aria-label=\"做下载线的洞洞板，正面和背面。四行分别是 5V、D−、D+ 和 GND，每行插三个线头：USB 线、小插头、针。按键接 5V 和电阻，电阻接 D+。背面每一行用锡连起来，行和行之间不能连\">\n<text x=\"264\" y=\"20\" text-anchor=\"middle\">正面：线和零件从这一面插</text>\n<rect x=\"90\" y=\"56\" width=\"348\" height=\"156\" rx=\"3\" fill=\"#e9dcc0\"/><circle cx=\"108.0\" cy=\"74.0\" r=\"4\" fill=\"#fff\" stroke-width=\".8\"/><circle cx=\"132.0\" cy=\"74.0\" r=\"4\" fill=\"#fff\" stroke-width=\".8\"/><circle cx=\"156.0\" cy=\"74.0\" r=\"4\" fill=\"#fff\" stroke-width=\".8\"/><circle cx=\"180.0\" cy=\"74.0\" r=\"4\" fill=\"#fff\" stroke-width=\".8\"/><circle cx=\"204.0\" cy=\"74.0\" r=\"4\" fill=\"#fff\" stroke-width=\".8\"/><circle cx=\"228.0\" cy=\"74.0\" r=\"4\" fill=\"#fff\" stroke-width=\".8\"/><circle cx=\"252.0\" cy=\"74.0\" r=\"4\" fill=\"#fff\" stroke-width=\".8\"/><circle cx=\"276.0\" cy=\"74.0\" r=\"4\" fill=\"#fff\" stroke-width=\".8\"/><circle cx=\"300.0\" cy=\"74.0\" r=\"4\" fill=\"#fff\" stroke-width=\".8\"/><circle cx=\"324.0\" cy=\"74.0\" r=\"4\" fill=\"#fff\" stroke-width=\".8\"/><circle cx=\"348.0\" cy=\"74.0\" r=\"4\" fill=\"#fff\" stroke-width=\".8\"/><circle cx=\"372.0\" cy=\"74.0\" r=\"4\" fill=\"#fff\" stroke-width=\".8\"/><circle cx=\"396.0\" cy=\"74.0\" r=\"4\" fill=\"#fff\" stroke-width=\".8\"/><circle cx=\"420.0\" cy=\"74.0\" r=\"4\" fill=\"#fff\" stroke-width=\".8\"/><circle cx=\"108.0\" cy=\"98.0\" r=\"4\" fill=\"#fff\" stroke-width=\".8\"/><circle cx=\"132.0\" cy=\"98.0\" r=\"4\" fill=\"#fff\" stroke-width=\".8\"/><circle cx=\"156.0\" cy=\"98.0\" r=\"4\" fill=\"#fff\" stroke-width=\".8\"/><circle cx=\"180.0\" cy=\"98.0\" r=\"4\" fill=\"#fff\" stroke-width=\".8\"/><circle cx=\"204.0\" cy=\"98.0\" r=\"4\" fill=\"#fff\" stroke-width=\".8\"/><circle cx=\"228.0\" cy=\"98.0\" r=\"4\" fill=\"#fff\" stroke-width=\".8\"/><circle cx=\"252.0\" cy=\"98.0\" r=\"4\" fill=\"#fff\" stroke-width=\".8\"/><circle cx=\"276.0\" cy=\"98.0\" r=\"4\" fill=\"#fff\" stroke-width=\".8\"/><circle cx=\"300.0\" cy=\"98.0\" r=\"4\" fill=\"#fff\" stroke-width=\".8\"/><circle cx=\"324.0\" cy=\"98.0\" r=\"4\" fill=\"#fff\" stroke-width=\".8\"/><circle cx=\"348.0\" cy=\"98.0\" r=\"4\" fill=\"#fff\" stroke-width=\".8\"/><circle cx=\"372.0\" cy=\"98.0\" r=\"4\" fill=\"#fff\" stroke-width=\".8\"/><circle cx=\"396.0\" cy=\"98.0\" r=\"4\" fill=\"#fff\" stroke-width=\".8\"/><circle cx=\"420.0\" cy=\"98.0\" r=\"4\" fill=\"#fff\" stroke-width=\".8\"/><circle cx=\"108.0\" cy=\"122.0\" r=\"4\" fill=\"#fff\" stroke-width=\".8\"/><circle cx=\"132.0\" cy=\"122.0\" r=\"4\" fill=\"#fff\" stroke-width=\".8\"/><circle cx=\"156.0\" cy=\"122.0\" r=\"4\" fill=\"#fff\" stroke-width=\".8\"/><circle cx=\"180.0\" cy=\"122.0\" r=\"4\" fill=\"#fff\" stroke-width=\".8\"/><circle cx=\"204.0\" cy=\"122.0\" r=\"4\" fill=\"#fff\" stroke-width=\".8\"/><circle cx=\"228.0\" cy=\"122.0\" r=\"4\" fill=\"#fff\" stroke-width=\".8\"/><circle cx=\"252.0\" cy=\"122.0\" r=\"4\" fill=\"#fff\" stroke-width=\".8\"/><circle cx=\"276.0\" cy=\"122.0\" r=\"4\" fill=\"#fff\" stroke-width=\".8\"/><circle cx=\"300.0\" cy=\"122.0\" r=\"4\" fill=\"#fff\" stroke-width=\".8\"/><circle cx=\"324.0\" cy=\"122.0\" r=\"4\" fill=\"#fff\" stroke-width=\".8\"/><circle cx=\"348.0\" cy=\"122.0\" r=\"4\" fill=\"#fff\" stroke-width=\".8\"/><circle cx=\"372.0\" cy=\"122.0\" r=\"4\" fill=\"#fff\" stroke-width=\".8\"/><circle cx=\"396.0\" cy=\"122.0\" r=\"4\" fill=\"#fff\" stroke-width=\".8\"/><circle cx=\"420.0\" cy=\"122.0\" r=\"4\" fill=\"#fff\" stroke-width=\".8\"/><circle cx=\"108.0\" cy=\"146.0\" r=\"4\" fill=\"#fff\" stroke-width=\".8\"/><circle cx=\"132.0\" cy=\"146.0\" r=\"4\" fill=\"#fff\" stroke-width=\".8\"/><circle cx=\"156.0\" cy=\"146.0\" r=\"4\" fill=\"#fff\" stroke-width=\".8\"/><circle cx=\"180.0\" cy=\"146.0\" r=\"4\" fill=\"#fff\" stroke-width=\".8\"/><circle cx=\"204.0\" cy=\"146.0\" r=\"4\" fill=\"#fff\" stroke-width=\".8\"/><circle cx=\"228.0\" cy=\"146.0\" r=\"4\" fill=\"#fff\" stroke-width=\".8\"/><circle cx=\"252.0\" cy=\"146.0\" r=\"4\" fill=\"#fff\" stroke-width=\".8\"/><circle cx=\"276.0\" cy=\"146.0\" r=\"4\" fill=\"#fff\" stroke-width=\".8\"/><circle cx=\"300.0\" cy=\"146.0\" r=\"4\" fill=\"#fff\" stroke-width=\".8\"/><circle cx=\"324.0\" cy=\"146.0\" r=\"4\" fill=\"#fff\" stroke-width=\".8\"/><circle cx=\"348.0\" cy=\"146.0\" r=\"4\" fill=\"#fff\" stroke-width=\".8\"/><circle cx=\"372.0\" cy=\"146.0\" r=\"4\" fill=\"#fff\" stroke-width=\".8\"/><circle cx=\"396.0\" cy=\"146.0\" r=\"4\" fill=\"#fff\" stroke-width=\".8\"/><circle cx=\"420.0\" cy=\"146.0\" r=\"4\" fill=\"#fff\" stroke-width=\".8\"/><circle cx=\"108.0\" cy=\"170.0\" r=\"4\" fill=\"#fff\" stroke-width=\".8\"/><circle cx=\"132.0\" cy=\"170.0\" r=\"4\" fill=\"#fff\" stroke-width=\".8\"/><circle cx=\"156.0\" cy=\"170.0\" r=\"4\" fill=\"#fff\" stroke-width=\".8\"/><circle cx=\"180.0\" cy=\"170.0\" r=\"4\" fill=\"#fff\" stroke-width=\".8\"/><circle cx=\"204.0\" cy=\"170.0\" r=\"4\" fill=\"#fff\" stroke-width=\".8\"/><circle cx=\"228.0\" cy=\"170.0\" r=\"4\" fill=\"#fff\" stroke-width=\".8\"/><circle cx=\"252.0\" cy=\"170.0\" r=\"4\" fill=\"#fff\" stroke-width=\".8\"/><circle cx=\"276.0\" cy=\"170.0\" r=\"4\" fill=\"#fff\" stroke-width=\".8\"/><circle cx=\"300.0\" cy=\"170.0\" r=\"4\" fill=\"#fff\" stroke-width=\".8\"/><circle cx=\"324.0\" cy=\"170.0\" r=\"4\" fill=\"#fff\" stroke-width=\".8\"/><circle cx=\"348.0\" cy=\"170.0\" r=\"4\" fill=\"#fff\" stroke-width=\".8\"/><circle cx=\"372.0\" cy=\"170.0\" r=\"4\" fill=\"#fff\" stroke-width=\".8\"/><circle cx=\"396.0\" cy=\"170.0\" r=\"4\" fill=\"#fff\" stroke-width=\".8\"/><circle cx=\"420.0\" cy=\"170.0\" r=\"4\" fill=\"#fff\" stroke-width=\".8\"/><circle cx=\"108.0\" cy=\"194.0\" r=\"4\" fill=\"#fff\" stroke-width=\".8\"/><circle cx=\"132.0\" cy=\"194.0\" r=\"4\" fill=\"#fff\" stroke-width=\".8\"/><circle cx=\"156.0\" cy=\"194.0\" r=\"4\" fill=\"#fff\" stroke-width=\".8\"/><circle cx=\"180.0\" cy=\"194.0\" r=\"4\" fill=\"#fff\" stroke-width=\".8\"/><circle cx=\"204.0\" cy=\"194.0\" r=\"4\" fill=\"#fff\" stroke-width=\".8\"/><circle cx=\"228.0\" cy=\"194.0\" r=\"4\" fill=\"#fff\" stroke-width=\".8\"/><circle cx=\"252.0\" cy=\"194.0\" r=\"4\" fill=\"#fff\" stroke-width=\".8\"/><circle cx=\"276.0\" cy=\"194.0\" r=\"4\" fill=\"#fff\" stroke-width=\".8\"/><circle cx=\"300.0\" cy=\"194.0\" r=\"4\" fill=\"#fff\" stroke-width=\".8\"/><circle cx=\"324.0\" cy=\"194.0\" r=\"4\" fill=\"#fff\" stroke-width=\".8\"/><circle cx=\"348.0\" cy=\"194.0\" r=\"4\" fill=\"#fff\" stroke-width=\".8\"/><circle cx=\"372.0\" cy=\"194.0\" r=\"4\" fill=\"#fff\" stroke-width=\".8\"/><circle cx=\"396.0\" cy=\"194.0\" r=\"4\" fill=\"#fff\" stroke-width=\".8\"/><circle cx=\"420.0\" cy=\"194.0\" r=\"4\" fill=\"#fff\" stroke-width=\".8\"/><text x=\"82\" y=\"103.0\" text-anchor=\"end\" style=\"font-size:15px\">5V</text><text x=\"82\" y=\"127.0\" text-anchor=\"end\" style=\"font-size:15px\">D− (−)</text><text x=\"82\" y=\"151.0\" text-anchor=\"end\" style=\"font-size:15px\">D+ (+)</text><text x=\"82\" y=\"175.0\" text-anchor=\"end\" style=\"font-size:15px\">GND (G)</text>\n<text x=\"108.0\" y=\"48\" text-anchor=\"middle\" style=\"font-size:14px\">USB</text>\n<text x=\"156.0\" y=\"48\" text-anchor=\"middle\" style=\"font-size:14px\">小插头</text>\n<text x=\"204.0\" y=\"48\" text-anchor=\"middle\" style=\"font-size:14px\">针</text>\n<circle cx=\"108.0\" cy=\"98.0\" r=\"8\" fill=\"#d0342c\" stroke=\"#fff\"/>\n<circle cx=\"156.0\" cy=\"98.0\" r=\"8\" fill=\"#7f8890\" stroke=\"#fff\"/>\n<circle cx=\"204.0\" cy=\"98.0\" r=\"8\" fill=\"#7f8890\" stroke=\"#fff\"/>\n<circle cx=\"108.0\" cy=\"122.0\" r=\"8\" fill=\"#b9bcc1\" stroke=\"#fff\"/>\n<circle cx=\"156.0\" cy=\"122.0\" r=\"8\" fill=\"#7f8890\" stroke=\"#fff\"/>\n<circle cx=\"204.0\" cy=\"122.0\" r=\"8\" fill=\"#7f8890\" stroke=\"#fff\"/>\n<circle cx=\"108.0\" cy=\"146.0\" r=\"8\" fill=\"#1f7a3f\" stroke=\"#fff\"/>\n<circle cx=\"156.0\" cy=\"146.0\" r=\"8\" fill=\"#7f8890\" stroke=\"#fff\"/>\n<circle cx=\"204.0\" cy=\"146.0\" r=\"8\" fill=\"#7f8890\" stroke=\"#fff\"/>\n<circle cx=\"108.0\" cy=\"170.0\" r=\"8\" fill=\"#1a1a1a\" stroke=\"#fff\"/>\n<circle cx=\"156.0\" cy=\"170.0\" r=\"8\" fill=\"#7f8890\" stroke=\"#fff\"/>\n<circle cx=\"204.0\" cy=\"170.0\" r=\"8\" fill=\"#7f8890\" stroke=\"#fff\"/>\n<path d=\"M324.0 98.0H333.0\" stroke=\"#8d939b\" stroke-width=\"6\"/>\n<path d=\"M324.0 146.0H333.0\" stroke=\"#8d939b\" stroke-width=\"6\"/>\n<path d=\"M396.0 98.0H387.0\" stroke=\"#8d939b\" stroke-width=\"6\"/>\n<path d=\"M396.0 146.0H387.0\" stroke=\"#8d939b\" stroke-width=\"6\"/>\n<rect x=\"332.0\" y=\"94.0\" width=\"56\" height=\"56\" rx=\"3\" fill=\"#3a3d42\"/>\n<circle cx=\"360.0\" cy=\"122.0\" r=\"16\" fill=\"#1d1f22\"/>\n<text x=\"360.0\" y=\"48\" text-anchor=\"middle\" style=\"font-size:14px\">按键</text>\n<path d=\"M252.0 146.0H300.0\" stroke=\"#8d939b\" stroke-width=\"4\"/>\n<rect x=\"261.0\" y=\"138.0\" width=\"30\" height=\"16\" rx=\"6\" fill=\"#9cc4d8\"/>\n<text x=\"276.0\" y=\"176.0\" text-anchor=\"middle\" style=\"font-size:14px\">电阻</text>\n<text x=\"264\" y=\"244\" text-anchor=\"middle\">背面：翻过来，在这一面焊</text>\n<text x=\"420.0\" y=\"250\" text-anchor=\"middle\" style=\"font-size:14px\">USB</text>\n<rect x=\"90\" y=\"258\" width=\"348\" height=\"156\" rx=\"3\" fill=\"#e9dcc0\"/><circle cx=\"420.0\" cy=\"276.0\" r=\"7\" fill=\"#d9b25a\" stroke-width=\".8\"/><circle cx=\"420.0\" cy=\"276.0\" r=\"3\" fill=\"#fff\" stroke=\"none\"/><circle cx=\"396.0\" cy=\"276.0\" r=\"7\" fill=\"#d9b25a\" stroke-width=\".8\"/><circle cx=\"396.0\" cy=\"276.0\" r=\"3\" fill=\"#fff\" stroke=\"none\"/><circle cx=\"372.0\" cy=\"276.0\" r=\"7\" fill=\"#d9b25a\" stroke-width=\".8\"/><circle cx=\"372.0\" cy=\"276.0\" r=\"3\" fill=\"#fff\" stroke=\"none\"/><circle cx=\"348.0\" cy=\"276.0\" r=\"7\" fill=\"#d9b25a\" stroke-width=\".8\"/><circle cx=\"348.0\" cy=\"276.0\" r=\"3\" fill=\"#fff\" stroke=\"none\"/><circle cx=\"324.0\" cy=\"276.0\" r=\"7\" fill=\"#d9b25a\" stroke-width=\".8\"/><circle cx=\"324.0\" cy=\"276.0\" r=\"3\" fill=\"#fff\" stroke=\"none\"/><circle cx=\"300.0\" cy=\"276.0\" r=\"7\" fill=\"#d9b25a\" stroke-width=\".8\"/><circle cx=\"300.0\" cy=\"276.0\" r=\"3\" fill=\"#fff\" stroke=\"none\"/><circle cx=\"276.0\" cy=\"276.0\" r=\"7\" fill=\"#d9b25a\" stroke-width=\".8\"/><circle cx=\"276.0\" cy=\"276.0\" r=\"3\" fill=\"#fff\" stroke=\"none\"/><circle cx=\"252.0\" cy=\"276.0\" r=\"7\" fill=\"#d9b25a\" stroke-width=\".8\"/><circle cx=\"252.0\" cy=\"276.0\" r=\"3\" fill=\"#fff\" stroke=\"none\"/><circle cx=\"228.0\" cy=\"276.0\" r=\"7\" fill=\"#d9b25a\" stroke-width=\".8\"/><circle cx=\"228.0\" cy=\"276.0\" r=\"3\" fill=\"#fff\" stroke=\"none\"/><circle cx=\"204.0\" cy=\"276.0\" r=\"7\" fill=\"#d9b25a\" stroke-width=\".8\"/><circle cx=\"204.0\" cy=\"276.0\" r=\"3\" fill=\"#fff\" stroke=\"none\"/><circle cx=\"180.0\" cy=\"276.0\" r=\"7\" fill=\"#d9b25a\" stroke-width=\".8\"/><circle cx=\"180.0\" cy=\"276.0\" r=\"3\" fill=\"#fff\" stroke=\"none\"/><circle cx=\"156.0\" cy=\"276.0\" r=\"7\" fill=\"#d9b25a\" stroke-width=\".8\"/><circle cx=\"156.0\" cy=\"276.0\" r=\"3\" fill=\"#fff\" stroke=\"none\"/><circle cx=\"132.0\" cy=\"276.0\" r=\"7\" fill=\"#d9b25a\" stroke-width=\".8\"/><circle cx=\"132.0\" cy=\"276.0\" r=\"3\" fill=\"#fff\" stroke=\"none\"/><circle cx=\"108.0\" cy=\"276.0\" r=\"7\" fill=\"#d9b25a\" stroke-width=\".8\"/><circle cx=\"108.0\" cy=\"276.0\" r=\"3\" fill=\"#fff\" stroke=\"none\"/><circle cx=\"420.0\" cy=\"300.0\" r=\"7\" fill=\"#d9b25a\" stroke-width=\".8\"/><circle cx=\"420.0\" cy=\"300.0\" r=\"3\" fill=\"#fff\" stroke=\"none\"/><circle cx=\"396.0\" cy=\"300.0\" r=\"7\" fill=\"#d9b25a\" stroke-width=\".8\"/><circle cx=\"396.0\" cy=\"300.0\" r=\"3\" fill=\"#fff\" stroke=\"none\"/><circle cx=\"372.0\" cy=\"300.0\" r=\"7\" fill=\"#d9b25a\" stroke-width=\".8\"/><circle cx=\"372.0\" cy=\"300.0\" r=\"3\" fill=\"#fff\" stroke=\"none\"/><circle cx=\"348.0\" cy=\"300.0\" r=\"7\" fill=\"#d9b25a\" stroke-width=\".8\"/><circle cx=\"348.0\" cy=\"300.0\" r=\"3\" fill=\"#fff\" stroke=\"none\"/><circle cx=\"324.0\" cy=\"300.0\" r=\"7\" fill=\"#d9b25a\" stroke-width=\".8\"/><circle cx=\"324.0\" cy=\"300.0\" r=\"3\" fill=\"#fff\" stroke=\"none\"/><circle cx=\"300.0\" cy=\"300.0\" r=\"7\" fill=\"#d9b25a\" stroke-width=\".8\"/><circle cx=\"300.0\" cy=\"300.0\" r=\"3\" fill=\"#fff\" stroke=\"none\"/><circle cx=\"276.0\" cy=\"300.0\" r=\"7\" fill=\"#d9b25a\" stroke-width=\".8\"/><circle cx=\"276.0\" cy=\"300.0\" r=\"3\" fill=\"#fff\" stroke=\"none\"/><circle cx=\"252.0\" cy=\"300.0\" r=\"7\" fill=\"#d9b25a\" stroke-width=\".8\"/><circle cx=\"252.0\" cy=\"300.0\" r=\"3\" fill=\"#fff\" stroke=\"none\"/><circle cx=\"228.0\" cy=\"300.0\" r=\"7\" fill=\"#d9b25a\" stroke-width=\".8\"/><circle cx=\"228.0\" cy=\"300.0\" r=\"3\" fill=\"#fff\" stroke=\"none\"/><circle cx=\"204.0\" cy=\"300.0\" r=\"7\" fill=\"#d9b25a\" stroke-width=\".8\"/><circle cx=\"204.0\" cy=\"300.0\" r=\"3\" fill=\"#fff\" stroke=\"none\"/><circle cx=\"180.0\" cy=\"300.0\" r=\"7\" fill=\"#d9b25a\" stroke-width=\".8\"/><circle cx=\"180.0\" cy=\"300.0\" r=\"3\" fill=\"#fff\" stroke=\"none\"/><circle cx=\"156.0\" cy=\"300.0\" r=\"7\" fill=\"#d9b25a\" stroke-width=\".8\"/><circle cx=\"156.0\" cy=\"300.0\" r=\"3\" fill=\"#fff\" stroke=\"none\"/><circle cx=\"132.0\" cy=\"300.0\" r=\"7\" fill=\"#d9b25a\" stroke-width=\".8\"/><circle cx=\"132.0\" cy=\"300.0\" r=\"3\" fill=\"#fff\" stroke=\"none\"/><circle cx=\"108.0\" cy=\"300.0\" r=\"7\" fill=\"#d9b25a\" stroke-width=\".8\"/><circle cx=\"108.0\" cy=\"300.0\" r=\"3\" fill=\"#fff\" stroke=\"none\"/><circle cx=\"420.0\" cy=\"324.0\" r=\"7\" fill=\"#d9b25a\" stroke-width=\".8\"/><circle cx=\"420.0\" cy=\"324.0\" r=\"3\" fill=\"#fff\" stroke=\"none\"/><circle cx=\"396.0\" cy=\"324.0\" r=\"7\" fill=\"#d9b25a\" stroke-width=\".8\"/><circle cx=\"396.0\" cy=\"324.0\" r=\"3\" fill=\"#fff\" stroke=\"none\"/><circle cx=\"372.0\" cy=\"324.0\" r=\"7\" fill=\"#d9b25a\" stroke-width=\".8\"/><circle cx=\"372.0\" cy=\"324.0\" r=\"3\" fill=\"#fff\" stroke=\"none\"/><circle cx=\"348.0\" cy=\"324.0\" r=\"7\" fill=\"#d9b25a\" stroke-width=\".8\"/><circle cx=\"348.0\" cy=\"324.0\" r=\"3\" fill=\"#fff\" stroke=\"none\"/><circle cx=\"324.0\" cy=\"324.0\" r=\"7\" fill=\"#d9b25a\" stroke-width=\".8\"/><circle cx=\"324.0\" cy=\"324.0\" r=\"3\" fill=\"#fff\" stroke=\"none\"/><circle cx=\"300.0\" cy=\"324.0\" r=\"7\" fill=\"#d9b25a\" stroke-width=\".8\"/><circle cx=\"300.0\" cy=\"324.0\" r=\"3\" fill=\"#fff\" stroke=\"none\"/><circle cx=\"276.0\" cy=\"324.0\" r=\"7\" fill=\"#d9b25a\" stroke-width=\".8\"/><circle cx=\"276.0\" cy=\"324.0\" r=\"3\" fill=\"#fff\" stroke=\"none\"/><circle cx=\"252.0\" cy=\"324.0\" r=\"7\" fill=\"#d9b25a\" stroke-width=\".8\"/><circle cx=\"252.0\" cy=\"324.0\" r=\"3\" fill=\"#fff\" stroke=\"none\"/><circle cx=\"228.0\" cy=\"324.0\" r=\"7\" fill=\"#d9b25a\" stroke-width=\".8\"/><circle cx=\"228.0\" cy=\"324.0\" r=\"3\" fill=\"#fff\" stroke=\"none\"/><circle cx=\"204.0\" cy=\"324.0\" r=\"7\" fill=\"#d9b25a\" stroke-width=\".8\"/><circle cx=\"204.0\" cy=\"324.0\" r=\"3\" fill=\"#fff\" stroke=\"none\"/><circle cx=\"180.0\" cy=\"324.0\" r=\"7\" fill=\"#d9b25a\" stroke-width=\".8\"/><circle cx=\"180.0\" cy=\"324.0\" r=\"3\" fill=\"#fff\" stroke=\"none\"/><circle cx=\"156.0\" cy=\"324.0\" r=\"7\" fill=\"#d9b25a\" stroke-width=\".8\"/><circle cx=\"156.0\" cy=\"324.0\" r=\"3\" fill=\"#fff\" stroke=\"none\"/><circle cx=\"132.0\" cy=\"324.0\" r=\"7\" fill=\"#d9b25a\" stroke-width=\".8\"/><circle cx=\"132.0\" cy=\"324.0\" r=\"3\" fill=\"#fff\" stroke=\"none\"/><circle cx=\"108.0\" cy=\"324.0\" r=\"7\" fill=\"#d9b25a\" stroke-width=\".8\"/><circle cx=\"108.0\" cy=\"324.0\" r=\"3\" fill=\"#fff\" stroke=\"none\"/><circle cx=\"420.0\" cy=\"348.0\" r=\"7\" fill=\"#d9b25a\" stroke-width=\".8\"/><circle cx=\"420.0\" cy=\"348.0\" r=\"3\" fill=\"#fff\" stroke=\"none\"/><circle cx=\"396.0\" cy=\"348.0\" r=\"7\" fill=\"#d9b25a\" stroke-width=\".8\"/><circle cx=\"396.0\" cy=\"348.0\" r=\"3\" fill=\"#fff\" stroke=\"none\"/><circle cx=\"372.0\" cy=\"348.0\" r=\"7\" fill=\"#d9b25a\" stroke-width=\".8\"/><circle cx=\"372.0\" cy=\"348.0\" r=\"3\" fill=\"#fff\" stroke=\"none\"/><circle cx=\"348.0\" cy=\"348.0\" r=\"7\" fill=\"#d9b25a\" stroke-width=\".8\"/><circle cx=\"348.0\" cy=\"348.0\" r=\"3\" fill=\"#fff\" stroke=\"none\"/><circle cx=\"324.0\" cy=\"348.0\" r=\"7\" fill=\"#d9b25a\" stroke-width=\".8\"/><circle cx=\"324.0\" cy=\"348.0\" r=\"3\" fill=\"#fff\" stroke=\"none\"/><circle cx=\"300.0\" cy=\"348.0\" r=\"7\" fill=\"#d9b25a\" stroke-width=\".8\"/><circle cx=\"300.0\" cy=\"348.0\" r=\"3\" fill=\"#fff\" stroke=\"none\"/><circle cx=\"276.0\" cy=\"348.0\" r=\"7\" fill=\"#d9b25a\" stroke-width=\".8\"/><circle cx=\"276.0\" cy=\"348.0\" r=\"3\" fill=\"#fff\" stroke=\"none\"/><circle cx=\"252.0\" cy=\"348.0\" r=\"7\" fill=\"#d9b25a\" stroke-width=\".8\"/><circle cx=\"252.0\" cy=\"348.0\" r=\"3\" fill=\"#fff\" stroke=\"none\"/><circle cx=\"228.0\" cy=\"348.0\" r=\"7\" fill=\"#d9b25a\" stroke-width=\".8\"/><circle cx=\"228.0\" cy=\"348.0\" r=\"3\" fill=\"#fff\" stroke=\"none\"/><circle cx=\"204.0\" cy=\"348.0\" r=\"7\" fill=\"#d9b25a\" stroke-width=\".8\"/><circle cx=\"204.0\" cy=\"348.0\" r=\"3\" fill=\"#fff\" stroke=\"none\"/><circle cx=\"180.0\" cy=\"348.0\" r=\"7\" fill=\"#d9b25a\" stroke-width=\".8\"/><circle cx=\"180.0\" cy=\"348.0\" r=\"3\" fill=\"#fff\" stroke=\"none\"/><circle cx=\"156.0\" cy=\"348.0\" r=\"7\" fill=\"#d9b25a\" stroke-width=\".8\"/><circle cx=\"156.0\" cy=\"348.0\" r=\"3\" fill=\"#fff\" stroke=\"none\"/><circle cx=\"132.0\" cy=\"348.0\" r=\"7\" fill=\"#d9b25a\" stroke-width=\".8\"/><circle cx=\"132.0\" cy=\"348.0\" r=\"3\" fill=\"#fff\" stroke=\"none\"/><circle cx=\"108.0\" cy=\"348.0\" r=\"7\" fill=\"#d9b25a\" stroke-width=\".8\"/><circle cx=\"108.0\" cy=\"348.0\" r=\"3\" fill=\"#fff\" stroke=\"none\"/><circle cx=\"420.0\" cy=\"372.0\" r=\"7\" fill=\"#d9b25a\" stroke-width=\".8\"/><circle cx=\"420.0\" cy=\"372.0\" r=\"3\" fill=\"#fff\" stroke=\"none\"/><circle cx=\"396.0\" cy=\"372.0\" r=\"7\" fill=\"#d9b25a\" stroke-width=\".8\"/><circle cx=\"396.0\" cy=\"372.0\" r=\"3\" fill=\"#fff\" stroke=\"none\"/><circle cx=\"372.0\" cy=\"372.0\" r=\"7\" fill=\"#d9b25a\" stroke-width=\".8\"/><circle cx=\"372.0\" cy=\"372.0\" r=\"3\" fill=\"#fff\" stroke=\"none\"/><circle cx=\"348.0\" cy=\"372.0\" r=\"7\" fill=\"#d9b25a\" stroke-width=\".8\"/><circle cx=\"348.0\" cy=\"372.0\" r=\"3\" fill=\"#fff\" stroke=\"none\"/><circle cx=\"324.0\" cy=\"372.0\" r=\"7\" fill=\"#d9b25a\" stroke-width=\".8\"/><circle cx=\"324.0\" cy=\"372.0\" r=\"3\" fill=\"#fff\" stroke=\"none\"/><circle cx=\"300.0\" cy=\"372.0\" r=\"7\" fill=\"#d9b25a\" stroke-width=\".8\"/><circle cx=\"300.0\" cy=\"372.0\" r=\"3\" fill=\"#fff\" stroke=\"none\"/><circle cx=\"276.0\" cy=\"372.0\" r=\"7\" fill=\"#d9b25a\" stroke-width=\".8\"/><circle cx=\"276.0\" cy=\"372.0\" r=\"3\" fill=\"#fff\" stroke=\"none\"/><circle cx=\"252.0\" cy=\"372.0\" r=\"7\" fill=\"#d9b25a\" stroke-width=\".8\"/><circle cx=\"252.0\" cy=\"372.0\" r=\"3\" fill=\"#fff\" stroke=\"none\"/><circle cx=\"228.0\" cy=\"372.0\" r=\"7\" fill=\"#d9b25a\" stroke-width=\".8\"/><circle cx=\"228.0\" cy=\"372.0\" r=\"3\" fill=\"#fff\" stroke=\"none\"/><circle cx=\"204.0\" cy=\"372.0\" r=\"7\" fill=\"#d9b25a\" stroke-width=\".8\"/><circle cx=\"204.0\" cy=\"372.0\" r=\"3\" fill=\"#fff\" stroke=\"none\"/><circle cx=\"180.0\" cy=\"372.0\" r=\"7\" fill=\"#d9b25a\" stroke-width=\".8\"/><circle cx=\"180.0\" cy=\"372.0\" r=\"3\" fill=\"#fff\" stroke=\"none\"/><circle cx=\"156.0\" cy=\"372.0\" r=\"7\" fill=\"#d9b25a\" stroke-width=\".8\"/><circle cx=\"156.0\" cy=\"372.0\" r=\"3\" fill=\"#fff\" stroke=\"none\"/><circle cx=\"132.0\" cy=\"372.0\" r=\"7\" fill=\"#d9b25a\" stroke-width=\".8\"/><circle cx=\"132.0\" cy=\"372.0\" r=\"3\" fill=\"#fff\" stroke=\"none\"/><circle cx=\"108.0\" cy=\"372.0\" r=\"7\" fill=\"#d9b25a\" stroke-width=\".8\"/><circle cx=\"108.0\" cy=\"372.0\" r=\"3\" fill=\"#fff\" stroke=\"none\"/><circle cx=\"420.0\" cy=\"396.0\" r=\"7\" fill=\"#d9b25a\" stroke-width=\".8\"/><circle cx=\"420.0\" cy=\"396.0\" r=\"3\" fill=\"#fff\" stroke=\"none\"/><circle cx=\"396.0\" cy=\"396.0\" r=\"7\" fill=\"#d9b25a\" stroke-width=\".8\"/><circle cx=\"396.0\" cy=\"396.0\" r=\"3\" fill=\"#fff\" stroke=\"none\"/><circle cx=\"372.0\" cy=\"396.0\" r=\"7\" fill=\"#d9b25a\" stroke-width=\".8\"/><circle cx=\"372.0\" cy=\"396.0\" r=\"3\" fill=\"#fff\" stroke=\"none\"/><circle cx=\"348.0\" cy=\"396.0\" r=\"7\" fill=\"#d9b25a\" stroke-width=\".8\"/><circle cx=\"348.0\" cy=\"396.0\" r=\"3\" fill=\"#fff\" stroke=\"none\"/><circle cx=\"324.0\" cy=\"396.0\" r=\"7\" fill=\"#d9b25a\" stroke-width=\".8\"/><circle cx=\"324.0\" cy=\"396.0\" r=\"3\" fill=\"#fff\" stroke=\"none\"/><circle cx=\"300.0\" cy=\"396.0\" r=\"7\" fill=\"#d9b25a\" stroke-width=\".8\"/><circle cx=\"300.0\" cy=\"396.0\" r=\"3\" fill=\"#fff\" stroke=\"none\"/><circle cx=\"276.0\" cy=\"396.0\" r=\"7\" fill=\"#d9b25a\" stroke-width=\".8\"/><circle cx=\"276.0\" cy=\"396.0\" r=\"3\" fill=\"#fff\" stroke=\"none\"/><circle cx=\"252.0\" cy=\"396.0\" r=\"7\" fill=\"#d9b25a\" stroke-width=\".8\"/><circle cx=\"252.0\" cy=\"396.0\" r=\"3\" fill=\"#fff\" stroke=\"none\"/><circle cx=\"228.0\" cy=\"396.0\" r=\"7\" fill=\"#d9b25a\" stroke-width=\".8\"/><circle cx=\"228.0\" cy=\"396.0\" r=\"3\" fill=\"#fff\" stroke=\"none\"/><circle cx=\"204.0\" cy=\"396.0\" r=\"7\" fill=\"#d9b25a\" stroke-width=\".8\"/><circle cx=\"204.0\" cy=\"396.0\" r=\"3\" fill=\"#fff\" stroke=\"none\"/><circle cx=\"180.0\" cy=\"396.0\" r=\"7\" fill=\"#d9b25a\" stroke-width=\".8\"/><circle cx=\"180.0\" cy=\"396.0\" r=\"3\" fill=\"#fff\" stroke=\"none\"/><circle cx=\"156.0\" cy=\"396.0\" r=\"7\" fill=\"#d9b25a\" stroke-width=\".8\"/><circle cx=\"156.0\" cy=\"396.0\" r=\"3\" fill=\"#fff\" stroke=\"none\"/><circle cx=\"132.0\" cy=\"396.0\" r=\"7\" fill=\"#d9b25a\" stroke-width=\".8\"/><circle cx=\"132.0\" cy=\"396.0\" r=\"3\" fill=\"#fff\" stroke=\"none\"/><circle cx=\"108.0\" cy=\"396.0\" r=\"7\" fill=\"#d9b25a\" stroke-width=\".8\"/><circle cx=\"108.0\" cy=\"396.0\" r=\"3\" fill=\"#fff\" stroke=\"none\"/><text x=\"82\" y=\"305.0\" text-anchor=\"end\" style=\"font-size:15px\">5V</text><text x=\"82\" y=\"329.0\" text-anchor=\"end\" style=\"font-size:15px\">D− (−)</text><text x=\"82\" y=\"353.0\" text-anchor=\"end\" style=\"font-size:15px\">D+ (+)</text><text x=\"82\" y=\"377.0\" text-anchor=\"end\" style=\"font-size:15px\">GND (G)</text>\n<path d=\"M420.0 300.0H204.0\" stroke=\"#7f8791\" stroke-width=\"15\"/><path d=\"M420.0 300.0H204.0\" stroke=\"#c9ced6\" stroke-width=\"12\"/>\n<path d=\"M420.0 324.0H324.0\" stroke=\"#7f8791\" stroke-width=\"15\"/><path d=\"M420.0 324.0H324.0\" stroke=\"#c9ced6\" stroke-width=\"12\"/>\n<path d=\"M420.0 348.0H276.0\" stroke=\"#7f8791\" stroke-width=\"15\"/><path d=\"M420.0 348.0H276.0\" stroke=\"#c9ced6\" stroke-width=\"12\"/>\n<path d=\"M228.0 348.0H204.0\" stroke=\"#7f8791\" stroke-width=\"15\"/><path d=\"M228.0 348.0H204.0\" stroke=\"#c9ced6\" stroke-width=\"12\"/>\n<path d=\"M420.0 372.0H324.0\" stroke=\"#7f8791\" stroke-width=\"15\"/><path d=\"M420.0 372.0H324.0\" stroke=\"#c9ced6\" stroke-width=\"12\"/>\n<path d=\"M132.0 300.0H132.0\" stroke=\"#7f8791\" stroke-width=\"15\"/><path d=\"M132.0 300.0H132.0\" stroke=\"#c9ced6\" stroke-width=\"12\"/>\n<path d=\"M132.0 348.0H132.0\" stroke=\"#7f8791\" stroke-width=\"15\"/><path d=\"M132.0 348.0H132.0\" stroke=\"#c9ced6\" stroke-width=\"12\"/>\n</svg>\n",
+   "more": [
+    {
+     "kind": "head",
+     "html": "<h3>电脑先准备一次</h3>"
+    },
+    {
+     "kind": "text",
+     "html": "<p>写芯片用的程序，每台电脑只装一次。</p>"
+    },
+    {
+     "kind": "text",
+     "html": "<p><b>Windows：</b> 打开 <a href=\"https://www.wch.cn/downloads/WCHISPTool_Setup_exe.html\" target=\"_blank\" rel=\"noreferrer\">沁恒的下载页</a>（wch.cn，搜 WCHISPTool），点“本地下载”，装好 WCHISPTool。打开它，照这张表设好：</p>"
+    },
+    {
+     "kind": "table",
+     "html": "<table><thead><tr><th scope=\"col\">位置</th><th scope=\"col\">选什么</th></tr></thead><tbody><tr><td data-of=\"位置\">芯片系列，芯片型号</td><td data-of=\"选什么\"><b>CH32X035</b>，<b>CH32X035C8T6</b></td></tr><tr><td data-of=\"位置\">下载接口</td><td data-of=\"选什么\"><b>USB</b></td></tr><tr><td data-of=\"位置\">目标程序文件1</td><td data-of=\"选什么\">软件包里的 <b>芯片程序/touch-tile.hex</b>，后面的框打勾</td></tr><tr><td data-of=\"位置\">下载配置里的“读保护”</td><td data-of=\"选什么\"><b>关闭</b></td></tr></tbody></table>"
+    },
+    {
+     "kind": "text",
+     "html": "<p><b>Mac：</b> 从 <a href=\"https://github.com/ch32-rs/wchisp/releases/tag/v0.3.0\" target=\"_blank\" rel=\"noreferrer\">这一页</a>（github.com，搜 wchisp，v0.3.0）下载 wchisp。M 芯片选名字里有 macos-arm64 的，Intel 芯片选有 macos-x64 的。双击解压，把里面的 wchisp 放进软件包的“芯片程序”文件夹，再双击 <b>烧录芯片.command</b>。</p>"
+    },
+    {
+     "kind": "text",
+     "html": "<p class=\"quiet\">Mac 会拦两次，烧录芯片一次，wchisp 一次。每次都到“系统设置”的“隐私与安全性”，拉到最下面，点“仍要打开”。</p>"
+    }
+   ]
+  },
+  {
+   "number": 5,
+   "chapter": "触摸板",
+   "title": "写程序",
+   "html": "<p class=\"quiet\">需要：触摸板、下载线、电脑、软件包</p><p>每块板有两个芯片，各写一次。<b>先写 U1，再写 U2。</b> 大插头先不要插。</p><p>U1：把小插头插进插座 J1。插以前看一眼：<b>黑线对着板上印的 G，黄线对着 5V。</b> 反了不能插，一通电芯片就坏。</p><p>U2：拔下小插头，把烧录夹夹在 T2 的四个金色的点上。<b>贴红胶带的一头靠近中间的圆孔</b>，GND 靠板边。</p><p><b>注意：</b>两个头都带电，不要同时接。没有用的那一个，放在一块干的硬纸板上，不要碰到板子。</p><p><b>按住按键，再把大插头插到电脑上，等两秒，松开。</b></p><p><b>Windows：</b> “设备列表”里出现 CH32X035，点 <b>“下载”</b>。右边“下载记录”的最后一行是 <b>“成功!”</b>，就写好了。</p><p><b>Mac：</b> 窗口里出现 <b>“写好了”</b>，就写好了。</p><p>拔掉大插头，再换下一个芯片。</p>",
+   "picture": "<img src=\"/writing/guides/pictures/grip-board-load.webp\" width=\"1200\" height=\"900\" loading=\"lazy\" decoding=\"async\" alt=\"\">",
+   "more": [
+    {
+     "kind": "head",
+     "html": "<h3>写不进去</h3>"
+    },
+    {
+     "kind": "table",
+     "html": "<table data-kind=\"wrap\"><thead><tr><th scope=\"col\">看到什么</th><th scope=\"col\">怎么办</th></tr></thead><tbody><tr><td data-of=\"看到什么\">“设备列表”是空的，或者一直“正在等芯片”</td><td data-of=\"怎么办\">通电的那一刻，按键没有按住。断电，<b>先按住</b>，再通电</td></tr><tr><td data-of=\"看到什么\">还是空的</td><td data-of=\"怎么办\">看小插头和针是不是都接着板子，只能接一个。换电脑上另一个 USB 口，中间不要接集线器。看四个触点是不是都碰到了。再用蜂鸣挡量按键：不按不响，按下才响</td></tr><tr><td data-of=\"看到什么\">电脑说“无法识别的 USB 设备”</td><td data-of=\"怎么办\">D+ 和 D− 反了，或者有一个焊点没焊好</td></tr><tr><td data-of=\"看到什么\">“失败”，或者停在“校验”</td><td data-of=\"怎么办\">点“解除代码保护”，断电，按住按键再通电，再点“下载”</td></tr><tr><td data-of=\"看到什么\">发烫，或者电脑说 USB 用电太大</td><td data-of=\"怎么办\"><b>马上拔掉。</b> 5V 和 GND 反了，或者连在一起了</td></tr></tbody></table>"
+    }
+   ]
+  },
+  {
+   "number": 6,
+   "chapter": "触摸板",
+   "title": "剪导电膜",
+   "html": "<p class=\"quiet\">需要：量好的黑色导电膜、剪刀、直尺</p><p>剪两片，每片 <b>20×34 mm</b>。边要直，不能有毛边和折痕。</p><p>拿膜的边，不要摸中间。</p>",
+   "drawing": "<svg xmlns=\"http://www.w3.org/2000/svg\" class=\"draw\" viewBox=\"0 0 480 268\" role=\"img\" aria-label=\"导电膜剪两片，每片宽 20 毫米、长 34 毫米，盖住触摸板上金色的触点\">\n<rect x=\"40\" y=\"66\" width=\"72\" height=\"122\" rx=\"1\" fill=\"#1a1a1a\"/>\n<path d=\"M40 37V51M112 37V51M40 44H112\" stroke=\"#ff5a1f\" stroke-width=\"2\"/><text x=\"76.0\" y=\"32\" text-anchor=\"middle\">20</text>\n<path d=\"M125 66H139M125 188H139M132 66V188\" stroke=\"#ff5a1f\" stroke-width=\"2\"/><text x=\"148\" y=\"133.0\" text-anchor=\"start\">34</text>\n<text x=\"76\" y=\"216\" text-anchor=\"middle\">剪两片</text>\n<path d=\"M206 128H262M254 120L262 128L254 136\" stroke=\"#6f6f6f\" stroke-width=\"2\"/>\n<rect x=\"300\" y=\"10\" width=\"77.03999999999999\" height=\"246.95999999999998\" rx=\"5\" fill=\"#dfe8dc\"/><rect x=\"305.03999999999996\" y=\"16.12\" width=\"66.96000000000001\" height=\"117.36000000000001\" rx=\"1\" fill=\"#d9b25a\"/><circle cx=\"338.5\" cy=\"245.1\" r=\"5.8\" fill=\"#fff\"/>\n<rect x=\"302.5\" y=\"13.6\" width=\"72\" height=\"122.4\" rx=\"1\" fill=\"#1a1a1a\" fill-opacity=\"0.82\"/>\n<path d=\"M375 60H402\" stroke=\"#6f6f6f\" stroke-width=\"1.4\"/>\n<text x=\"408\" y=\"65\" text-anchor=\"start\">膜</text>\n<path d=\"M377 200H402\" stroke=\"#6f6f6f\" stroke-width=\"1.4\"/>\n<text x=\"408\" y=\"205\" text-anchor=\"start\">板</text>\n</svg>\n"
+  },
+  {
+   "number": 7,
+   "chapter": "触摸板",
+   "title": "在电脑上测",
+   "html": "<p class=\"quiet\">需要：下载线、1 片导电膜 20×34 mm、检查页、一本厚书、橡皮、一瓶没开过的 500 毫升水</p><p>背面有芯片，板子放不平。<b>找一本厚书，把有芯片的一半伸到书边外面，触摸的一半平放在书上。</b></p><p>小插头插进 J1，不按按键。金色的触点上平放一片导电膜。<b>没有膜，什么都不会亮。</b></p><p>打开检查页，选“单独一片触摸板”，板子选“夹爪的触摸板”，照屏幕上的话做。</p><p>出现 <b>“这一片没有发现问题”</b> 才算好。放进小袋子，袋子上写日期。</p><p class=\"quiet\">一把夹爪用两块，机械臂那一套再用两块。多出来的收好，做备用。</p>",
+   "picture": "<img src=\"/writing/guides/pictures/software-check-press.webp\" width=\"1200\" height=\"784\" loading=\"lazy\" decoding=\"async\" alt=\"\">"
+  },
+  {
+   "number": 8,
+   "chapter": "电子件，都在桌上做",
+   "title": "剪 USB 延长线",
+   "html": "<p class=\"quiet\">需要：USB 延长线 1.5 m、剪刀、剥线钳、万用表、纸胶带、电烙铁、焊锡丝</p><p>剪掉<b>母头</b>，留着公头。公头就是能插进电脑的那一头。</p><p>剥掉 <b>20 mm</b> 外皮，四根线头各剥 <b>3 mm</b>，拧紧，上一层锡。</p><p>照“认清 USB 线的四根线”量出每根线，贴上 5V、D−、D+、GND。</p>",
+   "drawing": "<svg xmlns=\"http://www.w3.org/2000/svg\" class=\"draw\" viewBox=\"0 0 480 330\" role=\"img\" aria-label=\"USB 线剪开以后有四根线：红 5V，白 D−，绿 D+，黑 GND。正对插头的口，塑料在下，从左到右是 GND、D+、D−、5V\">\n<rect x=\"12\" y=\"58\" width=\"44\" height=\"44\" rx=\"2\" fill=\"#a8a8a8\" stroke=\"none\"/>\n<rect x=\"56\" y=\"48\" width=\"64\" height=\"64\" rx=\"8\" fill=\"#ececec\"/>\n<path d=\"M120 80H262\" stroke=\"#1a1a1a\" stroke-width=\"14\"/>\n<path d=\"M262 70.4C296 70.4 296 32 326 32H372\" stroke=\"#d0342c\" stroke-width=\"5\"/><path d=\"M372 32H392\" stroke=\"#d9b25a\" stroke-width=\"3\"/><text x=\"404\" y=\"38\" text-anchor=\"start\">红 5V</text>\n<path d=\"M262 76.8C296 76.8 296 64 326 64H372\" stroke=\"#b9bcc1\" stroke-width=\"5\"/><path d=\"M372 64H392\" stroke=\"#d9b25a\" stroke-width=\"3\"/><text x=\"404\" y=\"70\" text-anchor=\"start\">白 D−</text>\n<path d=\"M262 83.2C296 83.2 296 96 326 96H372\" stroke=\"#1f7a3f\" stroke-width=\"5\"/><path d=\"M372 96H392\" stroke=\"#d9b25a\" stroke-width=\"3\"/><text x=\"404\" y=\"102\" text-anchor=\"start\">绿 D+</text>\n<path d=\"M262 89.6C296 89.6 296 128 326 128H372\" stroke=\"#1a1a1a\" stroke-width=\"5\"/><path d=\"M372 128H392\" stroke=\"#d9b25a\" stroke-width=\"3\"/><text x=\"404\" y=\"134\" text-anchor=\"start\">黑 GND</text>\n<g transform=\"translate(0 176)\">\n<rect x=\"96\" y=\"10\" width=\"288\" height=\"96\" rx=\"9\" fill=\"none\"/>\n<rect x=\"103\" y=\"17\" width=\"274\" height=\"82\" rx=\"4\" fill=\"none\"/>\n<path d=\"M103 60H377v35q0 4-4 4H107q-4 0-4-4z\" fill=\"#ececec\"/>\n<rect x=\"142\" y=\"53\" width=\"28\" height=\"7\" rx=\"0\" fill=\"#d9b25a\" stroke=\"none\"/><text x=\"156\" y=\"132\" text-anchor=\"middle\">GND</text>\n<rect x=\"202\" y=\"53\" width=\"28\" height=\"7\" rx=\"0\" fill=\"#d9b25a\" stroke=\"none\"/><text x=\"216\" y=\"132\" text-anchor=\"middle\">D+</text>\n<rect x=\"250\" y=\"53\" width=\"28\" height=\"7\" rx=\"0\" fill=\"#d9b25a\" stroke=\"none\"/><text x=\"264\" y=\"132\" text-anchor=\"middle\">D−</text>\n<rect x=\"310\" y=\"53\" width=\"28\" height=\"7\" rx=\"0\" fill=\"#d9b25a\" stroke=\"none\"/><text x=\"324\" y=\"132\" text-anchor=\"middle\">5V</text>\n</g>\n</svg>\n"
+  },
+  {
+   "number": 9,
+   "chapter": "电子件，都在桌上做",
+   "title": "剪盒内线",
+   "html": "<p class=\"quiet\">需要：另一根 100 mm 的盒内线、2 块小转接板、剪刀、剥线钳、万用表</p><p>盒内线从<b>正中间</b>剪开，变成两条，每条约 50 mm。线头各剥 3 mm，上锡。</p><p>每条的小插头插进一块小转接板，推到底，“咔”的一声。</p><p>用万用表量：小转接板中间有四个孔，和插座的四个触点相连。黑线对着的孔是 GND，黄线对着的是 5V。两块板量出来要一样。不一样，就是“同向”线，不能用。</p><p><b>注意：</b>小转接板上印的字（GND、3V3、SDA、SCL）是给别的用途的。<b>照线的颜色接，不要照板上的字接。</b></p>",
+   "drawing": "<svg xmlns=\"http://www.w3.org/2000/svg\" class=\"draw\" viewBox=\"0 0 480 156\" role=\"img\" aria-label=\"夹指里的触摸板用一根两头带插头的线接到小转接板，小转接板另一头插着半根线，那半根线焊在集线小板上\">\n<rect x=\"6\" y=\"40\" width=\"74\" height=\"60\" rx=\"3\" fill=\"#dfe8dc\"/>\n<text x=\"43\" y=\"28\" text-anchor=\"middle\" style=\"font-size:15px\">夹指里的板</text>\n<rect x=\"74\" y=\"53\" width=\"22\" height=\"34\" rx=\"2\" fill=\"#efe9da\"/>\n<path d=\"M96 61C136 107 166 107 206 61\" stroke=\"#1a1a1a\" stroke-width=\"4.5\"/><path d=\"M96 67C136 113 166 113 206 67\" stroke=\"#d0342c\" stroke-width=\"4.5\"/><path d=\"M96 73C136 119 166 119 206 73\" stroke=\"#2f6fd0\" stroke-width=\"4.5\"/><path d=\"M96 79C136 125 166 125 206 79\" stroke=\"#e3ad00\" stroke-width=\"4.5\"/>\n<text x=\"151\" y=\"142\" text-anchor=\"middle\" style=\"font-size:15px\">夹指线，可以换</text>\n<rect x=\"206\" y=\"53\" width=\"22\" height=\"34\" rx=\"2\" fill=\"#efe9da\"/>\n<rect x=\"226\" y=\"46\" width=\"78\" height=\"48\" rx=\"3\" fill=\"#dfe8dc\"/>\n<text x=\"265\" y=\"34\" text-anchor=\"middle\" style=\"font-size:15px\">小转接板</text>\n<rect x=\"222\" y=\"55\" width=\"14\" height=\"30\" rx=\"1\" fill=\"#f7f5ee\"/>\n<rect x=\"294\" y=\"55\" width=\"14\" height=\"30\" rx=\"1\" fill=\"#f7f5ee\"/>\n<rect x=\"302\" y=\"53\" width=\"22\" height=\"34\" rx=\"2\" fill=\"#efe9da\"/>\n<path d=\"M324 61H400\" stroke=\"#1a1a1a\" stroke-width=\"4.5\"/><path d=\"M324 67H400\" stroke=\"#d0342c\" stroke-width=\"4.5\"/><path d=\"M324 73H400\" stroke=\"#2f6fd0\" stroke-width=\"4.5\"/><path d=\"M324 79H400\" stroke=\"#e3ad00\" stroke-width=\"4.5\"/>\n<text x=\"362\" y=\"142\" text-anchor=\"middle\" style=\"font-size:15px\">半根线，焊死</text>\n<rect x=\"400\" y=\"34\" width=\"74\" height=\"72\" rx=\"3\" fill=\"#dfe8dc\"/>\n<text x=\"437\" y=\"24\" text-anchor=\"middle\" style=\"font-size:15px\">集线小板</text>\n</svg>\n"
+  },
+  {
+   "number": 10,
+   "chapter": "电子件，都在桌上做",
+   "title": "给夹指线套上网管",
+   "html": "<p class=\"quiet\">需要：2 根 150 mm 的夹指线、黑色网管、6 mm 的热缩管、剪刀、吹风机或打火机</p><p>先量过每根线，照“夹指线，看颜色”。</p><p>剪两段网管，每段 <b>70 mm</b>。把网管捏鼓，套过一头的小插头，推到 <b>贴着这个小插头</b>。这一头以后插相机盒，光着的一头进夹指。</p><p>贴着小插头的这一头 <b>不要套热缩管</b>。线要在这里弯，套硬了很快会断。网管散开几根没关系。</p><p>网管的另一头套一段 10 mm 长的热缩管，一半盖住网管，一半盖住线，吹热，让它收紧。</p><p><b>注意：</b>热风不要对着插头吹，塑料会化。</p>",
+   "drawing": "<svg xmlns=\"http://www.w3.org/2000/svg\" class=\"draw\" viewBox=\"0 0 480 190\" role=\"img\" aria-label=\"夹指线：网管 70 毫米长，一头贴着插相机盒的小插头，不套热缩管。另一头套一段 10 毫米的热缩管，一半盖住网管，一半盖住线，后面光着进夹指\">\n<path d=\"M248.0 81.5H424.8\" stroke=\"#1a1a1a\" stroke-width=\"3\"/><path d=\"M248.0 88.5H424.8\" stroke=\"#d0342c\" stroke-width=\"3\"/><path d=\"M248.0 95.5H424.8\" stroke=\"#2c62b8\" stroke-width=\"3\"/><path d=\"M248.0 102.5H424.8\" stroke=\"#d9a400\" stroke-width=\"3\"/>\n<rect x=\"44\" y=\"73\" width=\"22\" height=\"38\" rx=\"3\" fill=\"#f7f5ee\"/>\n<rect x=\"424.8\" y=\"73\" width=\"22\" height=\"38\" rx=\"3\" fill=\"#f7f5ee\"/>\n<rect x=\"67\" y=\"78\" width=\"181.0\" height=\"28\" rx=\"4\" fill=\"#24262a\" stroke=\"none\"/>\n<path d=\"M71 79l26 26m0 -26l-26 26\" stroke=\"#5b5f66\" stroke-width=\"1.3\"/><path d=\"M97 79l26 26m0 -26l-26 26\" stroke=\"#5b5f66\" stroke-width=\"1.3\"/><path d=\"M123 79l26 26m0 -26l-26 26\" stroke=\"#5b5f66\" stroke-width=\"1.3\"/><path d=\"M149 79l26 26m0 -26l-26 26\" stroke=\"#5b5f66\" stroke-width=\"1.3\"/><path d=\"M175 79l26 26m0 -26l-26 26\" stroke=\"#5b5f66\" stroke-width=\"1.3\"/><path d=\"M201 79l26 26m0 -26l-26 26\" stroke=\"#5b5f66\" stroke-width=\"1.3\"/>\n<rect x=\"235.0\" y=\"76\" width=\"26\" height=\"32\" rx=\"5\" fill=\"#1a1a1a\" stroke=\"none\"/>\n<path d=\"M67 33V47M248.0 33V47M67 40H248.0\" stroke=\"#ff5a1f\" stroke-width=\"2\"/><text x=\"157.5\" y=\"28\" text-anchor=\"middle\">70</text>\n<text x=\"157.5\" y=\"138\" text-anchor=\"middle\">网管</text>\n<text x=\"248.0\" y=\"138\" text-anchor=\"middle\">热缩管</text>\n<text x=\"44\" y=\"178\" text-anchor=\"start\">插相机盒</text>\n<text x=\"446.8\" y=\"178\" text-anchor=\"end\">进夹指</text>\n<path d=\"M55 114V156M435.8 114V156\" stroke=\"#6f6f6f\" stroke-width=\"1.3\"/>\n</svg>\n"
+  },
+  {
+   "number": 11,
+   "chapter": "电子件，都在桌上做",
+   "title": "焊到集线小板",
+   "html": "<p class=\"quiet\">需要：集线小板、上面准备好的四条线、电烙铁、焊锡丝、斜口钳、纸胶带</p><p>焊以前，先用纸胶带把小板和线粘在桌上，两只手才空得出来。</p><p>线从<b>印着字的一面</b>穿进孔里，在<b>有元件的一面</b>焊。USB_IN 有两排孔，<b>用里面的一排</b>，不用板边的。</p><p>照这个顺序，一次焊一条：</p><table><thead><tr><th scope=\"col\">焊到</th><th scope=\"col\">哪条线</th></tr></thead><tbody><tr><td data-of=\"焊到\">USB1</td><td data-of=\"哪条线\">相机线</td></tr><tr><td data-of=\"焊到\">USB2</td><td data-of=\"哪条线\">盒内线，接夹指 A</td></tr><tr><td data-of=\"焊到\">USB3</td><td data-of=\"哪条线\">盒内线，接夹指 B</td></tr><tr><td data-of=\"焊到\">USB_IN</td><td data-of=\"哪条线\">USB 延长线</td></tr></tbody></table><p>USB4 空着。每个孔接哪一根，以板上印的 5V、D−、D+、GND 为准。</p><p>穿出来的线头剪短，焊点高不过 1.5 mm。</p><p>每焊完一条，用蜂鸣挡量一次相邻的孔，不能一直响。</p><p class=\"quiet\">一共 16 个焊点。盒子里有放线的地方，线不用剪得更短。</p>",
+   "picture": "<img src=\"/writing/guides/pictures/grip-hub-soldered.webp\" width=\"1200\" height=\"900\" loading=\"lazy\" decoding=\"async\" alt=\"\">"
+  },
+  {
+   "number": 12,
+   "chapter": "电子件，都在桌上做",
+   "title": "在桌上全部试一遍",
+   "html": "<p class=\"quiet\">需要：焊好的小板、相机、2 块触摸板、2 片导电膜、2 根夹指线、USB 电压电流表、电脑</p><p>相机插上小插头。两根夹指线插进小转接板空着的那一头。<b>触摸板先不插，也不接电脑。</b></p><p>用蜂鸣挡量每根夹指线空着的小插头。表笔碰插头侧面小窗里的金属，看第一张图：</p><table><thead><tr><th scope=\"col\">一支表笔</th><th scope=\"col\">另一支表笔</th><th scope=\"col\">应该</th></tr></thead><tbody><tr><td data-of=\"一支表笔\">黑线的触点</td><td data-of=\"另一支表笔\">USB_IN 的 GND</td><td data-of=\"应该\">响</td></tr><tr><td data-of=\"一支表笔\">黄线的触点</td><td data-of=\"另一支表笔\">USB_IN 的 5V</td><td data-of=\"应该\">响</td></tr><tr><td data-of=\"一支表笔\">黄线的触点</td><td data-of=\"另一支表笔\">黑线的触点</td><td data-of=\"应该\">不能一直响</td></tr></tbody></table><p>都对了，才插触摸板。插进 J1 以前再看一眼：<b>黑线对着板上印的 G，黄线对着 5V。</b> 反了不能插，一通电芯片就坏。</p><p>每块触摸板的金色触点上，先平放一片导电膜。有芯片的一半伸到书边外面，按的时候才不会压弯。</p><p>再照“第一次通电”接上电压电流表，插到电脑上。电流超过 0.6 A，<b>马上拔掉</b>。</p><p>打开检查页，三样都要在：</p><p class=\"open\">相机有画面，清楚，是彩色的。</p><p class=\"open\">夹指 A 有 512 个点，手指按到哪里，哪里亮。A 是焊在 USB2 上的那一根。</p><p class=\"open\">夹指 B 也一样。</p><p>轻轻拨一拨每条线，画面和读数都不能断。拔下、插上 10 次，三样每次都要在。</p><p class=\"quiet\">少了哪一样，看“常见问题”。现在修最容易，装进盒子就难了。</p>",
+   "drawing": "<svg xmlns=\"http://www.w3.org/2000/svg\" class=\"draw\" viewBox=\"0 0 480 262\" role=\"img\" aria-label=\"小插头侧面有四个小窗，表笔碰小窗里的金属。黑线的触点要和 USB_IN 的 GND 通，黄线的触点要和 5V 通\">\n<path d=\"M120 104H262\" stroke=\"#1a1a1a\" stroke-width=\"8\"/>\n<path d=\"M120 128H262\" stroke=\"#d2322d\" stroke-width=\"8\"/>\n<path d=\"M120 152H262\" stroke=\"#2f6fd0\" stroke-width=\"8\"/>\n<path d=\"M120 176H262\" stroke=\"#e0ab00\" stroke-width=\"8\"/>\n<rect x=\"46\" y=\"86\" width=\"78\" height=\"108\" rx=\"4\" fill=\"#f4eedd\"/>\n<rect x=\"66\" y=\"98\" width=\"34\" height=\"12\" rx=\"2\" fill=\"#c9ced6\"/>\n<rect x=\"66\" y=\"122\" width=\"34\" height=\"12\" rx=\"2\" fill=\"#c9ced6\"/>\n<rect x=\"66\" y=\"146\" width=\"34\" height=\"12\" rx=\"2\" fill=\"#c9ced6\"/>\n<rect x=\"66\" y=\"170\" width=\"34\" height=\"12\" rx=\"2\" fill=\"#c9ced6\"/>\n<g transform=\"translate(84 104) rotate(-28)\"><path d=\"M0 0L-4 -26H4Z\" fill=\"#8b9099\" stroke=\"none\"/><rect x=\"-9\" y=\"-92\" width=\"18\" height=\"66\" rx=\"6\" fill=\"#3a3a3a\" stroke=\"none\"/></g>\n<text x=\"84\" y=\"222\" text-anchor=\"middle\">四个小窗里是金属</text>\n<text x=\"20\" y=\"246\" text-anchor=\"start\" style=\"font-size:16px\">表笔的尖碰到金属就行，不要用力扎</text>\n<rect x=\"352\" y=\"86\" width=\"108\" height=\"108\" rx=\"4\" fill=\"#dfe8dc\"/>\n<circle cx=\"372\" cy=\"104\" r=\"8\" fill=\"#d9b25a\"/>\n<circle cx=\"372\" cy=\"128\" r=\"8\" fill=\"#d9b25a\"/>\n<circle cx=\"372\" cy=\"152\" r=\"8\" fill=\"#d9b25a\"/>\n<circle cx=\"372\" cy=\"176\" r=\"8\" fill=\"#d9b25a\"/>\n<text x=\"390\" y=\"110\" text-anchor=\"start\" style=\"font-size:17px\">GND</text>\n<text x=\"390\" y=\"134\" text-anchor=\"start\" style=\"font-size:17px\">D+</text>\n<text x=\"390\" y=\"158\" text-anchor=\"start\" style=\"font-size:17px\">D−</text>\n<text x=\"390\" y=\"182\" text-anchor=\"start\" style=\"font-size:17px\">5V</text>\n<g transform=\"translate(372 104) rotate(28)\"><path d=\"M0 0L-4 -26H4Z\" fill=\"#8b9099\" stroke=\"none\"/><rect x=\"-9\" y=\"-92\" width=\"18\" height=\"66\" rx=\"6\" fill=\"#d2322d\" stroke=\"none\"/></g>\n<text x=\"406\" y=\"222\" text-anchor=\"middle\">USB_IN</text>\n</svg>\n<svg xmlns=\"http://www.w3.org/2000/svg\" class=\"draw\" viewBox=\"0 0 480 178\" role=\"img\" aria-label=\"第一次通电：充电头或电脑，USB 电压电流表，再接设备\">\n<rect x=\"10\" y=\"48\" width=\"104\" height=\"66\" rx=\"8\" fill=\"#ececec\"/>\n<text x=\"62\" y=\"87\" text-anchor=\"middle\">电脑</text>\n<path d=\"M114 81H158\" stroke=\"#1a1a1a\" stroke-width=\"9\"/>\n<rect x=\"158\" y=\"38\" width=\"150\" height=\"86\" rx=\"8\" fill=\"#ececec\"/>\n<rect x=\"172\" y=\"50\" width=\"122\" height=\"40\" rx=\"4\" fill=\"#fff\"/>\n<text x=\"233\" y=\"78\" text-anchor=\"middle\" style=\"font-size:15px\">5.02 V  0.18 A</text>\n<text x=\"233\" y=\"114\" text-anchor=\"middle\" style=\"font-size:14px\">电压电流表</text>\n<path d=\"M308 81H352\" stroke=\"#1a1a1a\" stroke-width=\"9\"/>\n<rect x=\"352\" y=\"48\" width=\"118\" height=\"66\" rx=\"8\" fill=\"#ececec\"/>\n<text x=\"411\" y=\"87\" text-anchor=\"middle\">夹爪或手套</text>\n<text x=\"240\" y=\"164\" text-anchor=\"middle\">电流超过旁边写的数，马上拔掉</text>\n</svg>\n"
+  },
+  {
+   "number": 13,
+   "chapter": "夹指",
+   "title": "装白点",
+   "html": "<p class=\"quiet\">需要：2 根夹指、白色耗材 10 cm、1.8 mm 钻头、快干胶、斜口钳、细砂纸、纸胶带、笔</p><p>两根夹指平放，平的一面朝上，指尖朝前。<b>夹指 A 装右边的五个孔，夹指 B 装左边的五个孔。</b> 另一边的孔空着。在背面贴一小条纸胶带，写上 A 和 B。</p><p>手拿 1.8 mm 钻头，把孔清一下，深约 4 mm。</p><p>孔里滴一小滴快干胶，插入白色耗材，插到底。干后剪平，再用细砂纸磨到和侧面一样平。</p><p><b>注意：</b>快干胶不要沾到手和眼睛。</p><p class=\"quiet\">相机靠这十个白点看夹爪张开多少。装错了边没关系，把另一边的五个孔也装上。</p>"
+  },
+  {
+   "number": 14,
+   "chapter": "夹指",
+   "title": "装触摸板",
+   "html": "<p class=\"quiet\">需要：夹指、测好的触摸板、套好网管的夹指线、小刀</p><p><b>先空着试一次。</b> 不插线，触摸板放到夹指平的一面上，芯片朝里，插座朝手柄。要放平，不晃。晃，就是有一个焊点顶住了：<b>先拿开触摸板</b>，再用刀把那个坑的边削掉一点，刀口不要对着手。</p><p><b>再插线。</b> 夹指线没有网管的一头插进触摸板背面的插座，推到底，“咔”的一声。看一眼：黑线对着 G，黄线对着 5V。板子放回去，还是要贴平。</p><p>四根线压进根部的槽，走向<b>有白点的一边</b>。先不扎，装到夹爪上以后再扎。</p><p><b>注意：</b>板子翘着，就是线压在下面了。拿起来重新放，不要用力按。</p>"
+  },
+  {
+   "number": 15,
+   "chapter": "夹指",
+   "title": "盖上导电膜和软帽",
+   "html": "<p class=\"quiet\">需要：剪好的导电膜、触觉软帽、1 颗 M3×8 沉头、2 mm 内六角扳手</p><p>导电膜盖住金色的触点，不用胶水。膜是平的，四边都盖到。</p><p>软帽先钩住指尖，再往根部拉，两边一路按下去，听到“咔”。膜不能动。</p><p>从软帽根部的圆孔拧 <b>M3×8 沉头</b>，拧到螺丝头碰到板子就停。</p><p class=\"quiet\">拧不动就停下，不要硬拧。螺丝自己在塑料里攻出螺纹，拧太紧会滑牙。</p>"
+  },
+  {
+   "number": 16,
+   "chapter": "夹指",
+   "title": "测一次",
+   "html": "<p class=\"quiet\">需要：桌上接好的集线小板、电脑、检查页</p><p>夹指线插到桌上那块小转接板上。在检查页里选“单独一片触摸板”，板子选“夹爪的触摸板”，点“检查这一片”。</p><p>出现 <b>“这一片没有发现问题”</b>，再装另一根。</p><p class=\"quiet\">没有碰，屏幕上却有一块一直亮着：软帽压着膜了。取下软帽，把膜铺平，重新盖。</p>",
+   "picture": "<img src=\"/writing/guides/pictures/software-check-test.webp\" width=\"1200\" height=\"784\" loading=\"lazy\" decoding=\"async\" alt=\"\">"
+  },
+  {
+   "number": 17,
+   "chapter": "手柄",
+   "title": "装拨杆",
+   "html": "<p class=\"quiet\">需要：手柄左半、拨杆，圆柱销 5×20、5×30、5×16 各一根</p><p>三根圆柱销插进左半，都插到底：前端 <b>5×20</b>，中间 <b>5×30</b>，握把里 <b>5×16</b>。</p><p>拨杆套在中间的长销上，要能自由摆动。</p><p class=\"quiet\">销子太紧，就手拿 5 mm 钻头把孔清一下。</p>"
+  },
+  {
+   "number": 18,
+   "chapter": "手柄",
+   "title": "把线扎进尾塞",
+   "html": "<p class=\"quiet\">需要：焊好、试好的集线小板和线、尾塞、2 条扎带、直尺、纸胶带、斜口钳</p><p>从外皮的剪口量起，在 <b>241 mm</b> 的地方贴一圈纸胶带。</p><p>线从侧面按进尾塞的槽，大插头从平的一头出去。<b>纸胶带刚好贴着平的一头，在外面。</b></p><p>尾塞里有两个小洞，在线的下面。每个洞穿一条扎带，绕过线，在开口的一面拉到最紧，剪短。一条的头朝上，另一条的头朝下。</p><p>用力拉一下线，<b>纸胶带不能动</b>。以后的拉力都由这两条扎带受住。试好了再撕掉纸胶带。</p>"
+  },
+  {
+   "number": 19,
+   "chapter": "手柄",
+   "title": "把线放进手柄",
+   "html": "<p>尾塞放进握把的末端，旁边的小凸起落进左半的缺口。</p><p>线一路压进槽里，从手柄前端朝相机的一边出来。</p><p>线到处都要低于边沿，摆一下拨杆，不能碰到线。</p><p>集线小板挂在外面，先用小塑料袋包起来，免得碰坏。</p>"
+  },
+  {
+   "number": 20,
+   "chapter": "手柄",
+   "title": "合上手柄",
+   "html": "<p class=\"quiet\">需要：手柄右半、4 颗 M3×20 螺丝、8 颗 M3 螺母、2.5 mm 内六角扳手</p><p>先给右半装四颗螺母：两颗从握把末端的里面推进槽里，尖角朝里，露出来约 1 mm。抹一点硅脂，它们就不会掉。另外两颗从外面放进六角坑。</p><p>盖上右半，四周都要合拢。从左侧拧四颗 <b>M3×20</b>，先都用手拧上，再对着角轮流拧紧。</p><p><b>注意：</b>中间有缝，就是线、螺母或者尾塞的凸起顶住了。拆开重新放，不要用螺丝硬拉拢。</p><p>再摆一下拨杆，它仍要能自由摆动。</p><p>最后从手柄前端的两侧各塞两颗螺母，塞进槽里，下一步要用。</p>"
+  },
+  {
+   "number": 21,
+   "chapter": "横梁和相机盒",
+   "title": "装横梁",
+   "html": "<p class=\"quiet\">需要：横梁、4 颗 M3×12 螺丝、2.5 mm 内六角扳手</p><p>横梁扣在手柄前端的圆台上。伸出的相机座朝<b>握把的反方向</b>，也就是 USB 线出来的那一边。USB 线和集线小板留在外面，不要穿过中间的圆孔。</p><p>从前方拧四颗 <b>M3×12</b> 螺丝，对着角轮流拧紧。</p>"
+  },
+  {
+   "number": 22,
+   "chapter": "横梁和相机盒",
+   "title": "装上相机盒",
+   "html": "<p class=\"quiet\">需要：相机盒、2 颗 M3×8 沉头螺丝、加长的 2 mm 内六角扳手（长边 80 mm 以上）</p><p>相机盒上面的一条边搭在横梁的相机座上。</p><p>两颗 <b>M3×8 沉头</b>螺丝用手从盒子和横梁之间的缝里放进孔里。加长扳手从盒子背面的两个圆孔穿过空盒子，把它们拧紧。</p><p>盒子的脚要顶紧相机座的边。它和后面要装的曲柄只隔 0.8 mm，没顶紧就会刮到。</p><p><b>拧完看一眼：盒子的脚和相机座之间没有缝。</b> 有缝，现在就松开，重新装。</p><p class=\"quiet\">现在就要装好。小板放进去以后，扳手就穿不过来了。</p>"
+  },
+  {
+   "number": 23,
+   "chapter": "横梁和相机盒",
+   "title": "放进集线小板",
+   "html": "<p class=\"quiet\">需要：挂在外面的集线小板、1 颗 M2×6 螺丝、1.5 mm 内六角扳手</p><p>小板平着拿，从右边开着的一边推进去，先比它的位置高约 5 mm，再斜着放下 USB_IN 那一头。<b>有字的一面朝镜头，有元件的一面朝后。</b></p><p>USB 线滑进盒子前壁的长缝，USB_IN 那一头滑进槽里。</p><p>另一头用一颗 <b>M2×6</b> 穿过板上的小圆孔拧住。扳手从盒子上面那个圆孔伸进去，轻轻拧紧就好。</p>"
+  },
+  {
+   "number": 24,
+   "chapter": "横梁和相机盒",
+   "title": "放进小转接板",
+   "html": "<p><b>夹指 A 的在右边，就是盒子开着的一边，焊在 USB2 上。</b> 小转接板竖着放进槽里，<b>有插座的一面朝盒子里面</b>，空着的插座朝夹指。</p><p><b>夹指 B 的在左边，焊在 USB3 上。</b> 先拔下小转接板。盒内线的小插头从盒壁的开口穿到外面，插上小转接板，再从外面推进槽里。</p><p class=\"quiet\">左右是拿着手柄、指尖朝前、相机在上面时的左右。</p>"
+  },
+  {
+   "number": 25,
+   "chapter": "横梁和相机盒",
+   "title": "扎住两条线",
+   "html": "<p class=\"quiet\">需要：2 条扎带、斜口钳</p><p>先把相机线的小插头从上面那块板的方孔里穿上来。</p><p>USB 线和相机线各落在板下面的一个 V 形槽里，每条线一条扎带：从一个缝穿下去，绕过线，从另一个缝穿上来，在上面拉紧。</p><p>拉紧以前，把线的外皮往小板的方向推一点，让里面的四根线松松的。</p><p>扎带头要剪平，不然相机放不平。</p>"
+  },
+  {
+   "number": 26,
+   "chapter": "导轨和夹指",
+   "title": "准备曲柄",
+   "html": "<p class=\"quiet\">需要：曲柄、滚轮、轴承 695ZZ、1 根 5×16 圆柱销、硅脂</p><p>从背面把轴承压进正中的孔，把圆柱销压进旁边的孔。圆柱销<b>压到底</b>，背面露出约 9 mm。</p><p>滚轮套在圆柱销上，点一滴硅脂。</p>"
+  },
+  {
+   "number": 27,
+   "chapter": "导轨和夹指",
+   "title": "装曲柄和导轨",
+   "html": "<p class=\"quiet\">需要：导轨和 2 个滑块、6 颗 M2×6 螺丝、1.5 mm 内六角扳手</p><p>扶直拨杆。轴承套在手柄前端的圆柱销上，滚轮卡进拨杆的叉口。</p><p>动一下拨杆，曲柄要跟着转。</p><p>导轨放进横梁的槽，用六颗 <b>M2×6</b> 固定。挡住螺丝的滑块先推开。</p><p><b>注意：</b>滑块不要推出导轨，钢珠会掉。</p>"
+  },
+  {
+   "number": 28,
+   "chapter": "导轨和夹指",
+   "title": "给转接板装上连杆",
+   "html": "<p class=\"quiet\">需要：2 块转接板、2 个连杆、2 颗 M3×10 沉头螺丝、2 mm 内六角扳手</p><p>先摸一摸转接板的槽，底和两边都要平，没有疙瘩。有一点渣，夹指就会歪。两块板一模一样。</p><p>每块转接板的底部只有一个孔。连杆有圆台的一头装这里，<b>圆台贴着转接板</b>，从平的一面拧一颗 <b>M3×10 沉头</b>螺丝。拧到不晃，但连杆还能靠自己的重量落下来。</p>"
+  },
+  {
+   "number": 29,
+   "chapter": "导轨和夹指",
+   "title": "装转接板",
+   "html": "<p class=\"quiet\">需要：8 颗 M2×6 螺丝、1.5 mm 内六角扳手</p><p>转接板套在滑块上，<b>矮的一条边都朝中间</b>，两块板的矮边相对着。槽很紧，进不去就刮一刮槽的两边，不要敲。</p><p>每块用四颗 <b>M2×6</b> 固定，对着角轮流拧紧。滑块里的螺纹只有 2.5 mm 深，不要用大力。螺丝头比板高一点，是对的，夹指底下留了四个小坑。</p><p><b>现在就要拧好。</b> 装上夹指以后，扳手够不到这些螺丝。</p><p><b>注意：</b>只能用 6 mm 长的。再长会顶到底，滑块就走不动。</p>"
+  },
+  {
+   "number": 30,
+   "chapter": "导轨和夹指",
+   "title": "接上曲柄",
+   "html": "<p class=\"quiet\">需要：2 颗 M3×8 沉头螺丝、2 mm 内六角扳手</p><p>把两块转接板往外推，两颗螺丝的位置就露出来。</p><p>两个连杆各用一颗 <b>M3×8 沉头</b>螺丝接到曲柄上，仍要能转动。<b>左边的接靠相机的一头，右边的接靠握把的一头。</b> 左右是拿着手柄、指尖朝前时的左右。</p><p>拉一下拨杆，两块转接板在正中碰到。推出去，两边张开，开得一样多。</p><p class=\"quiet\">卡住，或者碰到的地方不在正中：有一块转接板装反了，矮的一条边没有朝中间。</p><p class=\"quiet\">有刮擦声：相机盒的脚没有顶紧。先剪开盒里的两条扎带，取出小转接板和集线小板，扳手才够得到那两颗螺丝。推紧，拧好，再照原样装回去。</p>"
+  },
+  {
+   "number": 31,
+   "chapter": "导轨和夹指",
+   "title": "装夹指，扎线",
+   "html": "<p class=\"quiet\">需要：2 根装好的夹指、8 颗 M3×12 螺丝、2 条扎带、加长的 2.5 mm 内六角扳手、斜口钳</p><p><b>夹指 A 在右边，夹指 B 在左边，白点都朝相机一侧。</b> 左右是拿着手柄、指尖朝前时的左右。</p><p>每根夹指用四颗 <b>M3×12</b> 固定在转接板上，都从指尖那一头拧进去。先把线拿开，再对着角轮流拧紧。</p><p><b>螺丝拧好了才放线。</b> 四根线从前面那颗螺丝的头上绕过去，进两颗螺丝中间的小盒，再从小盒 <b>侧面的槽口</b> 出来。不要压在盒壁上，压着很快会断。线放好以后，在小坑的位置用笔画一下，就在那里扎一条扎带，头朝指尖，剪平，按进坑里。以后拉线，力就停在这里。</p><p>拉一下拨杆，两根夹指在正中合拢，软帽对齐。</p>"
+  },
+  {
+   "number": 32,
+   "chapter": "相机和最后几步",
+   "title": "插夹指线",
+   "html": "<p class=\"quiet\">需要：镊子</p><p>夹指 A 的线插进右边的插座，夹指 B 的线插进左边的，推到底。插不进就翻一面再试，不要硬塞。</p><p>慢慢开合十次，每次都开到底。线要松松地弯着，不能绷紧，不能碰到会动的零件，也不能被夹住。</p><p class=\"quiet\">以后线坏了，照“保养和维修”那一章换一根新的，不用焊。</p>"
+  },
+  {
+   "number": 33,
+   "chapter": "相机和最后几步",
+   "title": "装相机",
+   "html": "<p class=\"quiet\">需要：相机、4 颗 M2×6 螺丝、1.5 mm 内六角扳手</p><p>小插头插进相机背面，推到底。</p><p>相机放在四个柱子上，<b>插座在左边，也就是夹指 B 的一边</b>。拧四颗 <b>M2×6</b>，拧到相机不晃就停。</p><p><b>先不要扣后盖。</b> 插到电脑上，打开检查页看一眼：相机和两根夹指都在。</p>"
+  },
+  {
+   "number": 34,
+   "chapter": "相机和最后几步",
+   "title": "扣上后盖",
+   "html": "<p class=\"quiet\">需要：相机后盖</p><p>看一遍：没有线夹在盖子的边上。</p><p>后盖从镜头那一头套上，一直推到两边“咔”的一声。</p><p class=\"quiet\">要取下时，拉它的两侧，往镜头的方向退。</p>"
+  },
+  {
+   "number": 35,
+   "chapter": "相机和最后几步",
+   "title": "贴定位码",
+   "html": "<p class=\"quiet\">需要：定位码、哑面不干胶纸、剪刀、直尺</p><p>文件是软件包里“打印文件”、“标定”文件夹的 <b>定位码</b>。按原尺寸打印。先量纸上的线，它应该是 <b>100 mm</b>。沿灰线剪下第一行的五张。</p><table><thead><tr><th scope=\"col\">图里</th><th scope=\"col\">纸上写的</th><th scope=\"col\">贴在</th><th scope=\"col\">箭头朝</th></tr></thead><tbody><tr><td data-of=\"图里\">0</td><td data-of=\"纸上写的\">1 back</td><td data-of=\"贴在\">相机盒背面</td><td data-of=\"箭头朝\">朝上，离开握把</td></tr><tr><td data-of=\"图里\">1</td><td data-of=\"纸上写的\">1 left</td><td data-of=\"贴在\">后盖左侧</td><td data-of=\"箭头朝\">夹指尖</td></tr><tr><td data-of=\"图里\">2</td><td data-of=\"纸上写的\">1 right</td><td data-of=\"贴在\">后盖右侧</td><td data-of=\"箭头朝\">夹指尖</td></tr><tr><td data-of=\"图里\">3</td><td data-of=\"纸上写的\">1 top</td><td data-of=\"贴在\">后盖顶部</td><td data-of=\"箭头朝\">夹指尖</td></tr><tr><td data-of=\"图里\">4</td><td data-of=\"纸上写的\">1 handle</td><td data-of=\"贴在\">手柄背面</td><td data-of=\"箭头朝\">朝上，离开握把</td></tr></tbody></table><p class=\"quiet\">一行是一把夹爪。第二把用第二行。</p><p>最后把失手绳的扣子挂在手柄后面的小孔里。两条魔术贴扎带接成一圈，穿过绳子另一头的铁圈，用的时候套在手腕上。第三条用来扎绕好的 USB 线。</p>"
+  }
+ ]
+}

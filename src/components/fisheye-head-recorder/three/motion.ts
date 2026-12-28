@@ -8,6 +8,7 @@ import { between, fit, type Triple, type View } from './stage'
  *  Millimetres in the axes of the finished device: x to the wearer's left, y up, z forward. Times are shares of a step. */
 interface Add {
   readonly parts: readonly string[]
+  /** 'bend': wires and what hangs on them. They go from the bend `far` to the one of the step (see `bent` and Pose) */
   readonly by: string
   /** it comes from this side, from so far away */
   readonly from: readonly number[]
@@ -31,6 +32,8 @@ interface Step {
   readonly seconds: number
   readonly show: Readonly<Record<string, number>>
   readonly add: readonly Add[]
+  /** wires, and what hangs on them, that are bent all through the step (see Pose) */
+  readonly bent?: Readonly<Record<string, number>>
   /** screws and nuts, drawn in orange */
   readonly small: readonly string[]
   /** parts the step is about. Without it: what is added, or everything */
@@ -55,6 +58,17 @@ interface Apart {
 interface Plan {
   readonly steps: readonly Step[]
   readonly apart: readonly Apart[]
+  /** Parts that hang on wires: one place for every shape that the 3D file has for these wires. A part turns about a point, then moves */
+  readonly hangs: Readonly<
+    Record<
+      string,
+      {
+        readonly about: readonly number[]
+        readonly turns: readonly (readonly number[])[]
+        readonly moves: readonly (readonly number[])[]
+      }
+    >
+  >
   readonly pivots: Readonly<Record<string, readonly number[]>>
   readonly groups: Readonly<Record<string, string>>
 }
@@ -76,6 +90,8 @@ export interface Pose {
   /** 0: own colour, 1: paler */
   readonly pale: number
   readonly mark: number
+  /** How far wires are bent, and how far the part that hangs on them is from its own place. 0: not at all. Both always have the same value, so that no wire comes off */
+  readonly bend: number
 }
 
 /** how far an added part still is from its place, `f` of its way in */
@@ -137,8 +153,14 @@ export const motionOf = (kit: Kit): Motion => {
     const turn = new Quaternion()
     const own = adds[k].get(name) ?? []
     let alpha = since === undefined ? 0 : 1
+    const bent = step.bent?.[name] ?? 0
+    let bend = bent
     for (const add of own) {
       const [start, end] = add.time
+      if (add.by === 'bend') {
+        bend = mix(add.far, bent, smooth(span(f, start, end)))
+        continue
+      }
       const back = add.out ? 1 - span(f, add.out[0], add.out[1]) : 1
       const left = wayIn(add, Math.min(span(f, start, end), back), middle)
       if (since === start)
@@ -163,6 +185,7 @@ export const motionOf = (kit: Kit): Motion => {
       turn,
       pale: !about[k].size || about[k].has(name) ? 0 : 1,
       mark: step.small.includes(name) ? 1 : 0,
+      bend,
     }
   }
 
@@ -200,7 +223,14 @@ export const motionOf = (kit: Kit): Motion => {
         )
         if (slides) middle.addScaledVector(vec(slide), clamp(g / 0.3))
       }
-      return { alpha: 1, middle, turn: new Quaternion(), pale: 0, mark: 0 }
+      return {
+        alpha: 1,
+        middle,
+        turn: new Quaternion(),
+        pale: 0,
+        mark: 0,
+        bend: 0,
+      }
     },
     view: (k, f) => {
       const [first, ...later] = views[k]
@@ -223,7 +253,26 @@ export const blend = (a: Pose, b: Pose, amount: number): Pose => {
     turn: alone?.turn ?? a.turn.clone().slerp(b.turn, amount),
     pale: alone?.pale ?? mix(a.pale, b.pale, amount),
     mark: alone?.mark ?? mix(a.mark, b.mark, amount),
+    bend: alone?.bend ?? mix(a.bend, b.bend, amount),
   }
+}
+
+/** how far a part is from its own place while the wires that hold it are bent */
+const hung = (name: string, bend: number): Matrix4 => {
+  const way = PLAN.hangs[name]
+  const matrix = new Matrix4()
+  if (!way || !bend) return matrix
+  const { about, turns, moves } = way
+  const at = bend * (moves.length - 1)
+  const i = Math.min(moves.length - 2, Math.floor(at))
+  const turn = turnOf(turns[i]).slerp(turnOf(turns[i + 1]), at - i)
+  const point = vec(about)
+  return matrix.makeRotationFromQuaternion(turn).setPosition(
+    vec(moves[i])
+      .lerp(vec(moves[i + 1]), at - i)
+      .add(point)
+      .sub(point.clone().applyQuaternion(turn))
+  )
 }
 
 const there = new Matrix4()
@@ -237,12 +286,14 @@ export const put = (kit: Kit, name: string, pose: Pose): void => {
   if (!body.group.visible) return
   body.pale(pose.pale)
   body.mark(pose.mark)
+  body.bend(pose.bend)
   body.group.matrix
     .copy(there.makeTranslation(pose.middle))
     .multiply(back.makeRotationFromQuaternion(pose.turn))
     .multiply(
       back.makeTranslation(-body.middle.x, -body.middle.y, -body.middle.z)
     )
+    .multiply(hung(name, pose.bend))
   body.group.matrixWorldNeedsUpdate = true
 }
 
@@ -256,11 +307,13 @@ export const cloud = (
   return [...names].flatMap((name) => {
     const body = kit.bodies.get(name)
     if (!body) return []
-    const { middle, turn } = poseOf(name)
+    const { middle, turn, bend } = poseOf(name)
+    const hangs = hung(name, bend)
     const out: number[] = []
     for (let i = 0; i < body.points.length; i += 3)
       point
         .fromArray(body.points, i)
+        .applyMatrix4(hangs)
         .sub(body.middle)
         .applyQuaternion(turn)
         .add(middle)

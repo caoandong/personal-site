@@ -1,21 +1,16 @@
 import {
   BoxGeometry,
+  BufferAttribute,
   CatmullRomCurve3,
-  DataTexture,
   Group,
   InstancedMesh,
   Matrix4,
   Mesh,
-  NearestFilter,
   PlaneGeometry,
-  RedFormat,
   SphereGeometry,
-  type Texture,
   Vector3,
-  BufferAttribute,
 } from 'three'
 import { RoundedBoxGeometry } from 'three/examples/jsm/geometries/RoundedBoxGeometry.js'
-import data from '../data/strips.json'
 import {
   filmCoat,
   flexCoat,
@@ -23,40 +18,42 @@ import {
   LOOKS,
   makePiece,
   nubCoat,
-  plain,
   type Piece,
+  plain,
 } from './coats'
 import { clamp, ease } from './ease'
 import type { Kit } from './kit'
-import { STRIPS, type StripName } from './sheet'
-import { nubShape } from './strip'
+import { data, type Model } from './model'
+import { nubShape } from './nub'
+import { makeValues, SIDE } from './pad'
 
-/** A glass ball rolls over the hand. It rests on what it touches, and sinks into the soft skin by a fraction of a millimetre */
+/** A glass ball rolls over the palm. It rests on what it touches, and sinks into the soft skin by a fraction of a millimetre */
 export interface Ball {
   readonly piece: Piece
   /** where it is after so many seconds, and what the skin feels. weight 0: nothing touches */
   readonly roll: (seconds: number, weight: number) => void
 }
 
-const RADIUS = 21
+const RADIUS = 19
 /** depth of the dent, mm */
 const DENT = 0.9
 /** time for one round, s */
-const ROUND = 17
-/** where the ball goes on the open hand */
+const ROUND = 18
+/** where the ball goes on the open hand, x and y */
 const WAY = [
-  [-14, 34],
-  [-15, 62],
-  [-17, 92],
-  [-20, 122],
-  [-19, 148],
-  [-6, 164],
-  [7, 148],
-  [9, 122],
-  [14, 94],
-  [27, 72],
-  [26, 44],
-  [8, 26],
+  [20, 18],
+  [16, 42],
+  [2, 74],
+  [-7, 104],
+  [-10, 130],
+  [-9, 158],
+  [-20, 178],
+  [-35, 168],
+  [-37, 140],
+  [-33, 112],
+  [-14, 84],
+  [14, 62],
+  [27, 38],
 ] as const
 
 export const makeBall = (kit: Kit): Ball => {
@@ -70,26 +67,25 @@ export const makeBall = (kit: Kit): Ball => {
     true,
     'centripetal'
   )
-  const skins = STRIPS.flatMap((name) => {
-    const strip = kit.strips.get(name)
-    if (!strip) return []
-    const { places, normals } = strip.feel()
-    return [
-      {
-        strip,
-        places: places.slice(),
-        normals: normals.slice(),
-        values: new Float32Array(strip.contacts.length),
-      },
-    ]
-  })
-  // the ball also rests on the bare cloth between the strips
+  const skins = [...kit.strips.values()].flatMap(({ pads }) =>
+    pads.map((pad) => {
+      const points = pad.points()
+      return {
+        pad,
+        points,
+        places: Float32Array.from(points.flatMap(({ at }) => at.toArray())),
+        values: new Float32Array(SIDE * SIDE),
+      }
+    })
+  )
+  // the ball also rests on the bare cloth between the pads
   const cloth = kit.pieces.get('glove')?.group.children[0]
   const knit =
     cloth instanceof Mesh ? cloth.geometry.getAttribute('position').array : []
 
-  /** height of the middle of the ball above x, y when it just touches */
+  /** height of the middle of the ball at x, y when it just touches. The palm looks towards −z */
   const rest = (x: number, y: number): number => {
+    let height = -Infinity
     let least = Infinity
     const feel = (list: ArrayLike<number>, dent: number): void => {
       for (let i = 0; i < list.length; i += 3) {
@@ -103,7 +99,8 @@ export const makeBall = (kit: Kit): Ball => {
     }
     for (const { places } of skins) feel(places, DENT)
     feel(knit, 0)
-    return least
+    height = least
+    return height
   }
 
   // heights along the way once and for all, a little smoothed: the ball has some mass
@@ -121,7 +118,7 @@ export const makeBall = (kit: Kit): Ball => {
     }
     return new Vector3(point.x, point.y, sum / weight)
   })
-  const centre = new Vector3()
+  const [centre, away] = [new Vector3(), new Vector3()]
 
   return {
     piece,
@@ -132,21 +129,14 @@ export const makeBall = (kit: Kit): Ball => {
       if (!a || !b) return
       centre.lerpVectors(a, b, at - i)
       mesh.position.copy(centre)
-      for (const { strip, places, normals, values } of skins) {
-        for (let k = 0; k < values.length; k++) {
-          const dx = centre.x - (places[3 * k] ?? 0)
-          const dy = centre.y - (places[3 * k + 1] ?? 0)
-          const dz = centre.z - (places[3 * k + 2] ?? 0)
-          const far = Math.hypot(dx, dy, dz)
-          const facing =
-            dx * (normals[3 * k] ?? 0) +
-              dy * (normals[3 * k + 1] ?? 0) +
-              dz * (normals[3 * k + 2] ?? 0) >
-            0
-          const dent = facing ? RADIUS - far : 0
-          values[k] = weight * clamp(Math.max(0, dent) / (1.5 * DENT)) ** 0.7
+      for (const { pad, points, values } of skins) {
+        for (const { row, column, at: point, up } of points) {
+          away.subVectors(centre, point)
+          const dent = away.dot(up) > 0 ? RADIUS - away.length() : 0
+          values[row * SIDE + column] =
+            weight * clamp(Math.max(0, dent) / (1.5 * DENT)) ** 0.7
         }
-        strip.press(values)
+        pad.press(values)
       }
     },
   }
@@ -156,37 +146,29 @@ export const makeBall = (kit: Kit): Ball => {
 export interface Sample {
   readonly piece: Piece
   readonly show: (seconds: number | undefined) => void
-  /** corners for the camera */
-  readonly points: readonly number[]
 }
 
 const POINTS = 8
 const HALF = POINTS / 2
 /** layers from below, mm */
-const LAYERS = { shell: 0.9, flex: 0.11, film: 0.05, cover: 0.2, nub: 0.5 }
+const LAYERS = { cloth: 0.9, flex: 0.11, film: 0.08, cover: 0.5, nub: 0.5 }
 const PLATE = 0.9
 /** a nub shortens by so much under the plate, and leans by so much when it is pulled: more than a real one, so that the eye sees it */
 const PRESSED = 0.11
 const LEAN = 0.42
-/** touch points of the fingertip that the picture on the board is taken from, mm */
-const CORNER = [
-  data.points.finger[2]?.x[0] ?? 0,
-  data.points.finger[2]?.y[0] ?? 0,
-] as const
 
-export const makeSample = (front: Texture): Sample => {
+export const makeSample = (model: Model): Sample => {
+  const field = data.field.finger
+  const [px, py] = [field.px, field.py]
   const [shell, flex, thin, thick, glass] = [
     plain(LOOKS.shell),
-    flexCoat(front),
+    flexCoat(model.pictures.top),
     plain(LOOKS.silicone),
     nubCoat(),
     glassCoat(0.9),
   ]
-  const values = new Uint8Array(POINTS * POINTS)
-  const picture = new DataTexture(values, POINTS, POINTS, RedFormat)
-  picture.minFilter = picture.magFilter = NearestFilter
-  picture.unpackAlignment = 1
-  const film = filmCoat(picture)
+  const values = makeValues()
+  const film = filmCoat(values.picture)
 
   const group = new Group()
   const add = (mesh: Mesh, z: number): Mesh => {
@@ -195,25 +177,30 @@ export const makeSample = (front: Texture): Sample => {
     group.add(mesh)
     return mesh
   }
-  const wide = POINTS + 1.1
+  const [wide, long] = [POINTS * px, POINTS * py]
   const base = add(
     new Mesh(
-      new RoundedBoxGeometry(wide, wide, LAYERS.shell, 4, 0.16),
+      new RoundedBoxGeometry(wide + 1.2, long + 1.2, LAYERS.cloth, 4, 0.16),
       shell.material
     ),
-    -LAYERS.shell / 2
+    -LAYERS.cloth / 2
   )
   base.castShadow = true
   let z = 0
-  const board = new PlaneGeometry(wide - 0.1, wide - 0.1)
+  const board = new PlaneGeometry(wide + 1.1, long + 1.1)
   const at = board.getAttribute('position')
   const uv = new Float32Array(2 * at.count)
+  // the middle of the fingertip's touch points, on the sheet
+  const [x0 = 0, y0 = 0] = data.sheet.finger
+  const middle = [
+    x0 + ((field.x[7] ?? 0) + (field.x[8] ?? 0)) / 2,
+    y0 +
+      (data.sheet.start[2] ?? 0) +
+      ((field.y[7] ?? 0) + (field.y[8] ?? 0)) / 2,
+  ] as const
   for (let i = 0; i < at.count; i++)
     uv.set(
-      [
-        (CORNER[0] + 7.5 + at.getX(i)) / 100,
-        (CORNER[1] + 7.5 + at.getY(i)) / 100,
-      ],
+      [(middle[0] + at.getX(i)) / 100, (middle[1] + at.getY(i)) / 100],
       2 * i
     )
   board.setAttribute('uv', new BufferAttribute(uv, 2))
@@ -221,17 +208,20 @@ export const makeSample = (front: Texture): Sample => {
   add(new Mesh(board, flex.material), z)
 
   z += LAYERS.film
-  const black = new PlaneGeometry(POINTS + 0.4, POINTS + 0.4)
+  const black = new PlaneGeometry(wide + 0.4, long + 0.4)
   const cell = new Float32Array(4 * 4)
   const corner = black.getAttribute('position')
   for (let i = 0; i < 4; i++)
-    cell.set([corner.getX(i) + HALF, corner.getY(i) + HALF, 1, 1], 4 * i)
+    cell.set(
+      [corner.getX(i) / px + HALF, corner.getY(i) / py + HALF, px, py],
+      4 * i
+    )
   black.setAttribute('cell', new BufferAttribute(cell, 4))
   add(new Mesh(black, film.material), z)
 
   const cover = add(
     new Mesh(
-      new BoxGeometry(POINTS + 0.4, POINTS + 0.4, LAYERS.cover),
+      new BoxGeometry(wide + 0.4, long + 0.4, LAYERS.cover),
       thin.material
     ),
     z + LAYERS.cover / 2 + 0.01
@@ -247,24 +237,25 @@ export const makeSample = (front: Texture): Sample => {
   group.add(nubs)
 
   const plate = new Mesh(
-    new RoundedBoxGeometry(POINTS + 1.6, POINTS + 1.6, PLATE, 5, 0.2),
+    new RoundedBoxGeometry(wide + 1.6, long + 1.6, PLATE, 5, 0.2),
     glass.material
   )
   plate.renderOrder = 6
   group.add(plate)
   const matrix = new Matrix4()
+  const seen = new Float32Array(SIDE * SIDE)
 
   const set = (down: number, pull: number, lift: number): void => {
     const height = LAYERS.nub - PRESSED * down
     const lean = LEAN * pull
     for (let i = 0; i < count; i++) {
-      const x = 2 * (i % (POINTS / 2)) - HALF + 1
-      const y = 2 * Math.floor(i / (POINTS / 2)) - HALF + 1
-      const fat = 1.7 * (1 + 0.09 * down)
+      const x = (2 * (i % HALF) - HALF + 1) * px
+      const y = (2 * Math.floor(i / HALF) - HALF + 1) * py
+      const [w, l] = [2.1 * (1 + 0.09 * down), 2 * (1 + 0.09 * down)]
       // prettier-ignore
       matrix.set(
-        fat, 0, lean, x,
-        0, fat, 0, y,
+        w, 0, lean, x,
+        0, l, 0, y,
         0, 0, height, top,
         0, 0, 0, 1
       )
@@ -272,26 +263,17 @@ export const makeSample = (front: Texture): Sample => {
     }
     nubs.instanceMatrix.needsUpdate = true
     plate.position.set(lean, 0, top + height + PLATE / 2 + lift)
-    for (let i = 0; i < values.length; i++) {
-      const ahead = (i % POINTS) % 2 ? 1 : -1
-      values[i] = Math.round(255 * clamp(0.62 * down + 0.36 * pull * ahead))
-    }
-    picture.needsUpdate = true
+    for (let row = 0; row < POINTS; row++)
+      for (let column = 0; column < POINTS; column++) {
+        const ahead = column % 2 ? 1 : -1
+        seen[row * SIDE + column] = clamp(0.62 * down + 0.36 * pull * ahead)
+      }
+    values.set(seen)
   }
   set(0, 0, 0)
 
-  const half = POINTS / 2 + 1.1
   return {
     piece: makePiece(group, [shell, flex, film, thin, thick, glass]),
-    points: [-half, half].flatMap((x) =>
-      [-half, half].flatMap((y) =>
-        [-LAYERS.shell, top + LAYERS.nub + PLATE + 1.4].flatMap((h) => [
-          x,
-          y,
-          h,
-        ])
-      )
-    ),
     show: (seconds) => {
       if (seconds === undefined) return set(1, 1, 0)
       // press, let go, press and pull, let go
@@ -312,16 +294,4 @@ export const makeSample = (front: Texture): Sample => {
       set(down, pull, lift)
     },
   }
-}
-
-/** the touch points of a fingertip, for the camera and for the place of the sample */
-export const tipOf = (
-  kit: Kit,
-  name: StripName
-): { readonly points: readonly number[] } => {
-  const strip = kit.strips.get(name)
-  if (!strip) return { points: [] }
-  const { places } = strip.feel()
-  const tip = strip.contacts.flatMap(({ row }, i) => (row >= 22 ? [i] : []))
-  return { points: tip.flatMap((i) => [...places.slice(3 * i, 3 * i + 3)]) }
 }

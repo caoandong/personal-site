@@ -1,0 +1,121 @@
+/* The frame of a page about one device. What stands in it uses --bar, --edge, --text, --gap and, on phones, --picture */
+
+.page {
+  --bar: 64px;
+  --edge: max(24px, calc((100vw - max(1240px, 60vw)) / 2));
+  --text: 20.5em;
+  --gap: 40px;
+  font-family:
+    var(--font-sans), 'PingFang SC', 'HarmonyOS Sans SC', MiSans,
+    'Microsoft YaHei', 'Noto Sans SC', 'Noto Sans CJK SC', system-ui, sans-serif;
+  font-size: clamp(18px, 12px + 0.42vw, 21px);
+  line-height: 1.85;
+  text-autospace: normal;
+  line-break: strict;
+}
+
+/* Chinese titles end their lines after a comma or a space, not within a word */
+.page :is(h1, h2, h3) {
+  font-weight: 300;
+  line-height: 1.3;
+  text-wrap: balance;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+  color: var(--heading);
+}
+
+.page h1 {
+  font-size: var(--font-size-h1-md);
+}
+
+.page h2 {
+  font-size: clamp(28px, 2.5vw, 36px);
+}
+
+.page h3 {
+  font-size: clamp(24px, 2vw, 28px);
+}
+
+.page :is(h1, h2, h3) + p {
+  margin-top: 0.8em;
+}
+
+.page p {
+  text-wrap: pretty;
+}
+
+.page a {
+  position: relative;
+  text-decoration: underline;
+  text-decoration-color: var(--grey-2);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.3em;
+}
+
+.page a:hover {
+  text-decoration-color: currentColor;
+}
+
+/* easy to hit with a finger */
+.page a::after,
+.bar button::after {
+  content: '';
+  position: absolute;
+  inset: -5px;
+}
+
+.bar button {
+  position: relative;
+}
+
+/* a quiet line below a text */
+.page .note {
+  margin-top: 1.2em;
+  font-size: 0.84em;
+  color: var(--grey-1);
+}
+
+/* back, light or dark */
+
+.bar {
+  position: sticky;
+  z-index: 3;
+  top: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: var(--bar);
+  padding: 0 var(--edge);
+  background: var(--background);
+}
+
+.foot {
+  position: relative;
+  z-index: 2;
+  padding: 40px var(--edge) 56px;
+  font-size: 0.84em;
+  color: var(--grey-1);
+  background: var(--background);
+}
+
+@media (max-width: 899px) {
+  .page {
+    --bar: 56px;
+    --text: none;
+    --picture: 55svh;
+    font-size: 17px;
+    line-height: 1.8;
+  }
+
+  .page h1 {
+    font-size: 36px;
+  }
+
+  .page h2 {
+    font-size: clamp(25px, 7.6vw, 28px);
+  }
+
+  .page h3 {
+    font-size: 24px;
+  }
+}

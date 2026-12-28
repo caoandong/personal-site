@@ -6,7 +6,8 @@ import { HandGripper } from '@/components/universal-hand-gripper/HandGripper'
 
 const path = '/writing/universal-hand-gripper'
 const title = '通用手持夹爪'
-const description = '用手采集机器人的训练数据。三维模型、物料清单和装配步骤。'
+const description =
+  '拿在手里做动作，录下来，机械臂照着学。PiPER、Metal、YAM 三种前端，有零件清单、焊接、装配步骤、测试、标定和日常使用。'
 const images = [
   { url: `${path}/preview.jpg`, width: 1200, height: 630, alt: title },
 ]
@@ -28,5 +29,10 @@ export const metadata: Metadata = {
 }
 
 export default function Page() {
-  return <HandGripper />
+  return (
+    <>
+      <link rel="license" href={`${path}/licenses.txt`} />
+      <HandGripper />
+    </>
+  )
 }
