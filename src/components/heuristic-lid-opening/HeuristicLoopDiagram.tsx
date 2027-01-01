@@ -9,7 +9,7 @@ const emptySubscribe = () => () => {}
 
 const CAPTIONS: Record<Exclude<NodeId, null> | 'default', string> = {
   default:
-    'The policy runs on the robot. Between runs, Astra looks at the failures and changes the policy.',
+    'The Python policy maps camera images, calibration and robot signals to actions. Astra edits the code between rollouts. No neural nets run on the robot.',
   dataset:
     'We replayed ten failures from the bench, varied the box position, lighting and camera angle, and held back a separate set of trials.',
   policy:
@@ -55,7 +55,7 @@ export function HeuristicLoopDiagram() {
           viewBox="0 0 760 278"
           role="img"
           aria-label="Heuristic Learning loop: dataset, code policy, AST regularizer, and offline agent optimizer"
-          className="w-full select-none overflow-visible"
+          className="hidden w-full select-none overflow-visible sm:block"
         >
           {/* Forward wires: Dataset -> Policy -> Audit */}
           <path
@@ -74,7 +74,7 @@ export function HeuristicLoopDiagram() {
             strokeLinejoin="round"
           />
           <text x="245" y="84" textAnchor="middle" fill={c.muted} fontSize="10" fontFamily="ui-monospace, SFMono-Regular, monospace">
-            raw obs
+            inputs
           </text>
 
           <path
@@ -203,13 +203,13 @@ export function HeuristicLoopDiagram() {
               POLICY = CODE
             </text>
             <text x="300" y="88" fill={c.ink} fontSize="13.5" fontWeight="500">
-              Pure NumPy + OpenCV
+              NumPy + OpenCV
             </text>
             <text x="300" y="108" fill={c.muted} fontSize="11">
-              1,108 LOC · 34 scalars
+              1,108 lines · 34 parameters
             </text>
             <text x="300" y="125" fill={c.muted} fontSize="11">
-              0 NNs · 0 LLMs · 4 ms
+              No neural nets
             </text>
           </g>
 
@@ -263,15 +263,35 @@ export function HeuristicLoopDiagram() {
               OPTIMIZER = AGENT (OFFLINE)
             </text>
             <text x="282" y="225" fill={c.ink} fontSize="13.5" fontWeight="500">
-              GPT Astra
+              GPT Astra (offline)
             </text>
             <text x="282" y="244" fill={c.muted} fontSize="11">
               reads traces and edits code
             </text>
           </g>
         </svg>
+        <div className="sm:hidden">
+          {([
+            ['dataset', 'MuJoCo + real trials', 'Observations'],
+            ['policy', 'Python policy', 'Action'],
+            ['audit', 'Check the result', 'Failed rollout'],
+            ['optimizer', 'Astra edits the policy', ''],
+          ] as const).map(([id, label, output]) => (
+            <div key={id} className="text-center">
+              <button
+                type="button"
+                aria-pressed={active === id}
+                onClick={() => toggle(id)}
+                className="w-full rounded-lg border border-border bg-background py-2.5 text-sm text-heading aria-pressed:border-current"
+              >
+                {label}
+              </button>
+              {output && <div className="py-1 text-xs text-muted-foreground">↓ {output}</div>}
+            </div>
+          ))}
+        </div>
       </div>
-      <figcaption className="text-sm text-muted-foreground">
+      <figcaption aria-live="polite" className="text-sm text-muted-foreground">
         {active ? CAPTIONS[active] : CAPTIONS.default}
       </figcaption>
     </figure>

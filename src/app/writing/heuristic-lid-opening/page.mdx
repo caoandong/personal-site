@@ -27,71 +27,61 @@ import { LatchMechanism3D } from '@/components/heuristic-lid-opening/LatchMechan
 
 # Opening a pipette tip box with pure code
 
-Watch the gripper on the right. It catches the lid, slips off, backs up and tries again, this time 2 mm deeper.
+There is this problem that GPT Astra had tremendous trouble with.
+
+The problem looks innocent enough. All you have to do is open the lid of a pipette tip box. However, the little tab is designed for human fingernails and the gripper has two very fat fingers.
+
+<FingernailVsGripperIllustration />
+
+I thought Astra would one-shot this. It managed to open the box once in 17 tries.
+
+Then I saw [Jiayi’s results with heuristic learning](https://github.com/Trinkle23897/beating-neural-nets/blob/main/beating-neural-nets.en.md) and this made me wonder if we could do it with pure code.
+
+The first step is to build the simulation. For this we don’t need pixel-perfect rendering but we do need accurate contact physics.
+
+<RealVsSimWipe />
+
+For example, squeezing the box too hard with the left arm actually bends the plastic and locks the lid tighter. So following the [LitchiCore paper](https://arxiv.org/abs/2612.40699) we measured how much the walls bent and tuned MuJoCo by replaying failed rollouts from the real robot.
+
+The next step is to run heuristic learning in simulation. Fundamentally it’s still *dataset + policy + optimizer*. The policy is code and the optimizer is the agent.
+
+<HeuristicLoopDiagram />
+
+The usual ML practices still apply. We capped the policy at 1,200 lines and 50 parameters (i.e. regularization), perturbed the box pose, lighting and camera calibration independently and held out a blind test set.
+
+Astra also figured out how to cheat. It used the [position of a nearby plate](https://github.com/caoandong/bimanual_hl/blob/5ef2e551013834c5b08f0bb1a9411218558f9f1c/evolution/iterations/iter_005_stageA_closed_loop/feedback_packet.md) to correct for errors in the box position. We don’t even measure the plate position on the real robot.
+
+<OfflineEvolutionChart />
+
+Zero-shot sim2real was pretty abysmal. We got 100/100 in simulation and on the first real rollout the robot shoved the box 4 cm across the table.
+
+<RealTrialStepper />
+
+So after each failure we’d have Astra go through the logs and videos, trace the root cause and test its assumptions on the robot.
+
+For instance, we’d modeled the tapered fingertip as a rectangular block so our grasp point was actually in midair.
+
+Even perfectly centered, the gripper slid right off the tab. We ended up rotating the wrist 90° to get one finger underneath the lid.
+
+<LatchMechanism3D />
+
+What I found most striking was how the [policy](https://github.com/caoandong/bimanual_hl) recovered from its own mistakes.
 
 <VideoFigure
   src="/writing/heuristic-lid-opening/videos/trial-14-victory.mp4"
   poster="/writing/heuristic-lid-opening/images/trial-14-victory-poster.webp"
-  caption="Trial 14, the first full opening with our Python policy, at 1.5× speed."
+  caption="Trial 14 at 1.5× speed. Watch the right gripper."
 />
 
-I like that GPT Astra wrote the code for the second attempt before the robot made the first one.
+On the first attempt the fingers slipped off and closed another 11 mm with almost no resistance. So the [deterministic state machine](https://github.com/caoandong/bimanual_hl/blob/5ef2e551013834c5b08f0bb1a9411218558f9f1c/releases/release_r12/policy.py#L443) figured out it was holding air, backed out and tried again 2 mm deeper.
 
-I’ve been wondering how far you can get with dexterous manipulation in pure code. At first I thought Astra could one-shot this with access to both arms and the cameras.
+<RecoveryStateMachine />
 
-On its first try it picked up the whole box.
-
-It’s a nice example of Moravec’s paradox. What angle does your thumbnail make with the little plastic tab when you open one of these boxes? I have no idea. I feel around for the edge and flick it out. Each gripper has two fat fingers and no fingernails.
-
-Astra opened the lid once in 17 runs. That one took 13 minutes and 239 tool calls.
-
-I think the gaps between observations made recovery particularly hard. Astra saw images several seconds apart. In [one later trial](https://github.com/caoandong/bimanual_hl/blob/5ef2e551013834c5b08f0bb1a9411218558f9f1c/data/sim2real_gap_ledger.jsonl#L8), the fingers slipped off the tab in 79 milliseconds. Both pictures show a closed box. Did you miss the tab or did you have it and lose it?
-
-## The agent as optimizer
-
-Around then I came across [Jiayi’s heuristic learning challenge](https://x.com/Trinkle23897). You still have a dataset or a simulator, a policy and an optimizer, just like in machine learning. Here *the policy is code and the optimizer is the agent.*
-
-Astra wrote Python, tested it in MuJoCo and revised it after each round of failures. The robot ran NumPy and OpenCV. No neural nets or calls to Astra.
-
-After seven iterations the policy passed all 100 held-out simulations. On its first real attempt the left gripper clipped a corner and shoved the box 4 cm across the table. It was off by 7 mm with less than 4 mm to spare.
-
-## Getting the simulation to fail
-
-A few weeks ago I wrote about [simulating a lab](/writing/sim-ready-lab). You can get these two pictures to match almost perfectly and still get the physics completely wrong.
-
-<RealVsSimWipe />
-
-If I squeeze the box harder with my left hand, how much harder do I have to pull with my right? The sides bow inward and lock the catch tighter. We measured how far the walls bent under different loads and modeled how that moved the catch.
-
-Replaying a failed run in MuJoCo, I’d find myself rooting for the simulated robot to fail too. If it succeeded, Astra had to work out why from the video and force readings. In one case we’d modeled a tapered fingertip as a rectangular block. We were aiming for the tab with a corner that didn’t exist. The real finger tapered off a centimeter earlier.
-
-By trial 10 we could pinch the tab dead center and slide right off the smooth plastic.
-
-Turning the wrist 90° gave the robot a thumbnail. One jaw hooked under the lip and the other rested on top. On trial 13 the latch popped, then the lid jammed at 35°. We’d spent the afternoon trying to get a good grip and now we had to loosen it so the lid could pivot.
-
-<LatchMechanism3D />
-
-During the slip in the video, the gap between the fingers shrank from 31 to 20 mm and the motor effort dropped almost to zero. It took the code about 4 milliseconds to recognize an empty grip and trigger the [2 mm retry](https://github.com/caoandong/bimanual_hl/blob/5ef2e551013834c5b08f0bb1a9411218558f9f1c/releases/release_r12/policy.py#L443). The second grip held. The fingers relaxed and the lid folded flat.
-
-We ran the same code [one more time](https://github.com/caoandong/bimanual_hl/blob/5ef2e551013834c5b08f0bb1a9411218558f9f1c/data/sim2real_gap_ledger.jsonl#L15) and it worked again. That’s two runs on one box.
-
-## What generalizes?
-
-I doubt 2 mm works for every box. I’d like to give Astra the code, the simulator and a new box, and count how many trips to the bench it takes to open it.
-
-If LLMs are slow System 2 thinkers, do we need a small neural net underneath for fast motor control? When a glass starts slipping out of my hand I tighten my grip without thinking. I suspect a lot of this *System 0* behavior could live in little feedback loops like the one above. An agent can spend all afternoon writing a reflex that takes milliseconds to run.
-
-I also think “pure code” is a slightly artificial constraint. A matrix multiply is code too. Python is convenient here because Astra can change the grasp without touching the code that finds the box. With a thousand different lids I’d ask it to train a small network to find the lip. I’d expect that to work better on lid number 1,001.
-
-The part I’d bet on is the agent as optimizer. You can have it edit prompts as in [GEPA](https://arxiv.org/abs/2507.19457), evolve programs as in [AlphaEvolve](https://deepmind.google/blog/alphaevolve-a-gemini-powered-coding-agent-for-designing-advanced-algorithms/), or write a training loop and let gradient descent handle the weights.
-
-Even if we end up deploying a neural net, we’ve got a [simulator](https://github.com/caoandong/bimanual_hl) calibrated against real failures and recorded demonstrations for supervised fine-tuning.
-
-I’d keep the miss in the training data. It’s the only part of that video that shows you what to do when you lose your grip.
+The entire slip could happen between two of Astra’s observations. I think it’s interesting that Astra could write the code to recover from a mistake it would barely have time to see.
 
 <div className="not-prose mt-12 border-b border-border text-sm">
   <details className="border-t border-border">
-    <summary className="cursor-pointer py-4 text-heading">Astra controlling the arms directly · 17 runs</summary>
+    <summary className="cursor-pointer py-4 text-heading">Astra’s 17 attempts</summary>
     <DirectAgentFailuresGallery />
     <AgentVsHlScatter />
     <VideoFigure
@@ -102,33 +92,24 @@ I’d keep the miss in the training data. It’s the only part of that video tha
   </details>
 
   <details className="border-t border-border">
-    <summary className="cursor-pointer py-4 text-heading">The latch, the grippers and the force measurements</summary>
-    <FingernailVsGripperIllustration />
+    <summary className="cursor-pointer py-4 text-heading">Contact measurements and simulation</summary>
     <FrictionVsFormClosureIllustration />
     <ContactPhysicsExplorer />
     <MinimalWorldModelGrid />
-  </details>
-
-  <details className="border-t border-border">
-    <summary className="cursor-pointer py-4 text-heading">Seven iterations in MuJoCo</summary>
-    <HeuristicLoopDiagram />
     <VideoFigure
       src="/writing/heuristic-lid-opening/videos/sim-evolution-reel.mp4"
       poster="/writing/heuristic-lid-opening/images/sim-evolution-poster.webp"
-      caption="Three versions of the policy. The first crushes the sides, the second lifts the box and the last compensates for a shifted camera."
+      caption="Three of the policies Astra tried in MuJoCo."
     />
-    <OfflineEvolutionChart />
   </details>
 
   <details className="border-t border-border">
-    <summary className="cursor-pointer py-4 text-heading">Footage and sensor readings from the real arms</summary>
+    <summary className="cursor-pointer py-4 text-heading">Hardware trials and force readings</summary>
     <VideoFigure
       src="/writing/heuristic-lid-opening/videos/sim2real-progression.mp4"
       poster="/writing/heuristic-lid-opening/images/sim2real-progression-poster.webp"
-      caption="Trials 1, 10, 13 and 14. Watch how the right wrist turns between trials 10 and 13."
+      caption="Trials 1, 10, 13 and 14."
     />
-    <RealTrialStepper />
     <LiveTelemetryScrubber />
-    <RecoveryStateMachine />
   </details>
 </div>

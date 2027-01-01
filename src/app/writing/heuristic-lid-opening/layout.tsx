@@ -3,7 +3,7 @@ import { Stagger } from '@/components/AnimateIn'
 import { prose } from '@/lib/typography'
 
 const description =
-  'GPT Astra opened the lid once in 17 tries. Then we had it write a Python policy. The interesting part was watching the robot lose its grip and try again.'
+  'GPT Astra opened a pipette tip box once in 17 tries. So we tried having Astra write the controller in Python and tested it in MuJoCo and on the real arms.'
 
 export const metadata: Metadata = {
   title: 'Opening a pipette tip box with pure code - Antonio Cao',

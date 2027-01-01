@@ -42,8 +42,8 @@ const REAL_MILESTONES: MilestoneTrial[] = [
     img: '/writing/heuristic-lid-opening/images/real-t01-shove.webp',
     headline: 'The gripper clips a corner',
     detail:
-      'The box was 7.2 mm from where we thought it was. The gripper pushed it about 4 cm, then the controller blocked the next move.',
-    meta: '11/11 replay · 0 faults',
+      'We were off by 7.2 mm with only 3.9 mm to spare. The next move violated a height limit we’d left out of the simulation.',
+    meta: 'Zero-shot',
   },
   {
     trial: 'Trial #4',
@@ -52,7 +52,7 @@ const REAL_MILESTONES: MilestoneTrial[] = [
     img: '/writing/heuristic-lid-opening/images/real-t04-slide.webp',
     headline: 'The left arm holds the base',
     detail:
-      'The left arm slides the box into position. The right gripper gets a command above its speed limit.',
+      'The simulator accepted a gripper speed of 0.43. The hardware driver capped it at 0.20.',
     meta: '42/42 replay · 0 faults',
   },
   {
@@ -103,12 +103,12 @@ const REAL_MILESTONES: MilestoneTrial[] = [
     headline: 'The lid folds flat on the second try',
     detail:
       'The right gripper reaches 2 mm deeper and lifts the lid. Two cameras confirm that the yellow rack is exposed.',
-    meta: '65/65 replay · 1,253 SHA-256 logs · 0 faults',
+    meta: 'Trial 15 also succeeded',
   },
 ]
 
 export function RealTrialStepper() {
-  const [idx, setIdx] = useState(REAL_MILESTONES.length - 1)
+  const [idx, setIdx] = useState(0)
   const cur = REAL_MILESTONES[idx]
 
   return (
@@ -118,6 +118,7 @@ export function RealTrialStepper() {
           <button
             key={m.trial}
             type="button"
+            aria-pressed={idx === i}
             onClick={() => setIdx(i)}
             className={`rounded-md px-2.5 py-1.5 font-mono text-xs transition-colors ${
               idx === i

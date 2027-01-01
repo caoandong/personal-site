@@ -39,25 +39,21 @@ export function FingernailVsGripperIllustration() {
 
   return (
     <figure className="not-prose my-12 space-y-2.5">
-      <div className="overflow-hidden rounded-xl border border-border/70 bg-foreground/[0.025] px-4 py-6 sm:px-8">
+      <div className="grid overflow-hidden rounded-xl border border-border/70 bg-foreground/[0.025] sm:grid-cols-2">
         <svg
-          viewBox="0 0 760 280"
+          viewBox="0 0 380 260"
           role="img"
-          aria-label="Minimalist vector comparison of a human fingernail flicking a 14 mm pipette tip box latch versus oversized parallel robot jaws"
-          className="w-full select-none overflow-visible"
+          aria-label="A fingernail pulls the tab outward and up."
+          className="w-full select-none"
         >
-          {/* Center divider */}
-          <line x1="380" y1="22" x2="380" y2="258" stroke={c.hairline} strokeDasharray="3 4" />
-
-          {/* ==================== LEFT: HUMAN FINGERNAIL ==================== */}
           <text
             x="24"
             y="30"
             fill={c.muted}
-            fontSize="10.5"
+            fontSize="13"
             fontFamily="ui-monospace, SFMono-Regular, monospace"
           >
-            01 · HUMAN FINGERNAIL
+            FINGERNAIL
           </text>
 
           {/* Table baseline */}
@@ -106,7 +102,7 @@ export function FingernailVsGripperIllustration() {
           ))}
 
           {/* Translucent lid (slightly lifting around rear hinge at x=316, y=134) */}
-          <g transform="rotate(-7 316 134)">
+          <g transform="rotate(2.5 316 134)">
             <path
               d="M 137 134 L 143 92 L 310 92 L 316 134 Z"
               fill={c.lidFill}
@@ -164,22 +160,27 @@ export function FingernailVsGripperIllustration() {
           />
 
           {/* Dimension callouts */}
-          <text x="116" y="78" textAnchor="middle" fill={c.blue} fontSize="10" fontFamily="ui-monospace, SFMono-Regular, monospace">
+          <text x="116" y="78" textAnchor="middle" fill={c.blue} fontSize="13" fontFamily="ui-monospace, SFMono-Regular, monospace">
             flex 3 mm + lift
           </text>
-          <text x="226" y="246" textAnchor="middle" fill={c.muted} fontSize="10" fontFamily="ui-monospace, SFMono-Regular, monospace">
+          <text x="226" y="246" textAnchor="middle" fill={c.muted} fontSize="13" fontFamily="ui-monospace, SFMono-Regular, monospace">
             4.5–7.5 N with outward flex
           </text>
-
-          {/* ==================== RIGHT: FAT PARALLEL GRIPPER ==================== */}
+        </svg>
+        <svg
+          viewBox="380 0 380 260"
+          role="img"
+          aria-label="The right gripper pinches the narrow tab. The left gripper fits around the base."
+          className="w-full select-none border-t border-border/70 sm:border-t-0 sm:border-l"
+        >
           <text
             x="408"
             y="30"
             fill={c.muted}
-            fontSize="10.5"
+            fontSize="13"
             fontFamily="ui-monospace, SFMono-Regular, monospace"
           >
-            02 · PARALLEL ROBOT JAWS (FRONT VIEW)
+            GRIPPER
           </text>
 
           {/* Table baseline */}
@@ -234,7 +235,7 @@ export function FingernailVsGripperIllustration() {
           <rect x="674" y="142" width="18" height="62" rx="3" fill={c.jawFill} opacity={0.22} stroke={c.inkSoft} strokeWidth="1.1" strokeDasharray="3 2" />
           {/* 3.9 mm clearance markers */}
           <line x1="466" y1="142" x2="474" y2="142" stroke={c.red} strokeWidth="1.5" />
-          <text x="454" y="130" textAnchor="middle" fill={c.red} fontSize="9.5" fontFamily="ui-monospace, SFMono-Regular, monospace">
+          <text x="454" y="130" textAnchor="middle" fill={c.red} fontSize="13" fontFamily="ui-monospace, SFMono-Regular, monospace">
             3.9 mm
           </text>
 
@@ -263,17 +264,17 @@ export function FingernailVsGripperIllustration() {
           <line x1="554" y1="168" x2="586" y2="168" stroke={c.ink} strokeWidth="1.1" />
           <line x1="554" y1="164" x2="554" y2="172" stroke={c.ink} strokeWidth="1.1" />
           <line x1="586" y1="164" x2="586" y2="172" stroke={c.ink} strokeWidth="1.1" />
-          <text x="570" y="182" textAnchor="middle" fill={c.ink} fontSize="10" fontFamily="ui-monospace, SFMono-Regular, monospace">
+          <text x="570" y="182" textAnchor="middle" fill={c.ink} fontSize="13" fontFamily="ui-monospace, SFMono-Regular, monospace">
             14 mm tab
           </text>
 
-          <text x="570" y="246" textAnchor="middle" fill={c.muted} fontSize="10" fontFamily="ui-monospace, SFMono-Regular, monospace">
-            smooth PP (μ ≈ 0.25) · collar 5.3 mm wider than lid
+          <text x="570" y="246" textAnchor="middle" fill={c.muted} fontSize="13" fontFamily="ui-monospace, SFMono-Regular, monospace">
+            base 5.3 mm wider than lid
           </text>
         </svg>
       </div>
       <figcaption className="text-sm text-muted-foreground">
-        A thumbnail can pull the tab outward while lifting. The left gripper barely fits around the wider base.
+        The tab is 14 mm wide. The other arm has 3.9 mm on either side to get around the box.
       </figcaption>
     </figure>
   )

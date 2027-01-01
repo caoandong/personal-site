@@ -184,7 +184,7 @@ export function OfflineEvolutionChart() {
 
   return (
     <div className="not-prose my-12 space-y-4">
-      <div className="inline-flex gap-1 rounded-lg bg-foreground/[0.06] p-1">
+      <div className="inline-flex flex-wrap gap-1 rounded-lg bg-foreground/[0.06] p-1">
         <button
           type="button"
           onClick={() => setMetric('suites')}
@@ -194,7 +194,7 @@ export function OfflineEvolutionChart() {
               : 'text-muted-foreground hover:text-heading'
           }`}
         >
-          Orthogonal suites
+          Success rate
         </button>
         <button
           type="button"
@@ -205,34 +205,34 @@ export function OfflineEvolutionChart() {
               : 'text-muted-foreground hover:text-heading'
           }`}
         >
-          LOC &amp; scalar regularization
+          Policy size
         </button>
       </div>
 
-      <div className="rounded-xl bg-foreground/[0.03] p-5">
+      <div className="rounded-xl bg-foreground/[0.03] p-2 sm:p-5">
         {metric === 'suites' ? (
           <>
             <div className="mb-3 flex flex-wrap gap-x-5 gap-y-1 text-xs text-muted-foreground">
               <span className="inline-flex items-center gap-1.5">
                 <i className="inline-block h-2.5 w-2.5 rounded-xs" style={{ background: c.blue }} />
-                dev64 nominal
+                Standard (64 trials)
               </span>
               <span className="inline-flex items-center gap-1.5">
                 <i className="inline-block h-2.5 w-2.5 rounded-xs" style={{ background: c.amber }} />
-                stress32 (CAN jitter)
+                Sensor delays (32)
               </span>
               <span className="inline-flex items-center gap-1.5">
                 <i className="inline-block h-2.5 w-2.5 rounded-xs" style={{ background: c.green }} />
-                droop8 (+45 mm shift)
+                Camera shift (8)
               </span>
             </div>
-            <svg viewBox={`0 0 ${W} ${H}`} className="w-full overflow-visible">
+            <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-label="Success rate by iteration. Sensor delay tests improve from 1 of 32 to 32 of 32. Camera shift tests improve from 2 of 8 to 8 of 8." className="w-full overflow-visible">
               {[0, 25, 50, 75, 100].map((v) => {
                 const y = mt + ph * (1 - v / 105)
                 return (
                   <g key={v}>
                     <line x1={ml} x2={W - mr} y1={y} y2={y} stroke={v === 0 ? c.axis : c.grid} />
-                    <text x={ml - 8} y={y + 4} textAnchor="end" fill={c.muted} fontSize="10" fontFamily="ui-monospace, SFMono-Regular, monospace">
+                    <text x={ml - 8} y={y + 4} textAnchor="end" fill={c.muted} fontSize="14">
                       {v}%
                     </text>
                   </g>
@@ -264,11 +264,8 @@ export function OfflineEvolutionChart() {
                         />
                       )
                     })}
-                    <text x={cx} y={mt + ph + 16} textAnchor="middle" fill={c.ink} fontSize="9.8" fontFamily="ui-monospace, SFMono-Regular, monospace">
-                      i{String(i).padStart(2, '0')}
-                    </text>
-                    <text x={cx} y={mt + ph + 30} textAnchor="middle" fill={c.muted} fontSize="8.6">
-                      {d.label.split('·')[0].trim()}
+                    <text x={cx} y={mt + ph + 23} textAnchor="middle" fill={c.ink} fontSize="15">
+                      {['Initial', 'A', 'B', 'C', 'D', 'Timing', 'Vision', 'Final'][i]}
                     </text>
                   </g>
                 )
@@ -318,7 +315,7 @@ export function OfflineEvolutionChart() {
       </div>
       <p className="text-sm text-muted-foreground">
         {metric === 'suites'
-          ? 'All four grasps worked in the initial 64 tests. Delaying sensor updates and shifting the overhead camera exposed the differences.'
+          ? 'All four grasps (A–D) passed the standard tests. With realistic delays, a timeout stopped 31 of 32 runs for D. Waiting longer for fresh readings fixed it.'
           : 'Blue shows lines of control code and green shows lines of OpenCV code. We allowed up to 50 adjustable parameters.'}
       </p>
     </div>

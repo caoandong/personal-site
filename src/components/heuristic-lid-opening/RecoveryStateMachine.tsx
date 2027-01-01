@@ -9,7 +9,7 @@ type StepId = 'attempt1' | 'diagnose' | 'regrip' | 'pop' | 'slack' | 'done' | nu
 
 const STEP_INFO: Record<Exclude<StepId, null> | 'default', string> = {
   default:
-    'Trial 14. Select a step to see what the gripper sensed and how the code responded.',
+    'Trial 14. Select any step to see the sensor readings.',
   attempt1:
     'The gripper closes on the lid at 31.2 mm. As it lifts, the gap shrinks to 20.4 mm and the effort drops.',
   diagnose:
@@ -58,7 +58,7 @@ export function RecoveryStateMachine() {
           viewBox="0 0 760 225"
           role="img"
           aria-label="Deterministic self-recovery state machine from Trial 14"
-          className="w-full select-none overflow-visible"
+          className="hidden w-full select-none overflow-visible sm:block"
         >
           {/* Main forward path: attempt1 -> diagnose -> pop -> slack -> done */}
           <path d="M 148 64 L 194 64" fill="none" stroke={c.wire} strokeWidth="1.25" />
@@ -96,10 +96,10 @@ export function RecoveryStateMachine() {
           </text>
 
           {[
-            { id: 'attempt1' as const, x: 16, y: 28, w: 132, h: 72, tag: 'ENGAGE', title: 'Sandwich bite', sub: 's33 / s38', accent: c.blue },
-            { id: 'diagnose' as const, x: 194, y: 28, w: 138, h: 72, tag: '4 MS CHECK', title: 'classify_latch()', sub: 'gap + effort + J5', accent: c.amber },
-            { id: 'pop' as const, x: 382, y: 28, w: 116, h: 72, tag: 'UNHOOK', title: 'Pop latch', sub: '11.0 -> 4.5 N', accent: c.green },
-            { id: 'slack' as const, x: 542, y: 28, w: 114, h: 72, tag: 'SWEEP', title: '35° slack', sub: '|J5| <= 1.09', accent: c.green },
+            { id: 'attempt1' as const, x: 16, y: 28, w: 132, h: 72, tag: 'ENGAGE', title: 'Grip the lid', sub: 'First try / retry', accent: c.blue },
+            { id: 'diagnose' as const, x: 194, y: 28, w: 138, h: 72, tag: 'CHECK', title: 'classify_latch()', sub: 'gap + effort + J5', accent: c.amber },
+            { id: 'pop' as const, x: 382, y: 28, w: 116, h: 72, tag: 'UNHOOK', title: 'Pop latch', sub: '11.0 → 4.5 N', accent: c.green },
+            { id: 'slack' as const, x: 542, y: 28, w: 114, h: 72, tag: 'SWEEP', title: 'Relax grip', sub: 'at 35°', accent: c.green },
           ].map((n) => (
             <g
               key={n.id}
@@ -174,15 +174,40 @@ export function RecoveryStateMachine() {
               REGRIP
             </text>
             <text x="108" y="177" fill={c.ink} fontSize="12" fontWeight="500">
-              dx += 2.0 mm
+              2 mm deeper
             </text>
             <text x="108" y="192" fill={c.muted} fontSize="10">
               open 45 mm
             </text>
           </g>
         </svg>
+        <ol className="space-y-1 sm:hidden">
+          {([
+            ['attempt1', 'Grip the lid', '31.2 mm'],
+            ['diagnose', 'Empty grip', '20.4 mm'],
+            ['regrip', 'Retry', '2 mm deeper'],
+            ['pop', 'Latch opens', '11 → 4.5 N'],
+            ['slack', 'Loosen grip', '35°'],
+            ['done', 'Lid folds flat', '180°'],
+          ] as const).map(([id, label, reading]) => (
+            <li key={id}>
+              <button
+                type="button"
+                aria-pressed={active === id}
+                onClick={() => toggle(id)}
+                className="flex w-full items-center gap-3 rounded-md px-2 py-2.5 text-left text-sm text-heading aria-pressed:bg-background"
+              >
+                <span aria-hidden="true" style={{ color: id === 'regrip' || id === 'diagnose' ? c.amber : id === 'attempt1' ? c.blue : c.green }}>
+                  {id === 'regrip' ? '↻' : '●'}
+                </span>
+                {label}
+                <span className="ml-auto font-mono text-xs text-muted-foreground">{reading}</span>
+              </button>
+            </li>
+          ))}
+        </ol>
       </div>
-      <figcaption className="text-sm text-muted-foreground">
+      <figcaption aria-live="polite" className="text-sm text-muted-foreground">
         {active ? STEP_INFO[active] : STEP_INFO.default}
       </figcaption>
     </figure>
