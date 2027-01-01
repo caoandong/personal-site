@@ -6,6 +6,11 @@ export interface Post {
 
 export const posts: Post[] = [
   {
+    slug: 'heuristic-lid-opening',
+    title: 'Opening a pipette tip box with pure code',
+    date: '2026-12-31',
+  },
+  {
     slug: 'sim-ready-lab',
     title: 'Building a realistic wet lab simulation with agents',
     date: '2026-12-08',
