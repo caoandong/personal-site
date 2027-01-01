@@ -38,21 +38,21 @@ const REAL_MILESTONES: MilestoneTrial[] = [
   {
     trial: 'Trial #1',
     release: 'release_sim_v1 · zero-shot',
-    tag: 'CV + Floor',
+    tag: 'Position',
     img: '/writing/heuristic-lid-opening/images/real-t01-shove.webp',
-    headline: '-7.2 mm X bias shoves the 3.9 mm/side collar',
+    headline: 'The gripper clips a corner',
     detail:
-      '100/100 in blind sim, failed on Step 11 on real hardware. The flared grey collar only leaves 3.9 mm per side for Metal, and the sim lacked Rust’s z_min = -0.035 m keep_in floor.',
+      'The box was 7.2 mm from where we thought it was. The gripper pushed it about 4 cm, then the controller blocked the next move.',
     meta: '11/11 replay · 0 faults',
   },
   {
     trial: 'Trial #4',
     release: 'release_r3',
-    tag: 'Protocol',
+    tag: 'Speed',
     img: '/writing/heuristic-lid-opening/images/real-t04-slide.webp',
-    headline: 'First full Metal base pin + 4-step slide on a +17° box',
+    headline: 'The left arm holds the base',
     detail:
-      'Closed-loop wrist jaw-bisector servoing nailed the base dead-center (81.0 mm, -1.00 N·m) and slid cleanly to the work pose — then tripped a PiPER gripper speed cap (0.43 > 0.20).',
+      'The left arm slides the box into position. The right gripper gets a command above its speed limit.',
     meta: '42/42 replay · 0 faults',
   },
   {
@@ -60,9 +60,9 @@ const REAL_MILESTONES: MilestoneTrial[] = [
     release: 'release_r4',
     tag: 'Calibration',
     img: '/writing/heuristic-lid-opening/images/real-t05-piper-arrived.webp',
-    headline: 'PiPER arrives dead-center — exposes a 259 px calibration bug',
+    headline: 'The wrist camera puts the latch too low',
     detail:
-      'PiPER parked right in front of the latch, revealing that S4D’s 8-corner wrist calibration had saturated its Z bound (+50.5 mm). Restoring the 55-landmark fit locked it sub-millimeter.',
+      'The camera calibration put the tab 259 pixels below its actual position in the image. We recalibrated with 55 reference points.',
     meta: '40/40 replay · 0 faults',
   },
   {
@@ -70,39 +70,39 @@ const REAL_MILESTONES: MilestoneTrial[] = [
     release: 'release_r8',
     tag: 'Contact',
     img: '/writing/heuristic-lid-opening/images/real-t09-lock.webp',
-    headline: '0.0 mm lateral lock and solid 13.5 mm tab bites (x3)',
+    headline: 'The fingers catch the tab three times',
     detail:
-      'Post-slide overview re-lock and true fingertip geometry put both jaws dead-center on the 14 mm hanging U-loop. Pulling 8 mm straight outward yanked the jaws off the 2.5 mm tab before lifting.',
+      'The grip holds until the arm pulls too far out before it starts to lift.',
     meta: '87/87 replay · 0 faults',
   },
   {
     trial: 'Trial #10',
     release: 'release_r9',
-    tag: 'Friction Wall',
+    tag: 'Slip',
     img: '/writing/heuristic-lid-opening/images/real-t10-slip.webp',
-    headline: 'Horizontal side-pinch hits the μ ≈ 0.25 polypropylene ceiling',
+    headline: 'The gripper slides up the tab',
     detail:
-      'Full 65-step pipeline ran with zero blocks, yet roll=0° horizontal jaws simply slid straight up the smooth plastic tab without popping the catch. Time to ditch friction-closure.',
+      'The fingers slide along the smooth plastic and clear the top of the lid. The latch stays closed.',
     meta: '65/65 replay · 0 faults',
   },
   {
     trial: 'Trial #13',
     release: 'release_r11',
-    tag: 'Breakthrough',
+    tag: 'Hinge',
     img: '/writing/heuristic-lid-opening/images/real-t13-bind.webp',
-    headline: '+90° vertical sandwich pops the latch on Attempt #1 — then binds at 35°',
+    headline: 'The latch opens and the hinge binds',
     detail:
-      'After bridging a 126.3 mm clamped Rust IK trap at J2=0, the vertical jaw sandwich snapped the latch open immediately (force dropped 12.7 -> 2.5 N). Rigid clamping past 30° hit |J5| = 3.84 > 3.80 N·m.',
+      'The wrist keeps the same angle while the lid pivots. Torque reaches 3.84 N·m, just above the 3.80 N·m limit.',
     meta: '59/59 replay · 0 faults',
   },
   {
     trial: 'Trial #14',
-    release: 'release_r12 · VICTORY',
-    tag: '180° Open',
+    release: 'release_r12',
+    tag: 'Open',
     img: '/writing/heuristic-lid-opening/images/real-t14-done180.webp',
-    headline: 'Auto-regrip -> latch pop -> 35° slack -> 180° flat open (DONE)',
+    headline: 'The lid folds flat on the second try',
     detail:
-      'Attempt #1 slipped; classify_latch() caught it in 4 ms, shifted +2 mm deeper, popped the latch, opened to 33.5 mm at 35° (cutting sweep |J5| by 72%), lowered Metal’s rear jaw, and verified all 96 tips on two cameras.',
+      'The right gripper reaches 2 mm deeper and lifts the lid. Two cameras confirm that the yellow rack is exposed.',
     meta: '65/65 replay · 1,253 SHA-256 logs · 0 faults',
   },
 ]
@@ -353,7 +353,7 @@ export function LiveTelemetryScrubber() {
       </div>
 
       <p className="text-sm text-muted-foreground">
-        Raw live-robot telemetry aligned to final latch clamp (t = 0 s). Drag the cursor to -8 s to watch Trial #14’s Attempt #1 slip and automatic +2 mm regrip, then drag to +5 s to see Trial #13 spike to 3.84 N·m while Trial #14 glides at ≤ 1.09 N·m.
+        Zero marks the final grasp in each trial. At −8 seconds you can see the slip in trial 14. At +5 seconds compare the wrist torque in trials 13 and 14.
       </p>
     </div>
   )

@@ -273,7 +273,7 @@ export function FingernailVsGripperIllustration() {
         </svg>
       </div>
       <figcaption className="text-sm text-muted-foreground">
-        Pure-vector cutaway of why this tiny lab task hurts: a human fingernail easily flexes the 14 mm tab outward while lifting, whereas parallel robot jaws have 3.9 mm per side around the flared collar and slide right off the smooth lid.
+        A thumbnail can pull the tab outward while lifting. The left gripper barely fits around the wider base.
       </figcaption>
     </figure>
   )
@@ -299,7 +299,7 @@ export function FrictionVsFormClosureIllustration() {
 
           {/* ==================== LEFT: 0° FRICTION SIDE-PINCH ==================== */}
           <text x="20" y="28" fill={c.amber} fontSize="10.5" fontFamily="ui-monospace, SFMono-Regular, monospace">
-            BEFORE · 0° FRICTION SIDE-PINCH (TRIALS #7–#10)
+            BEFORE · PINCH THE TAB (TRIALS #7–#10)
           </text>
 
           <line x1="32" y1="236" x2="328" y2="236" stroke={c.hairline} strokeWidth="1.2" />
@@ -339,7 +339,7 @@ export function FrictionVsFormClosureIllustration() {
 
           {/* ==================== RIGHT: +90° VERTICAL FORM-CLOSURE ==================== */}
           <text x="382" y="26" fill={c.green} fontSize="10.5" fontFamily="ui-monospace, SFMono-Regular, monospace">
-            AFTER · +90° FORM-CLOSURE SANDWICH + 35° SLACK (TRIAL #14)
+            AFTER · HOOK UNDER THE LIP (TRIAL #14)
           </text>
 
           <line x1="382" y1="242" x2="740" y2="242" stroke={c.hairline} strokeWidth="1.2" />
@@ -426,7 +426,7 @@ export function FrictionVsFormClosureIllustration() {
         </svg>
       </div>
       <figcaption className="text-sm text-muted-foreground">
-        Pure-vector cutaway of the turning point: rotating PiPER +90° switches from slippery friction-closure (left) to a top-and-bottom mechanical sandwich (right), while opening to 33.5 mm at 35° frees the 1-DoF hinge so the lid folds flat to 180°.
+        Turning the wrist lets the lower jaw support the lid from underneath. The plastic can slide along the jaw as the lid turns.
       </figcaption>
     </figure>
   )

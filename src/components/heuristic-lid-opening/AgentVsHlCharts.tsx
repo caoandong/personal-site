@@ -44,7 +44,7 @@ export function AgentVsHlScatter() {
       ? {
           id: 'release_r12 (Trial #14)',
           meta: '81.5 s · 65 steps · 7 image looks · 0 faults · 4 ms/step',
-          note: 'Same model (GPT Astra), moved offline to write 1,108 lines of pure Python + OpenCV. Self-recovered from Attempt #1 slip and flipped the lid 180° flat.',
+          note: 'The robot recovered from a slip and folded the lid flat on its second attempt.',
         }
       : (() => {
           const r = LID_DATA.agentRuns.find((x) => x.id === hovered)
@@ -62,19 +62,19 @@ export function AgentVsHlScatter() {
         <div className="mb-3 flex flex-wrap items-center gap-x-5 gap-y-1.5 text-xs text-muted-foreground">
           <span className="inline-flex items-center gap-1.5">
             <i className="inline-block h-2.5 w-2.5 rounded-full" style={{ background: c.green }} />
-            Zero-NN HL code (180° open)
+            Python policy (trial 14)
           </span>
           <span className="inline-flex items-center gap-1.5">
             <i className="inline-block h-2.5 w-2.5 rounded-full" style={{ background: c.amber }} />
-            Direct VLM opened (1/17)
+            Astra opened the lid (1/17)
           </span>
           <span className="inline-flex items-center gap-1.5">
             <i className="inline-block h-2.5 w-2.5 rounded-full" style={{ background: c.red }} />
-            Direct VLM HW fault (9/17)
+            Hardware fault (9/17)
           </span>
           <span className="inline-flex items-center gap-1.5">
             <i className="inline-block h-2.5 w-2.5 rounded-full" style={{ background: c.muted }} />
-            Direct VLM failed clean (7/17)
+            Stayed closed without a fault (7/17)
           </span>
         </div>
 
@@ -162,7 +162,7 @@ export function AgentVsHlScatter() {
         )}
       </div>
       <p className="text-sm text-muted-foreground">
-        All 17 prior direct online GPT Astra runs (2.13 hours, 2,653 tool calls, 1/17 opened, 9/17 hardware faults) versus the frozen zero-NN code policy distilled offline by the exact same model.
+        Each dot represents one run. The green dot shows trial 14 alone, after 13 earlier trials with the Python policy.
       </p>
     </div>
   )
@@ -318,8 +318,8 @@ export function OfflineEvolutionChart() {
       </div>
       <p className="text-sm text-muted-foreground">
         {metric === 'suites'
-          ? 'All four Round-1 creative branches saturated dev64 (100%), so orthogonal stress tests did the real selection: Stage A fixed CAN jitter (1/32 -> 32/32), then Stage B fixed +45 mm overhead camera droop (2/8 -> 8/8) with control frozen.'
-          : 'Hard parsimony budgets (control LOC in blue, OpenCV LOC in green, <=50 scalars) act as structural regularization — preventing lookup tables and forcing general geometric laws.'}
+          ? 'All four grasps worked in the initial 64 tests. Delaying sensor updates and shifting the overhead camera exposed the differences.'
+          : 'Blue shows lines of control code and green shows lines of OpenCV code. We allowed up to 50 adjustable parameters.'}
       </p>
     </div>
   )

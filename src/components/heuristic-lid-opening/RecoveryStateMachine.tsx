@@ -9,19 +9,19 @@ type StepId = 'attempt1' | 'diagnose' | 'regrip' | 'pop' | 'slack' | 'done' | nu
 
 const STEP_INFO: Record<Exclude<StepId, null> | 'default', string> = {
   default:
-    'Live deterministic recovery recorded in Trial #14: Attempt #1 actually slipped off the lid, and 26 lines of contact classification caught it in 4 ms, adjusted +2 mm deeper, and nailed Attempt #2.',
+    'Trial 14. Select a step to see what the gripper sensed and how the code responded.',
   attempt1:
-    's33–s34 (Attempt #1): PiPER sandwiches the lid (31.2 mm, -2.09 N·m) and pulls pop1, but the jaws slip into empty air (20.4 mm, -0.16 N·m).',
+    'The gripper closes on the lid at 31.2 mm. As it lifts, the gap shrinks to 20.4 mm and the effort drops.',
   diagnose:
-    's35 (4 ms self-diagnosis): classify_latch() checks gap < 20.6 mm & effort < 0.18 N·m and deterministically emits State.EMPTY — zero VLM latency, zero guesswork.',
+    'With a gap below 20.6 mm and motor effort below 0.18 N·m, the controller concludes the jaws are empty.',
   regrip:
-    's36–s37 (geometric fallback): opens to 45 mm, backs out to safe approach (z = 80.4 mm), increments dx = +2.0 mm deeper into the front lid skirt, and re-enters.',
+    'The gripper opens, backs away and reaches 2 mm farther in.',
   pop:
-    's38–s40 (Attempt #2 pop): locks solidly at 31.5 mm / -2.09 N·m and snaps the catch open (force drops 11.0 -> 4.5 N).',
+    'The second grip holds at 31.5 mm. The force drops from 11 to 4.5 N as the catch releases.',
   slack:
-    's42–s48 (35° slack + 65° lower_brace): opens jaws to 33.5 mm so the hinge pivots freely (|J5| <= 1.09 N·m) while Metal steps down below 27 mm to clear the inverted lid.',
+    'The jaws open to 33.5 mm to let the lid pivot. The left hand moves down to clear the hinge.',
   done:
-    's56–s64 (180° flat + dual proof): both arms withdraw, overview + metal_wrist independently verify exposed yellow wells + 9 mm grid periodicity -> DONE.',
+    'Two cameras check for the exposed yellow rack and the 9 mm spacing of the wells.',
 }
 
 function usePalette() {
@@ -194,40 +194,40 @@ export function MinimalWorldModelGrid() {
     <div className="not-prose my-12 grid gap-3 sm:grid-cols-2">
       <div className="rounded-xl border border-border/70 bg-foreground/[0.025] p-5">
         <div className="font-mono text-xs uppercase tracking-wider text-muted-foreground">
-          Thought crucial · turned out ignorable
+          What we could simplify
         </div>
         <ul className="mt-3 space-y-2.5 text-sm text-body">
           <li>
-            <span className="font-normal text-heading">Photorealistic RGB &amp; visual DR.</span>{' '}
-            Calibrated homography + blue-channel level sets + 9 mm well-pitch autocorrelation hit 13/13 (0 FP) on real bench photos.
+            <span className="font-normal text-heading">Rendering.</span>{' '}
+            We could detect the open box by looking for the yellow rack and the spacing of the wells.
           </li>
           <li>
-            <span className="font-normal text-heading">Rigid overhead camera mounts.</span>{' '}
-            Our overhead gooseneck drooped +30.4 mm overnight; locking fine geometry to bolted wrist cameras made +45 mm ray shifts harmless.
+            <span className="font-normal text-heading">The overhead camera.</span>{' '}
+            The mount sagged 30 mm overnight. We used the wrist cameras for the final approach.
           </li>
           <li>
-            <span className="font-normal text-heading">Micro-tuning side-pinch friction.</span>{' '}
-            Switching from 0° friction pinch to +90° form-closure made the exact PP friction coefficient almost irrelevant.
+            <span className="font-normal text-heading">Friction.</span>{' '}
+            Once the lower jaw supported the lid, our estimate of the friction coefficient mattered much less.
           </li>
         </ul>
       </div>
 
       <div className="rounded-xl border border-border/70 bg-foreground/[0.025] p-5">
         <div className="font-mono text-xs uppercase tracking-wider text-heading">
-          Ignored at first · decided everything
+          What we had to model
         </div>
         <ul className="mt-3 space-y-2.5 text-sm text-body">
           <li>
-            <span className="font-normal text-heading">Form-closure grasp topology.</span>{' '}
-            One +90° wrist roll turned a ±1 mm slippery pinch into a ±20 mm mechanical sandwich with +12.6 mm arm clearance.
+            <span className="font-normal text-heading">The lip.</span>{' '}
+            The lower jaw had to fit between the lid and the wider base.
           </li>
           <li>
-            <span className="font-normal text-heading">Exact controller IK &amp; safety contract.</span>{' '}
-            Clamped Rust DLS IK from J2=0 rest (126.3 mm trap), z=-0.035 m floor, speed ≤ 0.20, and 4-point capsules belong inside the world model.
+            <span className="font-normal text-heading">Motion limits.</span>{' '}
+            The real controller rejected paths that the simulator allowed, including one that dipped below the height limit.
           </li>
           <li>
-            <span className="font-normal text-heading">Millimeter fingertip taper &amp; 35° slack.</span>{' '}
-            Fixing a +10 mm phantom toe and opening to 33.5 mm at 35° cut sweep |J5| by 72% (3.84 → 1.09 N·m).
+            <span className="font-normal text-heading">The hinge.</span>{' '}
+            After the latch opened the lid needed room to turn between the jaws.
           </li>
         </ul>
       </div>

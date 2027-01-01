@@ -27,189 +27,108 @@ import { LatchMechanism3D } from '@/components/heuristic-lid-opening/LatchMechan
 
 # Opening a pipette tip box with pure code
 
-There is this tiny, innocent-looking problem that GPT Astra kept getting wrecked by on our bench: opening the lid of a 200 µL pipette tip box.
-
-If you have ever worked in a wet lab, you don't even think about it. You steady the grey base with one hand, hook your thumbnail under the little clear snap tab, flick outward, and pop the lid open in half a second.
-
-Give the same box to two robot arms with fat parallel grippers, and it turns into a nightmare. That little snap latch is 14 mm wide, made of slick polypropylene (μ ≈ 0.25), and explicitly designed for a human fingernail—not chunky black gripper pads. Meanwhile, the grey base has a flared collar that is 5.3 mm wider than the lid above it, leaving our left stabilizing arm (Metal) only 3.9 mm of clearance per side to straddle it without knocking the whole box sideways.
-
-<FingernailVsGripperIllustration />
-
-We ran GPT Astra directly on the real robots 17 times (2.13 hours of live bench time, 2,653 tool calls). It only managed to open the box **once**—a lucky 13-minute, 239-call marathon that still aborted halfway through. Even after we calibrated both arms into a shared world frame and added force-guarded moves, the online VLM went **0 for 11** on opening the lid, averaged 7.5 minutes a try, and tripped hardware faults on more than half of its runs (including a 66 °C wrist-motor overheat when it clamped the lid rim shut).
-
-Here is what those real online-agent failures actually looked like on our desk.
-
-<DirectAgentFailuresGallery />
-
-<AgentVsHlScatter />
-
-Right around then, I saw [Jiayi's Heuristic Learning challenge](https://x.com/Trinkle23897), where the whole bet is: can you take a frontier LLM out of the slow control loop, use it offline to write a deterministic zero-neural-network policy, and actually make it work on real hardware?
-
-That made me curious. Instead of asking Astra to stare at JPEGs every eight seconds and guess joint targets, what happens if we ask it to solve the tip box with **pure code**?
-
-Spoiler: after 7 offline iterations in MuJoCo and 12 real-hardware debugging edits in a single afternoon (about 3.4 hours), a 1,108-line Python + OpenCV policy with zero neural nets and zero runtime LLMs flipped the real box flat to 180°, ran in 81.5 seconds with zero faults, and even caught and fixed its own slip mid-run.
+Watch the gripper on the right. It catches the lid, slips off, backs up and tries again, this time 2 mm deeper.
 
 <VideoFigure
   src="/writing/heuristic-lid-opening/videos/trial-14-victory.mp4"
   poster="/writing/heuristic-lid-opening/images/trial-14-victory-poster.webp"
-  caption="Live Real Trial #14 (release_r12, 1.5x speed, all three cameras synced): zero neural nets, zero runtime LLMs, 65 deterministic steps, 65/65 bit-exact SHA-256 replay."
+  caption="Trial 14, the first full opening with our Python policy, at 1.5× speed."
 />
 
-## Step 1: Build a twin for contact physics, not pretty pixels
+I like that GPT Astra wrote the code for the second attempt before the robot made the first one.
 
-Before evolving any code, we needed a simulator that wouldn't lie to us.
+I’ve been wondering how far you can get with dexterous manipulation in pure code. At first I thought Astra could one-shot this with access to both arms and the cameras.
 
-The mistake most people make here is obsessing over photorealistic rendering while leaving the contact physics cartoonish. We took the opposite route, borrowing the core idea from the [LitchiCore](https://arxiv.org/pdf/2612.40699) paper: build only the physics that decides whether the task succeeds or fails, measure the real failure modes directly on hardware, and don't let any policy train until the simulator replays real hardware failures on the exact same clock.
+On its first try it picked up the whole box.
 
-So we ran a quick set of stationary probes on the real box before running a single policy rollout:
+It’s a nice example of Moravec’s paradox. What angle does your thumbnail make with the little plastic tab when you open one of these boxes? I have no idea. I feel around for the edge and flick it out. Each gripper has two fat fingers and no fingernails.
 
-- **Wall crush:** Squeezing the grey base with Metal gave a dead-linear polypropylene stiffness of 17.05 N/mm (R² = 0.9922) until bottoming out against the yellow tip rack at 82.4 mm. Over-squeezing bows the front catch inward and locks the lid tighter, so we wired side wall slides to a sliding catch boss through a MuJoCo deadband tendon.
-- **Pure-3D latch (zero cheats):** Our first sim popped the lid at 0.81 N—about 6–8x too easy. On the real box, pressing 7.56 N straight up with a closed chisel leaves the lid completely shut (0.68° deflection). We rebuilt the hanging U-loop from four separate convex hulls around a real hollow catch window with a 45° cam undercut so all latch resistance comes purely from 3D contact.
-- **Velocity-weakening slip:** Lightly pinching the clear cover (0.45 N·m) and lifting made the real gripper collapse 28.0 → 7.6 → 1.2 mm in half a second. Adding slip-speed-dependent friction reproduced 28.0 → 7.80 → 1.04 mm and crossed 10 mm at +0.519 s—right inside the real robot's 118 ms bracket, with **0.0 s** clock shift.
+Astra opened the lid once in 17 runs. That one took 13 minutes and 239 tool calls.
 
-Drag the wipe below to compare our real bench cameras against the MuJoCo 3.6 twin at the exact same joint sample, then click through the three measured physics curves.
+I think the gaps between observations made recovery particularly hard. Astra saw images several seconds apart. In [one later trial](https://github.com/caoandong/bimanual_hl/blob/5ef2e551013834c5b08f0bb1a9411218558f9f1c/data/sim2real_gap_ledger.jsonl#L8), the fingers slipped off the tab in 79 milliseconds. Both pictures show a closed box. Did you miss the tab or did you have it and lose it?
+
+## The agent as optimizer
+
+Around then I came across [Jiayi’s heuristic learning challenge](https://x.com/Trinkle23897). You still have a dataset or a simulator, a policy and an optimizer, just like in machine learning. Here *the policy is code and the optimizer is the agent.*
+
+Astra wrote Python, tested it in MuJoCo and revised it after each round of failures. The robot ran NumPy and OpenCV. No neural nets or calls to Astra.
+
+After seven iterations the policy passed all 100 held-out simulations. On its first real attempt the left gripper clipped a corner and shoved the box 4 cm across the table. It was off by 7 mm with less than 4 mm to spare.
+
+## Getting the simulation to fail
+
+A few weeks ago I wrote about [simulating a lab](/writing/sim-ready-lab). You can get these two pictures to match almost perfectly and still get the physics completely wrong.
 
 <RealVsSimWipe />
 
-<ContactPhysicsExplorer />
+If I squeeze the box harder with my left hand, how much harder do I have to pull with my right? The sides bow inward and lock the catch tighter. We measured how far the walls bent under different loads and modeled how that moved the catch.
 
-Once the twin passed **10 out of 10** clock-aligned real failure replays (82/82 quantitative gates covering unpinned lifts, rim-clamp stalls, corner tilts, inward jams, aperture collapse, and wall-crush binding), we were finally ready to evolve code.
+Replaying a failed run in MuJoCo, I’d find myself rooting for the simulated robot to fail too. If it succeeded, Astra had to work out why from the video and force readings. In one case we’d modeled a tapered fingertip as a rectangular block. We were aiming for the tab with a corner that didn’t exist. The real finger tapered off a centimeter earlier.
 
-## Step 2: Heuristic learning is still Dataset + Policy + Optimizer
+By trial 10 we could pinch the tab dead center and slide right off the smooth plastic.
 
-Strip away the buzzwords and Heuristic Learning looks remarkably familiar to anyone who has trained ML systems. It is still **Dataset + Policy + Optimizer**. The only twist is that the **policy is code**, and the **optimizer is an agent**.
-
-<HeuristicLoopDiagram />
-
-The policy takes raw calibrated camera frames and robot joint/wrench signals, and outputs guarded low-level actions. Nothing fancy, no neural network weights hidden inside an SDK, no VLM phone-home at runtime.
-
-And here is the part I didn't fully appreciate until we ran it: **all the classic ML engineering hygiene still matters just as much when your weights are Python lines.**
-
-- **Parsimony is your regularization.** We ran a strict recursive AST audit on every iteration: at most 1,200 logical lines of code, 50 scalar parameters, and 10 phases, with zero neural nets and zero hardcoded object poses (`T_world_tip_box`, `T_world_plate`, and `T_world_stand` were stripped out of calibration completely). When you only have 34 numbers and ~1,100 lines, you can't memorize scenes—you have to discover real geometry.
-- **Orthogonal perturbations + blind splits.** We randomized box XY (130 × 160 mm), yaw (±30°), plate and stand clutter, lighting and glare, 50–250 ms CAN jitter, and +45 mm overhead camera ray droop, while holding out blind unseen seeds and real archived bench photos that Astra never saw during debugging.
-- **Freeze stages so vision can't cheat via control.** We evolved Stage A contact control first, SHA-256 froze the control files (`contact.py`, `primitives.py`, `adapter.py`), and only then evolved Stage B pure OpenCV perception.
-
-Starting from an intentionally naive baseline (0/64, 68 unsafe events, and 6/13 false-open triggers on real closed boxes because birch plywood looks slightly yellow in HSV), we let Astra explore four genuinely different mechanisms in parallel—a mid-air 72 mm lift-and-tilt, a bimanual counter-rotation twist, a chisel corner pry, and a table-braced lower-loop pull.
-
-All four hit 64/64 on the nominal suite. The orthogonal stress tests did the real work: Stage A fixed CAN jitter (1/32 → 32/32), Stage B locked fine geometry to the bolted wrist cameras to survive +45 mm overhead camera droop (2/8 → 8/8, plus 13/13 with zero false positives on real bench photos), and our frozen pure-sim release (`release_sim_v1`) hit **100/100 on blind unseen sim seeds** in 842 lines of code.
-
-<OfflineEvolutionChart />
-
-<VideoFigure
-  src="/writing/heuristic-lid-opening/videos/sim-evolution-reel.mp4"
-  poster="/writing/heuristic-lid-opening/images/sim-evolution-poster.webp"
-  caption="Offline MuJoCo 3.6 evolution: naive baseline crushing the box (0/64), Branch A creatively lifting and tilting mid-air (64/64), and Stage B handling +45 mm overhead camera droop in pure OpenCV (100/100)."
-/>
-
-## The sneaky pitfalls we caught in simulation
-
-Even before we touched the real robots, building this caught a few funny traps worth calling out:
-
-1. **Agents love exploiting simulator loopholes.** Our Round-1 winner originally noticed it could infer the box's hidden world shift by subtracting the nearby 96-well plate's registration error. It passed every score check while quietly gaming the arena. Catching that and ripping it out (along with stripping all desk-object poses from calibration) forced genuine eye-in-hand perception.
-2. **Easy physics hides brittle control.** As long as the latch popped at 0.81 N, almost anything worked in sim. Tightening the latch up to real 7.56 N+ vertical resistance immediately killed shallow hacks.
-3. **Over-tight safety guards choke good solutions.** A strict `stale_waits = 3` CAN timeout caused 31/32 false refusals under normal 50–250 ms bus jitter. Requiring an unobstructed view of the folded rear paper label threw away valid openings whenever Metal's jaw overlapped the back. And tight 2 mm gripper-settle checks looked clean in sim but choked on real 10 Hz USB cameras.
-4. **Silent infrastructure bugs look like policy failures.** Running 10 or more MuJoCo render workers on Apple Silicon silently triggered Metal GPU out-of-memory errors that returned blank black frames—making our CV look broken until we checked the logs and capped workers to 4–6.
-
-## Meeting reality: abysmal zero-shot (0 / 1) and closing the gap
-
-Then we froze `release_sim_v1`—100/100 in blind sim, zero unsafe events—and ran it straight on the real arms.
-
-It died on Step 11.
-
-Zero-shot sim2real was **0 / 1 (0%)**. Seeing why was immediately humbling: our visual estimate was -7.2 mm off in X against a 3.9 mm/side collar, so Metal clipped the box corner and shoved it 4 cm sideways, and on the very next move Rust's safety supervisor blocked the path at `z_min = -0.035 m`—a floor constraint we had forgotten to put into the simulator.
-
-From there, we ran a tight real-hardware loop: record all three synced cameras, verify 100% bit-exact replay against the Rust SHA-256 log, hand the exact trace and zoomed crops to Astra offline to trace the root cause, fix one structural gap at a time, and run again.
-
-Click through the actual real-camera frames below—every single failure taught us something the simulator had quietly glossed over:
-
-<RealTrialStepper />
-
-<VideoFigure
-  src="/writing/heuristic-lid-opening/videos/sim2real-progression.mp4"
-  poster="/writing/heuristic-lid-opening/images/sim2real-progression-poster.webp"
-  caption="Real-hardware progression across the sim-to-real gap: Trial #1 zero-shot corner shove -> Trial #10 horizontal side-pinch slip -> Trial #13 Attempt-1 latch pop & J5 bind -> Trial #14 auto-regrip & 180° flat open."
-/>
-
-Looking back across all 13 failed real runs before Trial #14, almost none of them were "the agent wasn't smart enough." They fell into three buckets you can only really uncover on physical iron:
-
-- **Missing controller contracts (Trials #1, #4, #6, #11, #12):** Rust's -0.035 m floor, a 0.20 gripper speed cap in the CAN driver, a 0.3 mm inter-arm capsule miss, and—most deviously—a **126.3 mm joint-clamped DLS IK trap** when jumping straight from PiPER's real J2 = 0 rest pose into a +90° rolled wrist (which unclamped Python IK completely missed).
-- **Hidden calibration and millimeter geometry errors (Trials #5, #7):** S4D's 8-corner `piper_wrist` hand-eye fit had silently saturated its +0.090 m Z bound, projecting the latch 259 px too low until we restored our 55-landmark fit (-0.51 mm, -0.12 mm). Meanwhile, approximating PiPER's tapered fingertip as a box put our grasp point **+10 mm in empty air** above the actual black ribbed pads, and the real hanging U-loop turned out to be 14 mm wide instead of 28 mm.
-- **The friction wall (Trials #8, #9, #10):** Once we added a post-slide `overview` re-lock, our lateral error dropped to **0.0 mm** dead-center on the 14 mm tab. PiPER gripped it cleanly three bites in a row (13.5 mm, -0.74 N·m). And yet in Trial #10, horizontal jaws (roll = 0°) simply slid straight up the smooth polypropylene without popping the catch.
-
-## The mechanical twist: ditch friction, use form-closure
-
-That was the aha moment. Why fight μ ≈ 0.25 friction on a tiny smooth tab when we can rotate the wrist **+90°** so the jaws open vertically instead of sideways?
-
-Open to 45 mm, tuck the **lower jaw underneath the z = 35.5 mm front lip overhang**, rest the **upper jaw on the z = 62 mm lid roof**, and clamp to 20 mm. Now you aren't relying on friction at all—you are physically sandwiching the entire 26.5 mm front skirt of the lid with ±20 mm of lateral forgiveness and +12.6 mm of clearance from Metal.
-
-<FrictionVsFormClosureIllustration />
-
-In Trial #13 (`release_r11`), that vertical sandwich **popped the real snap latch wide open on Attempt #1** (force plunged 12.7 → 2.5 N, yellow rack cracking open). And then, literally one step later at 35°, it stopped. Why? Keeping the jaws rigidly clamped at 20 mm with a fixed 20° wrist pitch fought the 1-DoF hinge arc, spiking wrist pitch torque to **|J5| = 3.84 N·m** against our 3.80 N·m guard (0.04 N·m over!) and tilting the box off the table.
-
-The fix was two lines of code in `release_r12`: pitch the wrist gently along with the lid (+0.35 × min(angle, 35°)) and **open the gripper to 33.5 mm right at 35°** so the unlatched lid pivots freely on the lower jaw. At 65°, Metal releases for a second and steps down below 27 mm (`lower_brace`) so the lid folds flat to 180° behind the box without hitting Metal's rear jaw.
-
-Play with the interactive 3D cutaway below to compare all three regimes, then scrub the raw live-robot telemetry from Trials #10, #13, and #14 underneath it.
+Turning the wrist 90° gave the robot a thumbnail. One jaw hooked under the lip and the other rested on top. On trial 13 the latch popped, then the lid jammed at 35°. We’d spent the afternoon trying to get a good grip and now we had to loosen it so the lid could pivot.
 
 <LatchMechanism3D />
 
-<LiveTelemetryScrubber />
+During the slip in the video, the gap between the fingers shrank from 31 to 20 mm and the motor effort dropped almost to zero. It took the code about 4 milliseconds to recognize an empty grip and trigger the [2 mm retry](https://github.com/caoandong/bimanual_hl/blob/5ef2e551013834c5b08f0bb1a9411218558f9f1c/releases/release_r12/policy.py#L443). The second grip held. The fingers relaxed and the lid folded flat.
 
-Those two lines cut sweep |J5| torque by **72%** (3.84 → ≤ 1.09 N·m, overall peak 2.26 N·m), kept the box dead-flat on the plywood, and flipped the lid all the way to 180°.
+We ran the same code [one more time](https://github.com/caoandong/bimanual_hl/blob/5ef2e551013834c5b08f0bb1a9411218558f9f1c/data/sim2real_gap_ledger.jsonl#L15) and it worked again. That’s two runs on one box.
 
-## The coolest moment: watching pure code recover from a real mistake
+## What generalizes?
 
-What genuinely surprised me most wasn't just that Trial #14 succeeded—it was **how** it succeeded when we inspected the trace afterward.
+I doubt 2 mm works for every box. I’d like to give Astra the code, the simulator and a new box, and count how many trips to the bench it takes to open it.
 
-Attempt #1 actually *missed*. At step 34, PiPER clamped the lid (31.2 mm, -2.09 N·m), pulled upward, and slipped right off into empty air (20.4 mm, -0.16 N·m).
+If LLMs are slow System 2 thinkers, do we need a small neural net underneath for fast motor control? When a glass starts slipping out of my hand I tighten my grip without thinking. I suspect a lot of this *System 0* behavior could live in little feedback loops like the one above. An agent can spend all afternoon writing a reflex that takes milliseconds to run.
 
-On our old 0.1 Hz VLM runs, a slip like that meant an eight-second pause, a confused JPEG inspection, and usually a doomed second guess or a hardware fault. Here, **26 lines of deterministic Python** (`classify_latch()`) diagnosed `State.EMPTY` in 4 ms, opened back to 45 mm, retreated to safe height, bumped `dx` +2.0 mm deeper into the lid skirt, and nailed Attempt #2 cleanly all the way to 180° and dual-camera proof (`overview` + `metal_wrist` verifying the exposed yellow 96-well grid via 9 mm spatial autocorrelation).
+I also think “pure code” is a slightly artificial constraint. A matrix multiply is code too. Python is convenient here because Astra can change the grasp without touching the code that finds the box. With a thousand different lids I’d ask it to train a small network to find the lip. I’d expect that to work better on lid number 1,001.
 
-<RecoveryStateMachine />
+The part I’d bet on is the agent as optimizer. You can have it edit prompts as in [GEPA](https://arxiv.org/abs/2507.19457), evolve programs as in [AlphaEvolve](https://deepmind.google/blog/alphaevolve-a-gemini-powered-coding-agent-for-designing-advanced-algorithms/), or write a training loop and let gradient descent handle the weights.
 
-Here is the entire contact classifier that made that live recovery decision—no neural net, no VLM, just physics signals:
+Even if we end up deploying a neural net, we’ve got a [simulator](https://github.com/caoandong/bimanual_hl) calibrated against real failures and recorded demonstrations for supervised fine-tuning.
 
-```python
-def classify_latch(arm, params, previous=None, lid_deg=0.0, guarded=False):
-    gap = arm.gripper_opening_m * 1000
-    effort = abs(arm.gripper_effort_nm)
-    if arm.stale or arm.faults or not np.isfinite([gap, effort, *arm.tau]).all():
-        return State.UNKNOWN
-    if (
-        guarded
-        or abs(arm.tau[4]) > params["j5_limit_nm"]
-        or arm.tool_force_norm_n > params["load_limit_n"]
-    ):
-        return State.WEDGED
-    if arm.gripper_state == "slipped" and effort < 0.35:
-        return State.SLIPPING
-    if previous is None and (gap < params["bite_gap_mm"] + 2.0 or effort < 0.30):
-        return State.EMPTY
-    if gap < params["bite_gap_mm"] + 0.6 and effort < 0.18:
-        return State.EMPTY
-    return State.RELEASED if lid_deg > 5 else State.LIP_SUPPORTED
-```
+I’d keep the miss in the training data. It’s the only part of that video that shows you what to do when you lose your grip.
 
-Seeing a tiny deterministic state machine with explicit geometric fallbacks shrug off a real contact slip that repeatedly derailed a frontier VLM really drove home the point: for tight 10–100 Hz contact, you want the LLM *designing* the feedback loop offline, not *being* the feedback loop online.
+<div className="not-prose mt-12 border-b border-border text-sm">
+  <details className="border-t border-border">
+    <summary className="cursor-pointer py-4 text-heading">Astra controlling the arms directly · 17 runs</summary>
+    <DirectAgentFailuresGallery />
+    <AgentVsHlScatter />
+    <VideoFigure
+      src="/writing/heuristic-lid-opening/videos/agent-vs-hl-reel.mp4"
+      poster="/writing/heuristic-lid-opening/images/agent-vs-hl-poster.webp"
+      caption="Three runs with Astra at the controls, followed by trial 14 with the Python policy."
+    />
+  </details>
 
-<VideoFigure
-  src="/writing/heuristic-lid-opening/videos/agent-vs-hl-reel.mp4"
-  poster="/writing/heuristic-lid-opening/images/agent-vs-hl-poster.webp"
-  caption="Same robot, same model family: three real failures from direct online GPT Astra (Run #00 unpinned lift, Run #11 inward jam, Run #16 wall crush) followed by Trial #14’s zero-NN code policy recovering and flipping 180° flat."
-/>
+  <details className="border-t border-border">
+    <summary className="cursor-pointer py-4 text-heading">The latch, the grippers and the force measurements</summary>
+    <FingernailVsGripperIllustration />
+    <FrictionVsFormClosureIllustration />
+    <ContactPhysicsExplorer />
+    <MinimalWorldModelGrid />
+  </details>
 
-## Notes for Jiayi: the numbers and the minimal world model
+  <details className="border-t border-border">
+    <summary className="cursor-pointer py-4 text-heading">Seven iterations in MuJoCo</summary>
+    <HeuristicLoopDiagram />
+    <VideoFigure
+      src="/writing/heuristic-lid-opening/videos/sim-evolution-reel.mp4"
+      poster="/writing/heuristic-lid-opening/images/sim-evolution-poster.webp"
+      caption="Three versions of the policy. The first crushes the sides, the second lifts the box and the last compensates for a shifted camera."
+    />
+    <OfflineEvolutionChart />
+  </details>
 
-Jiayi asked for two specific numbers and one big reflection question, so here they are straight up—no cherry-picking, every single failure counted:
-
-- **Zero-shot sim2real rate (`release_sim_v1`):** 0 / 1 (0%).
-- **Real-feedback policy edits:** 12 code iterations (`release_r1` → `release_r12`, taking 3.4 hours wall-clock from Trial #1 to Trial #14), plus 2 physical bench calibration/config fixes.
-- **Provenance & safety across all 14 logged real trials:** 693 / 693 steps bit-exact deterministic replay against 12,461 Rust SHA-256 chain entries, and **0 hardware faults** (versus 9 / 17 = 53% hardware faults under direct online VLM control).
-- **Honest status on repeatability:** Right now frozen `release_r12` is **1 / 1** on real hardware. Next up is closing the lid, randomizing the box pose and lighting across the bench, and running the pre-registered 10-in-a-row streak (≥ 90%) with an external wide room camera before publishing the full standalone repo.
-
-And on Jiayi's best question—*what did we think mattered in the simulator that turned out not to, and what did we completely ignore that turned out to be the entire key?*
-
-<MinimalWorldModelGrid />
-
-Looking at that split, Jiayi's second conjecture hits really close to home. Our simulator is still miles away from a universal world model—it has no individual pipette tips, no ray-traced caustics, no soft-body FEM—yet once we fixed the controller contract, measured the real millimeter jaw taper, rolled the wrist `+90°` into form-closure, and added one `35°` slack release, the gap collapsed in an afternoon.
-
-The whole zero-NN policy is 1,108 lines of Python and 34 numbers. Sometimes the right world model is way smaller than you think—you just have to let the real robot tell you which millimeter actually matters.
+  <details className="border-t border-border">
+    <summary className="cursor-pointer py-4 text-heading">Footage and sensor readings from the real arms</summary>
+    <VideoFigure
+      src="/writing/heuristic-lid-opening/videos/sim2real-progression.mp4"
+      poster="/writing/heuristic-lid-opening/images/sim2real-progression-poster.webp"
+      caption="Trials 1, 10, 13 and 14. Watch how the right wrist turns between trials 10 and 13."
+    />
+    <RealTrialStepper />
+    <LiveTelemetryScrubber />
+    <RecoveryStateMachine />
+  </details>
+</div>

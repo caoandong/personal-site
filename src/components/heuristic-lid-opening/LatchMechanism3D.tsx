@@ -18,24 +18,24 @@ const MODES: Array<{
 }> = [
   {
     id: 'side_pinch',
-    label: '0° Side-pinch (Trial #10)',
-    badge: 'Slips on μ≈0.25 PP · lid stays 0°',
+    label: 'Trial 10 · Pinch',
+    badge: 'Slips off',
     caption:
-      'Horizontal jaws pinch the 14 mm smooth polypropylene tab from left and right. Even at 0.0 mm lateral error, friction cannot beat the snap latch — the jaws slide straight off while the lid stays shut.',
+      'Even with the jaws centered on the tab, the smooth plastic slips through them.',
   },
   {
     id: 'rigid_90',
-    label: '+90° Rigid clamp (Trial #13)',
-    badge: 'Pops latch! · |J5| = 3.84 N·m binds at 35°',
+    label: 'Trial 13 · Turn the wrist',
+    badge: 'Binds at 35°',
     caption:
-      'Rolling the wrist +90° creates pure form-closure: lower jaw under the z=35.5 mm overhang, upper jaw on the lid roof. It pops the latch on Attempt #1, but staying clamped at fixed pitch binds the hinge and tilts the box.',
+      'The lower jaw hooks under the lip. The latch opens, but the tight grip keeps the lid from pivoting.',
   },
   {
     id: 'slack_r12',
-    label: '+90° Tangent + 35° slack (Trial #14)',
-    badge: '180° flat open · sweep |J5| ≤ 1.09 N·m (-72%)',
+    label: 'Trial 14 · Loosen the grip',
+    badge: 'Opens flat',
     caption:
-      'Tangent wrist pitch + opening the jaws to 33.5 mm at 35° frees the hinge so the box sits dead-flat. At 65°, Metal steps down below 27 mm (lower_brace) so the inverted lid folds flat to 180°.',
+      'The wrist follows the lid. At 35° the jaws open slightly so the lid can pivot. At 65° the other arm moves down to let it pass.',
   },
 ]
 

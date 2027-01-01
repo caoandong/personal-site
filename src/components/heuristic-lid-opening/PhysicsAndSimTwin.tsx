@@ -26,27 +26,27 @@ function useChartPalette() {
 const WIPE_VIEWS = [
   {
     id: 'wrist' as const,
-    label: 'Metal wrist · 64° open',
+    label: 'Wrist camera',
     realSrc: '/writing/heuristic-lid-opening/images/parity-open-mw-real.webp',
     simSrc: '/writing/heuristic-lid-opening/images/parity-open-mw-sim.webp',
     caption:
-      'Same joint sample, zero time shift: real metal_wrist camera (left) wiped against the MuJoCo 3.6 twin (right) mid-opening at 64.1°.',
+      'The left wrist camera and the simulated view at the same joint angles. Drag the divider to compare.',
   },
   {
     id: 'overview' as const,
-    label: 'Overview · 64° open',
+    label: 'Overhead',
     realSrc: '/writing/heuristic-lid-opening/images/parity-open-ov-real.webp',
     simSrc: '/writing/heuristic-lid-opening/images/parity-open-ov-sim.webp',
     caption:
-      'Calibrated overview camera (left) vs. MuJoCo 3.6 (right). The twin skips photorealism and nails geometry, camera intrinsics, and contact physics.',
+      'The lid is open about 64°. The camera image is on the left and the simulation on the right.',
   },
   {
     id: 'rest' as const,
-    label: 'Overview · rest',
+    label: 'Before opening',
     realSrc: '/writing/heuristic-lid-opening/images/parity-rest-real.webp',
     simSrc: '/writing/heuristic-lid-opening/images/parity-rest-sim.webp',
     caption:
-      'Rest pose registration across Metal, PiPER, the 96-well plate, the pipette stand, and the latched tip box.',
+      'The box and both arms before the first move.',
   },
 ]
 
@@ -153,8 +153,8 @@ export function ContactPhysicsExplorer() {
       <div className="inline-flex flex-wrap gap-1 rounded-lg bg-foreground/[0.06] p-1">
         {[
           { id: 'latch' as const, label: 'Directional latch forces' },
-          { id: 'crush' as const, label: 'PP wall crush & bind' },
-          { id: 'slip' as const, label: 'Clock-aligned PP slip' },
+          { id: 'crush' as const, label: 'Squeezing the box' },
+          { id: 'slip' as const, label: 'Slipping grip' },
         ].map((t) => (
           <button
             key={t.id}
@@ -452,10 +452,10 @@ export function ContactPhysicsExplorer() {
 
       <p className="text-sm text-muted-foreground">
         {tab === 'latch'
-          ? 'All latch resistance comes from 3D contact geometry — zero analytical detent cheats. Before direct hardware probes, our easy sim popped at 0.81 N; on the real box, 7.56 N straight up stays shut.'
+          ? 'In the first simulation the latch opened at 0.81 N. On the real box, a vertical pry reached 7.56 N and slipped off.'
           : tab === 'crush'
-            ? 'Direct squeeze sweep on the real grey base (blue) coupled via a deadband tendon to the front catch boss (green): squeezing past 14 N monotonically locks the latch tighter.'
-            : 'Slip-speed-dependent friction reproduces smooth polypropylene aperture collapse on the exact hardware clock with zero time shift.'}
+            ? 'Blue shows how far the walls bent on the real box. Green shows how the simulated opening force increased as we squeezed harder.'
+            : 'We varied friction with slip speed to match how fast the real fingers closed when they lost their grip.'}
       </p>
     </div>
   )

@@ -9,15 +9,15 @@ const emptySubscribe = () => () => {}
 
 const CAPTIONS: Record<Exclude<NodeId, null> | 'default', string> = {
   default:
-    'Heuristic Learning is still Dataset + Policy + Optimizer — except the policy is deterministic Python code, the optimizer is an offline coding agent, and regularization is a hard AST parsimony budget.',
+    'The policy runs on the robot. Between runs, Astra looks at the failures and changes the policy.',
   dataset:
-    'Dataset: a pure-3D MuJoCo 3.6 twin grounded on 10/10 real-failure replays, randomized across box XY/yaw, lighting, CAN jitter, and +45 mm overhead camera droop — plus strictly blind unseen seeds.',
+    'We replayed ten failures from the bench, varied the box position, lighting and camera angle, and held back a separate set of trials.',
   policy:
-    'Policy (pure code): 1,108 logical lines of Python + NumPy + OpenCV and 34 scalar parameters. Takes raw camera frames and joint/wrench signals, outputs guarded actions in 4 ms with zero NNs and zero LLMs.',
+    'The Python program reads images, joint positions and forces and decides what the arms should do next.',
   optimizer:
-    'Optimizer (GPT Astra offline): reads failure packets (force traces, camera crops, J5 spikes, penetration logs), forms physical hypotheses, and edits the policy code across parallel creative branches.',
+    'Astra can compare what the cameras saw with the forces the arms felt, then change the code and try again.',
   audit:
-    'Regularizer & Freeze: recursive AST audit enforces <=1,200 LOC, <=50 scalars, 0 NNs, and 0 hardcoded desk priors. Stage A control files are SHA-256 frozen before Stage B classical CV evolves.',
+    'We capped the policy at 1,200 lines and 50 parameters. We held the controller fixed while working on vision.',
 }
 
 function usePalette() {
@@ -114,7 +114,7 @@ export function HeuristicLoopDiagram() {
             strokeLinejoin="round"
           />
           <text x="572" y="211" textAnchor="middle" fill={c.muted} fontSize="10" fontFamily="ui-monospace, SFMono-Regular, monospace">
-            failure packet
+            failed run
           </text>
 
           <path
@@ -133,7 +133,7 @@ export function HeuristicLoopDiagram() {
             strokeLinejoin="round"
           />
           <text x="248" y="157" textAnchor="middle" fill={c.muted} fontSize="10" fontFamily="ui-monospace, SFMono-Regular, monospace">
-            code diff (Stage A → freeze → B)
+            revised code
           </text>
 
           {/* Subtle travelling dots */}
@@ -176,10 +176,10 @@ export function HeuristicLoopDiagram() {
               MuJoCo 3.6 + Real
             </text>
             <text x="32" y="108" fill={c.muted} fontSize="11">
-              10/10 L1 replays · droop
+              10 real failures replayed
             </text>
             <text x="32" y="125" fill={c.muted} fontSize="11">
-              blind unseen seeds
+              held-out test cases
             </text>
           </g>
 
@@ -230,16 +230,16 @@ export function HeuristicLoopDiagram() {
               strokeWidth="1.2"
             />
             <text x="568" y="66" fill={c.amber} fontSize="10" fontFamily="ui-monospace, SFMono-Regular, monospace">
-              REGULARIZER
+              CHECKS
             </text>
             <text x="568" y="88" fill={c.ink} fontSize="13.5" fontWeight="500">
-              AST Audit + Referee
+              Code and behavior
             </text>
             <text x="568" y="108" fill={c.muted} fontSize="11">
-              LOC &amp; scalar caps · 0 leaks
+              Size and parameter limits
             </text>
             <text x="568" y="125" fill={c.muted} fontSize="11">
-              SHA-256 bit-exact replay
+              Action replay
             </text>
           </g>
 
@@ -263,10 +263,10 @@ export function HeuristicLoopDiagram() {
               OPTIMIZER = AGENT (OFFLINE)
             </text>
             <text x="282" y="225" fill={c.ink} fontSize="13.5" fontWeight="500">
-              GPT Astra (persistent)
+              GPT Astra
             </text>
             <text x="282" y="244" fill={c.muted} fontSize="11">
-              diagnoses traces · invents fixes
+              reads traces and edits code
             </text>
           </g>
         </svg>
