@@ -1,0 +1,420 @@
+{
+  "from": "https://pub-07fbb65c4659426f942327b63319298a.r2.dev/heuristic-lid-opening",
+  "films": {
+    "astra-jammed": {
+      "begins": 3.4,
+      "files": [
+        {
+          "width": 576,
+          "h264": "astra-jammed-576-a06faa78.mp4",
+          "av1": "astra-jammed-576-c78157b5.mp4"
+        }
+      ]
+    },
+    "astra-lifted": {
+      "begins": 4.4,
+      "files": [
+        {
+          "width": 576,
+          "h264": "astra-lifted-576-dcc00245.mp4",
+          "av1": "astra-lifted-576-058178a6.mp4"
+        }
+      ]
+    },
+    "astra-missed": {
+      "begins": 7.4,
+      "files": [
+        {
+          "width": 576,
+          "h264": "astra-missed-576-5e710766.mp4",
+          "av1": "astra-missed-576-d4dfe34c.mp4"
+        }
+      ]
+    },
+    "astra-slipped": {
+      "begins": 10.2,
+      "files": [
+        {
+          "width": 576,
+          "h264": "astra-slipped-576-1ca1474b.mp4",
+          "av1": "astra-slipped-576-113c8549.mp4"
+        }
+      ]
+    },
+    "gripper-dark": {
+      "begins": 2,
+      "files": [
+        {
+          "width": 832,
+          "h264": "gripper-dark-832-d8088cbb.mp4",
+          "av1": "gripper-dark-832-61f2911c.mp4"
+        }
+      ]
+    },
+    "gripper-light": {
+      "begins": 2,
+      "files": [
+        {
+          "width": 832,
+          "h264": "gripper-light-832-ea41dc5b.mp4",
+          "av1": "gripper-light-832-05d3e86c.mp4"
+        }
+      ]
+    },
+    "hundred-dark": {
+      "begins": 4.2,
+      "files": [
+        {
+          "width": 832,
+          "h264": "hundred-dark-832-ea8de135.mp4",
+          "av1": "hundred-dark-832-4d639d8f.mp4"
+        }
+      ]
+    },
+    "hundred-light": {
+      "begins": 4.2,
+      "files": [
+        {
+          "width": 832,
+          "h264": "hundred-light-832-a130ed1b.mp4",
+          "av1": "hundred-light-832-447c8d18.mp4"
+        }
+      ]
+    },
+    "lid-dark": {
+      "begins": 7.667,
+      "files": [
+        {
+          "width": 848,
+          "h264": "lid-dark-848-45a8be80.mp4",
+          "av1": "lid-dark-848-930a4344.mp4"
+        },
+        {
+          "width": 1696,
+          "h264": "lid-dark-1696-397cfd04.mp4",
+          "av1": "lid-dark-1696-f5665459.mp4"
+        }
+      ]
+    },
+    "lid-film": {
+      "begins": 7.667,
+      "files": [
+        {
+          "width": 848,
+          "h264": "lid-film-848-be44bad3.mp4",
+          "av1": "lid-film-848-99f36eab.mp4"
+        },
+        {
+          "width": 1272,
+          "h264": "lid-film-1272-f3c7f94d.mp4",
+          "av1": "lid-film-1272-f5b24ace.mp4"
+        }
+      ]
+    },
+    "lid-light": {
+      "begins": 7.667,
+      "files": [
+        {
+          "width": 848,
+          "h264": "lid-light-848-80f074a7.mp4",
+          "av1": "lid-light-848-a10ea80d.mp4"
+        },
+        {
+          "width": 1696,
+          "h264": "lid-light-1696-a7fe8eed.mp4",
+          "av1": "lid-light-1696-aa9a5f56.mp4"
+        }
+      ]
+    },
+    "nail-dark": {
+      "begins": 2,
+      "files": [
+        {
+          "width": 832,
+          "h264": "nail-dark-832-8baac57a.mp4",
+          "av1": "nail-dark-832-d01f5c9e.mp4"
+        }
+      ]
+    },
+    "nail-light": {
+      "begins": 2,
+      "files": [
+        {
+          "width": 832,
+          "h264": "nail-light-832-636e5d81.mp4",
+          "av1": "nail-light-832-83c6dca0.mp4"
+        }
+      ]
+    },
+    "opening-dark": {
+      "begins": 5.6,
+      "files": [
+        {
+          "width": 848,
+          "h264": "opening-dark-848-c2828b02.mp4",
+          "av1": "opening-dark-848-b36d221d.mp4"
+        },
+        {
+          "width": 1184,
+          "h264": "opening-dark-1184-c4664a17.mp4",
+          "av1": "opening-dark-1184-4250fb0d.mp4"
+        }
+      ]
+    },
+    "opening-film": {
+      "begins": 5.6,
+      "files": [
+        {
+          "width": 888,
+          "h264": "opening-film-888-8f613c8d.mp4",
+          "av1": "opening-film-888-53f8198c.mp4"
+        }
+      ]
+    },
+    "opening-light": {
+      "begins": 5.6,
+      "files": [
+        {
+          "width": 848,
+          "h264": "opening-light-848-2f37b17b.mp4",
+          "av1": "opening-light-848-e05bd334.mp4"
+        },
+        {
+          "width": 1184,
+          "h264": "opening-light-1184-bdc3829c.mp4",
+          "av1": "opening-light-1184-e8456b17.mp4"
+        }
+      ]
+    },
+    "plate-real-dark": {
+      "begins": 2.4,
+      "files": [
+        {
+          "width": 832,
+          "h264": "plate-real-dark-832-2f5d17c5.mp4",
+          "av1": "plate-real-dark-832-9d7ffd13.mp4"
+        }
+      ]
+    },
+    "plate-real-light": {
+      "begins": 2.4,
+      "files": [
+        {
+          "width": 832,
+          "h264": "plate-real-light-832-edb6adf3.mp4",
+          "av1": "plate-real-light-832-8ef51996.mp4"
+        }
+      ]
+    },
+    "plate-sim-dark": {
+      "begins": 2.4,
+      "files": [
+        {
+          "width": 832,
+          "h264": "plate-sim-dark-832-8f08e3f3.mp4",
+          "av1": "plate-sim-dark-832-693806ae.mp4"
+        }
+      ]
+    },
+    "plate-sim-light": {
+      "begins": 2.4,
+      "files": [
+        {
+          "width": 832,
+          "h264": "plate-sim-light-832-bbd080e9.mp4",
+          "av1": "plate-sim-light-832-85c06275.mp4"
+        }
+      ]
+    },
+    "recovery-dark": {
+      "begins": 0,
+      "files": [
+        {
+          "width": 848,
+          "h264": "recovery-dark-848-766714e5.mp4",
+          "av1": "recovery-dark-848-53264a95.mp4"
+        },
+        {
+          "width": 1184,
+          "h264": "recovery-dark-1184-ae653f5d.mp4",
+          "av1": "recovery-dark-1184-0c62ac51.mp4"
+        }
+      ]
+    },
+    "recovery-film": {
+      "begins": 0,
+      "files": [
+        {
+          "width": 832,
+          "h264": "recovery-film-832-4c59dadb.mp4",
+          "av1": "recovery-film-832-693dd4f4.mp4"
+        }
+      ]
+    },
+    "recovery-light": {
+      "begins": 0,
+      "files": [
+        {
+          "width": 848,
+          "h264": "recovery-light-848-9f83993c.mp4",
+          "av1": "recovery-light-848-e993e88a.mp4"
+        },
+        {
+          "width": 1184,
+          "h264": "recovery-light-1184-3b132e68.mp4",
+          "av1": "recovery-light-1184-051fefd2.mp4"
+        }
+      ]
+    },
+    "shove-dark": {
+      "begins": 4.2,
+      "files": [
+        {
+          "width": 832,
+          "h264": "shove-dark-832-a69449ba.mp4",
+          "av1": "shove-dark-832-f1985f41.mp4"
+        }
+      ]
+    },
+    "shove-light": {
+      "begins": 4.2,
+      "files": [
+        {
+          "width": 832,
+          "h264": "shove-light-832-96ee8e9d.mp4",
+          "av1": "shove-light-832-7fb6e146.mp4"
+        }
+      ]
+    },
+    "sideways-dark": {
+      "begins": 2.867,
+      "files": [
+        {
+          "width": 832,
+          "h264": "sideways-dark-832-33e2920e.mp4",
+          "av1": "sideways-dark-832-9bf8010f.mp4"
+        }
+      ]
+    },
+    "sideways-film": {
+      "begins": 2.867,
+      "files": [
+        {
+          "width": 832,
+          "h264": "sideways-film-832-2b349ae8.mp4",
+          "av1": "sideways-film-832-23e4693e.mp4"
+        }
+      ]
+    },
+    "sideways-light": {
+      "begins": 2.867,
+      "files": [
+        {
+          "width": 832,
+          "h264": "sideways-light-832-a9759658.mp4",
+          "av1": "sideways-light-832-e1deaf23.mp4"
+        }
+      ]
+    },
+    "simulator": {
+      "begins": 5.867,
+      "files": [
+        {
+          "width": 832,
+          "av1": "simulator-832-313128b1.mp4",
+          "h264": "simulator-832-a56f2180.mp4"
+        }
+      ]
+    },
+    "squeeze-dark": {
+      "begins": 0,
+      "files": [
+        {
+          "width": 848,
+          "av1": "squeeze-dark-848-6adeafe8.mp4",
+          "h264": "squeeze-dark-848-89fd7efd.mp4"
+        },
+        {
+          "width": 1696,
+          "h264": "squeeze-dark-1696-fda15742.mp4",
+          "av1": "squeeze-dark-1696-1a211364.mp4"
+        }
+      ]
+    },
+    "squeeze-light": {
+      "begins": 0,
+      "files": [
+        {
+          "width": 848,
+          "av1": "squeeze-light-848-14264726.mp4",
+          "h264": "squeeze-light-848-1af719e2.mp4"
+        },
+        {
+          "width": 1696,
+          "h264": "squeeze-light-1696-90ad969f.mp4",
+          "av1": "squeeze-light-1696-fb222ac8.mp4"
+        }
+      ]
+    },
+    "trial-01": {
+      "begins": 4.2,
+      "files": [
+        {
+          "width": 832,
+          "h264": "trial-01-832-2efacb5b.mp4",
+          "av1": "trial-01-832-b3813c64.mp4"
+        }
+      ]
+    },
+    "trial-10": {
+      "begins": 4.2,
+      "files": [
+        {
+          "width": 832,
+          "h264": "trial-10-832-5fdf6580.mp4",
+          "av1": "trial-10-832-34208a3e.mp4"
+        }
+      ]
+    },
+    "trial-13": {
+      "begins": 3.2,
+      "files": [
+        {
+          "width": 832,
+          "h264": "trial-13-832-bf7eed19.mp4",
+          "av1": "trial-13-832-dda5f52c.mp4"
+        }
+      ]
+    },
+    "turned-dark": {
+      "begins": 2.867,
+      "files": [
+        {
+          "width": 832,
+          "h264": "turned-dark-832-f6bbe7a7.mp4",
+          "av1": "turned-dark-832-810e546e.mp4"
+        }
+      ]
+    },
+    "turned-film": {
+      "begins": 2.867,
+      "files": [
+        {
+          "width": 832,
+          "h264": "turned-film-832-6cfeb0a4.mp4",
+          "av1": "turned-film-832-a641f1ff.mp4"
+        }
+      ]
+    },
+    "turned-light": {
+      "begins": 2.867,
+      "files": [
+        {
+          "width": 832,
+          "h264": "turned-light-832-64d0a086.mp4",
+          "av1": "turned-light-832-67d98873.mp4"
+        }
+      ]
+    }
+  }
+}

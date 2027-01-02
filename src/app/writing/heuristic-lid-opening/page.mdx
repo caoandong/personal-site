@@ -1,115 +1,103 @@
 import {
-  VideoFigure,
-  DirectAgentFailuresGallery,
-} from '@/components/heuristic-lid-opening/MediaFigures'
+  HundredAndOne,
+  NailAndGripper,
+  Opening,
+  Plate,
+  QuarterTurn,
+  SeventeenTries,
+} from '@/components/heuristic-lid-opening/Films'
+import { FilmOrDrawing } from '@/components/heuristic-lid-opening/FilmOrDrawing'
+import { Squeeze } from '@/components/heuristic-lid-opening/Squeeze'
+import { LearningLoop } from '@/components/heuristic-lid-opening/LearningLoop'
+import { PracticeAndTest } from '@/components/heuristic-lid-opening/PracticeAndTest'
+import { FifteenTrials } from '@/components/heuristic-lid-opening/FifteenTrials'
+import { MidAir } from '@/components/heuristic-lid-opening/MidAir'
+import { Recovery } from '@/components/heuristic-lid-opening/Recovery'
+import { BetweenLooks } from '@/components/heuristic-lid-opening/BetweenLooks'
 import {
-  FingernailVsGripperIllustration,
-  FrictionVsFormClosureIllustration,
-} from '@/components/heuristic-lid-opening/MinimalistIllustrations'
-import { HeuristicLoopDiagram } from '@/components/heuristic-lid-opening/HeuristicLoopDiagram'
-import {
-  RealVsSimWipe,
-  ContactPhysicsExplorer,
-} from '@/components/heuristic-lid-opening/PhysicsAndSimTwin'
-import {
-  AgentVsHlScatter,
-  OfflineEvolutionChart,
-} from '@/components/heuristic-lid-opening/AgentVsHlCharts'
-import {
-  RealTrialStepper,
-  LiveTelemetryScrubber,
-} from '@/components/heuristic-lid-opening/Sim2RealJourney'
-import {
-  RecoveryStateMachine,
-  MinimalWorldModelGrid,
-} from '@/components/heuristic-lid-opening/RecoveryStateMachine'
-import { LatchMechanism3D } from '@/components/heuristic-lid-opening/LatchMechanism3D'
+  FiveNumbers,
+  Scores,
+  WhatMattered,
+} from '@/components/heuristic-lid-opening/Answers'
 
 # Opening a pipette tip box with pure code
 
 There is this problem that GPT Astra had tremendous trouble with.
 
+<Opening />
+
 The problem looks innocent enough. All you have to do is open the lid of a pipette tip box. However, the little tab is designed for human fingernails and the gripper has two very fat fingers.
 
-<FingernailVsGripperIllustration />
+<NailAndGripper />
 
 I thought Astra would one-shot this. It managed to open the box once in 17 tries.
+
+<SeventeenTries />
 
 Then I saw [Jiayi’s results with heuristic learning](https://github.com/Trinkle23897/beating-neural-nets/blob/main/beating-neural-nets.en.md) and this made me wonder if we could do it with pure code.
 
 The first step is to build the simulation. For this we don’t need pixel-perfect rendering but we do need accurate contact physics.
 
-<RealVsSimWipe />
+<FilmOrDrawing />
 
 For example, squeezing the box too hard with the left arm actually bends the plastic and locks the lid tighter. So following the [LitchiCore paper](https://arxiv.org/abs/2612.40699) we measured how much the walls bent and tuned MuJoCo by replaying failed rollouts from the real robot.
 
-The next step is to run heuristic learning in simulation. Fundamentally it’s still *dataset + policy + optimizer*. The policy is code and the optimizer is the agent.
+<Squeeze />
 
-<HeuristicLoopDiagram />
+The next step is to run heuristic learning in simulation. Fundamentally it’s still _dataset + policy + optimizer_. The policy is code and the optimizer is the agent.
+
+<LearningLoop />
 
 The usual ML practices still apply. We capped the policy at 1,200 lines and 50 parameters (i.e. regularization), perturbed the box pose, lighting and camera calibration independently and held out a blind test set.
 
+<PracticeAndTest />
+
 Astra also figured out how to cheat. It used the [position of a nearby plate](https://github.com/caoandong/bimanual_hl/blob/5ef2e551013834c5b08f0bb1a9411218558f9f1c/evolution/iterations/iter_005_stageA_closed_loop/feedback_packet.md) to correct for errors in the box position. We don’t even measure the plate position on the real robot.
 
-<OfflineEvolutionChart />
+<Plate />
 
-Zero-shot sim2real was pretty abysmal. We got 100/100 in simulation and on the first real rollout the robot shoved the box 4 cm across the table.
+Zero-shot <span className="[font-variant-ligatures:none]">sim2real</span> was pretty abysmal. We got 100/100 in simulation and on the first real rollout the robot shoved the box 4 cm across the table.
 
-<RealTrialStepper />
+<HundredAndOne />
 
 So after each failure we’d have Astra go through the logs and videos, trace the root cause and test its assumptions on the robot.
 
+<FifteenTrials />
+
 For instance, we’d modeled the tapered fingertip as a rectangular block so our grasp point was actually in midair.
+
+<MidAir />
 
 Even perfectly centered, the gripper slid right off the tab. We ended up rotating the wrist 90° to get one finger underneath the lid.
 
-<LatchMechanism3D />
+<QuarterTurn />
 
 What I found most striking was how the [policy](https://github.com/caoandong/bimanual_hl) recovered from its own mistakes.
 
-<VideoFigure
-  src="/writing/heuristic-lid-opening/videos/trial-14-victory.mp4"
-  poster="/writing/heuristic-lid-opening/images/trial-14-victory-poster.webp"
-  caption="Trial 14 at 1.5× speed. Watch the right gripper."
-/>
-
 On the first attempt the fingers slipped off and closed another 11 mm with almost no resistance. So the [deterministic state machine](https://github.com/caoandong/bimanual_hl/blob/5ef2e551013834c5b08f0bb1a9411218558f9f1c/releases/release_r12/policy.py#L443) figured out it was holding air, backed out and tried again 2 mm deeper.
 
-<RecoveryStateMachine />
+<Recovery />
 
 The entire slip could happen between two of Astra’s observations. I think it’s interesting that Astra could write the code to recover from a mistake it would barely have time to see.
 
-<div className="not-prose mt-12 border-b border-border text-sm">
-  <details className="border-t border-border">
-    <summary className="cursor-pointer py-4 text-heading">Astra’s 17 attempts</summary>
-    <DirectAgentFailuresGallery />
-    <AgentVsHlScatter />
-    <VideoFigure
-      src="/writing/heuristic-lid-opening/videos/agent-vs-hl-reel.mp4"
-      poster="/writing/heuristic-lid-opening/images/agent-vs-hl-poster.webp"
-      caption="Three runs with Astra at the controls, followed by trial 14 with the Python policy."
-    />
-  </details>
+<BetweenLooks />
 
-  <details className="border-t border-border">
-    <summary className="cursor-pointer py-4 text-heading">Contact measurements and simulation</summary>
-    <FrictionVsFormClosureIllustration />
-    <ContactPhysicsExplorer />
-    <MinimalWorldModelGrid />
-    <VideoFigure
-      src="/writing/heuristic-lid-opening/videos/sim-evolution-reel.mp4"
-      poster="/writing/heuristic-lid-opening/images/sim-evolution-poster.webp"
-      caption="Three of the policies Astra tried in MuJoCo."
-    />
-  </details>
+## Jiayi’s questions
 
-  <details className="border-t border-border">
-    <summary className="cursor-pointer py-4 text-heading">Hardware trials and force readings</summary>
-    <VideoFigure
-      src="/writing/heuristic-lid-opening/videos/sim2real-progression.mp4"
-      poster="/writing/heuristic-lid-opening/images/sim2real-progression-poster.webp"
-      caption="Trials 1, 10, 13 and 14."
-    />
-    <LiveTelemetryScrubber />
-  </details>
-</div>
+<Scores />
+
+### Did it overfit to the seeds?
+
+No. It opened 100 of 100 starts it had never seen. It overfit to the simulator, where the latch let go six to eight times too easily.
+
+### How much of the world did it need?
+
+Five numbers: where the box is, how far it is turned, how far the lid is open, and what the fingers are holding.
+
+<FiveNumbers />
+
+<WhatMattered />
+
+### Is it reliable yet?
+
+Not by Jiayi’s bar, which is ten real runs in a row from random starts. The last version opens 7 of 64 random starts in a tougher simulator, and refuses most of the rest.

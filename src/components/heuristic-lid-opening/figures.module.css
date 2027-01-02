@@ -1,0 +1,123 @@
+/* A wide figure reaches past the text column, up to 1200px, and never past the page margins. */
+.wide {
+  --width: min(1200px, 100vw - 3rem);
+  width: var(--width);
+  margin-inline: calc((100% - var(--width)) / 2);
+}
+
+/* Words over a drawing, with a halo of paper that keeps its lines off the letters. */
+.note {
+  position: absolute;
+  color: var(--heading);
+  line-height: 1.3;
+  white-space: nowrap;
+  pointer-events: none;
+  text-shadow:
+    -2px -2px 2px var(--background),
+    0 -2px 2px var(--background),
+    2px -2px 2px var(--background),
+    -2px 0 2px var(--background),
+    2px 0 2px var(--background),
+    -2px 2px 2px var(--background),
+    0 2px 2px var(--background),
+    2px 2px 2px var(--background);
+}
+
+/* The yellow of the tips inside an open box. It marks what opened and nothing else. */
+.opened {
+  --edge: var(--heading);
+  fill: #ffd121;
+  stroke: var(--edge);
+}
+
+:global(.dark) .opened {
+  --edge: #ffd121;
+}
+
+/* A row of small boxes, drawn from edge to edge. Each picture is empty for its first 17.7%. */
+.tries {
+  --box: min(52px, 10%);
+  display: grid;
+  grid-template-columns: repeat(9, var(--box));
+  justify-content: space-between;
+  row-gap: 0.5rem;
+  margin-left: calc(-0.177 * var(--box));
+}
+
+@media (min-width: 40rem) {
+  .tries {
+    --box: min(52px, 4.3%);
+    grid-template-columns: repeat(17, var(--box));
+  }
+}
+
+/*
+ * The chart of the 15 tries. Each try stands on the step it reached. The steps, and the boxes on
+ * them, shrink with the chart, and on small screens the names of the steps give their room to it.
+ */
+.trials {
+  --rise: clamp(22px, 2.9vw, 34px);
+  --box: min(52px, (100vw - 3rem) / 15.3);
+  --top: calc(var(--box) * 1.1 + 4px);
+  position: relative;
+  display: grid;
+  grid-template-columns: 0 1fr;
+}
+
+@media (min-width: 64rem) {
+  .trials {
+    grid-template-columns: 190px 1fr;
+  }
+}
+
+.steps {
+  position: absolute;
+  inset: 0;
+  height: calc(var(--top) + 6 * var(--rise));
+}
+
+.steps > div {
+  position: absolute;
+  inset-inline: 0;
+  bottom: calc(var(--step) * var(--rise));
+}
+
+.steps > div::after {
+  content: '';
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  height: 1px;
+  background: var(--border);
+}
+
+@media (min-width: 64rem) {
+  .steps > div::after {
+    left: 190px;
+  }
+}
+
+.trial {
+  position: relative;
+  padding-top: calc(var(--top) + 6 * var(--rise) + 6px);
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+  cursor: pointer;
+}
+
+/* The foot of a box sits a little below its line, so that it stands on the line. */
+.box {
+  position: absolute;
+  top: calc(var(--top) + (6 - var(--step)) * var(--rise) + 3px);
+  left: 50%;
+  width: var(--box);
+  transform: translate(-58.7%, -100%);
+}
+
+.lines {
+  position: relative;
+  height: 48px;
+  margin-top: 10px;
+  border-bottom: 1px solid var(--border);
+}
