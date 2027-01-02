@@ -3,6 +3,8 @@
 import { useState, useSyncExternalStore } from 'react'
 import { useTheme } from 'next-themes'
 import { LID_DATA } from '@/app/writing/heuristic-lid-opening/data'
+import { SyncedRolloutPlayer, type SyncedRolloutSpec } from './SyncedRolloutPlayer'
+import { TRIAL_14_SPEC } from './MediaFigures'
 
 const emptySubscribe = () => () => {}
 
@@ -28,7 +30,7 @@ interface MilestoneTrial {
   trial: string
   release: string
   tag: string
-  img: string
+  spec: SyncedRolloutSpec
   headline: string
   detail: string
   meta: string
@@ -39,7 +41,12 @@ const REAL_MILESTONES: MilestoneTrial[] = [
     trial: 'Trial #1',
     release: 'release_sim_v1 · zero-shot',
     tag: 'Position',
-    img: '/writing/heuristic-lid-opening/images/real-t01-shove.webp',
+    spec: {
+      id: 'trial-01',
+      cardHeader: 'Trial 1 · Zero-shot',
+      cardSummary: '100/100 in blind sim. On hardware, -7.2 mm X bias clips the 3.9 mm collar and shoves the box.',
+      defaultRate: 2,
+    },
     headline: 'The gripper clips a corner',
     detail:
       'We were off by 7.2 mm with only 3.9 mm to spare. The next move violated a height limit we’d left out of the simulation.',
@@ -49,7 +56,12 @@ const REAL_MILESTONES: MilestoneTrial[] = [
     trial: 'Trial #4',
     release: 'release_r3',
     tag: 'Speed',
-    img: '/writing/heuristic-lid-opening/images/real-t04-slide.webp',
+    spec: {
+      id: 'trial-04',
+      cardHeader: 'Trial 4 · release_r3',
+      cardSummary: 'Left arm pins and slides the base cleanly, then trips a 0.20 gripper speed cap in the driver.',
+      defaultRate: 2,
+    },
     headline: 'The left arm holds the base',
     detail:
       'The simulator accepted a gripper speed of 0.43. The hardware driver capped it at 0.20.',
@@ -59,7 +71,12 @@ const REAL_MILESTONES: MilestoneTrial[] = [
     trial: 'Trial #5',
     release: 'release_r4',
     tag: 'Calibration',
-    img: '/writing/heuristic-lid-opening/images/real-t05-piper-arrived.webp',
+    spec: {
+      id: 'trial-05',
+      cardHeader: 'Trial 5 · release_r4',
+      cardSummary: 'Right arm arrives at the latch, exposing a 259 px wrist-camera Z-bound calibration error.',
+      defaultRate: 2,
+    },
     headline: 'The wrist camera puts the latch too low',
     detail:
       'The camera calibration put the tab 259 pixels below its actual position in the image. We recalibrated with 55 reference points.',
@@ -69,7 +86,12 @@ const REAL_MILESTONES: MilestoneTrial[] = [
     trial: 'Trial #9',
     release: 'release_r8',
     tag: 'Contact',
-    img: '/writing/heuristic-lid-opening/images/real-t09-lock.webp',
+    spec: {
+      id: 'trial-09',
+      cardHeader: 'Trial 9 · release_r8',
+      cardSummary: 'Dead-center 0.0 mm lock and three solid 13.5 mm bites, before pulling too far outward.',
+      defaultRate: 4,
+    },
     headline: 'The fingers catch the tab three times',
     detail:
       'The grip holds until the arm pulls too far out before it starts to lift.',
@@ -79,7 +101,12 @@ const REAL_MILESTONES: MilestoneTrial[] = [
     trial: 'Trial #10',
     release: 'release_r9',
     tag: 'Slip',
-    img: '/writing/heuristic-lid-opening/images/real-t10-slip.webp',
+    spec: {
+      id: 'trial-10',
+      cardHeader: 'Trial 10 · release_r9',
+      cardSummary: 'Horizontal 0° jaws slide straight up the smooth polypropylene tab without popping the catch.',
+      defaultRate: 2,
+    },
     headline: 'The gripper slides up the tab',
     detail:
       'The fingers slide along the smooth plastic and clear the top of the lid. The latch stays closed.',
@@ -89,7 +116,12 @@ const REAL_MILESTONES: MilestoneTrial[] = [
     trial: 'Trial #13',
     release: 'release_r11',
     tag: 'Hinge',
-    img: '/writing/heuristic-lid-opening/images/real-t13-bind.webp',
+    spec: {
+      id: 'trial-13',
+      cardHeader: 'Trial 13 · release_r11',
+      cardSummary: '+90° vertical sandwich pops the latch on Attempt 1, then binds the hinge at 35° (|J5| = 3.84 N·m).',
+      defaultRate: 2,
+    },
     headline: 'The latch opens and the hinge binds',
     detail:
       'The wrist keeps the same angle while the lid pivots. Torque reaches 3.84 N·m, just above the 3.80 N·m limit.',
@@ -99,7 +131,7 @@ const REAL_MILESTONES: MilestoneTrial[] = [
     trial: 'Trial #14',
     release: 'release_r12',
     tag: 'Open',
-    img: '/writing/heuristic-lid-opening/images/real-t14-done180.webp',
+    spec: TRIAL_14_SPEC,
     headline: 'The lid folds flat on the second try',
     detail:
       'The right gripper reaches 2 mm deeper and lifts the lid. Two cameras confirm that the yellow rack is exposed.',
@@ -131,13 +163,7 @@ export function RealTrialStepper() {
         ))}
       </div>
 
-      <div className="overflow-hidden rounded-xl bg-[#0d0d0c]">
-        <img
-          src={cur.img}
-          alt={`${cur.trial}: ${cur.headline}`}
-          className="block aspect-[16/10] w-full object-cover"
-        />
-      </div>
+      <SyncedRolloutPlayer key={cur.spec.id} spec={cur.spec} />
 
       <div className="space-y-1.5">
         <div className="flex flex-wrap items-baseline justify-between gap-2">

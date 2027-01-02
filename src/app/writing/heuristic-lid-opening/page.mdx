@@ -1,6 +1,7 @@
 import {
   VideoFigure,
   DirectAgentFailuresGallery,
+  Trial14SyncedHero,
 } from '@/components/heuristic-lid-opening/MediaFigures'
 import {
   FingernailVsGripperIllustration,
@@ -67,11 +68,7 @@ Even perfectly centered, the gripper slid right off the tab. We ended up rotatin
 
 What I found most striking was how the [policy](https://github.com/caoandong/bimanual_hl) recovered from its own mistakes.
 
-<VideoFigure
-  src="/writing/heuristic-lid-opening/videos/trial-14-victory.mp4"
-  poster="/writing/heuristic-lid-opening/images/trial-14-victory-poster.webp"
-  caption="Trial 14 at 1.5× speed. Watch the right gripper."
-/>
+<Trial14SyncedHero />
 
 On the first attempt the fingers slipped off and closed another 11 mm with almost no resistance. So the [deterministic state machine](https://github.com/caoandong/bimanual_hl/blob/5ef2e551013834c5b08f0bb1a9411218558f9f1c/releases/release_r12/policy.py#L443) figured out it was holding air, backed out and tried again 2 mm deeper.
 
