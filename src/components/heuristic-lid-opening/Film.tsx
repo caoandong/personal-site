@@ -118,6 +118,7 @@ export function Film({
   drawn = false,
   eager = false,
   long = false,
+  poster = true,
   className,
   crop,
 }: {
@@ -131,6 +132,8 @@ export function Film({
   eager?: boolean
   /** A film of a minute or so loads only its first picture until it is on screen. */
   long?: boolean
+  /** Without one, a film on top of another lets that one show until its own picture is ready. */
+  poster?: boolean
   className?: string
   /** Which part to keep when the box has another shape than the film. */
   crop?: string
@@ -166,7 +169,7 @@ export function Film({
       )}
       style={{ aspectRatio: size.join(' / ') }}
     >
-      <Poster name={name} eager={eager} className={crop} />
+      {poster && <Poster name={name} eager={eager} className={crop} />}
       <video
         ref={ref}
         muted
@@ -279,33 +282,58 @@ function minutes(seconds: number) {
   return `${Math.floor(whole / 60)}:${String(whole % 60).padStart(2, '0')}`
 }
 
-/** Two speeds to choose from. The films start at the second one. */
-export function Speeds({
-  choices,
+/** A few words to choose from. The chosen one is underlined. */
+export function Choice<Name extends string>({
+  names,
+  chosen,
+  onChoose,
+  className,
 }: {
-  choices: readonly (readonly [name: string, speed: number])[]
+  names: readonly Name[]
+  chosen: Name
+  onChoose: (name: Name) => void
+  className?: string
 }) {
-  const player = usePlayer()
-  const [chosen, setChosen] = useState(1)
-  const speed = choices[chosen][1]
-  useEffect(() => player.setSpeed(speed), [player, speed])
   return (
-    <div className="ml-auto flex gap-5">
-      {choices.map(([name], i) => (
+    <div className={cn('flex gap-5', className)}>
+      {names.map((name) => (
         <button
           key={name}
           type="button"
-          aria-pressed={i === chosen}
-          onClick={() => setChosen(i)}
+          aria-pressed={name === chosen}
+          onClick={() => onChoose(name)}
           className={cn(
             'h-11 cursor-pointer whitespace-nowrap underline-offset-[5px]',
-            i === chosen && 'text-heading underline'
+            name === chosen && 'text-heading underline'
           )}
         >
           {name}
         </button>
       ))}
     </div>
+  )
+}
+
+/** Two speeds to choose from. The films start at the second one. */
+export function Speeds({
+  choices,
+  className,
+}: {
+  choices: Record<string, number>
+  className?: string
+}) {
+  const player = usePlayer()
+  const names = Object.keys(choices)
+  const [chosen, setChosen] = useState(names[1])
+  const speed = choices[chosen]
+  useEffect(() => player.setSpeed(speed), [player, speed])
+  return (
+    <Choice
+      names={names}
+      chosen={chosen}
+      onChoose={setChosen}
+      className={className}
+    />
   )
 }
 

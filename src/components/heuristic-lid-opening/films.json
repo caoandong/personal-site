@@ -2,110 +2,242 @@
   "from": "https://pub-07fbb65c4659426f942327b63319298a.r2.dev/heuristic-lid-opening",
   "films": {
     "astra-00-left": {
-      "begins": 0,
+      "begins": 30,
       "files": [
         {
-          "width": 426,
-          "h264": "astra-00-left-426-86445884.mp4"
+          "width": 576,
+          "h264": "astra-00-left-576-cbe252da.mp4",
+          "av1": "astra-00-left-576-c4338642.mp4"
         }
       ]
     },
     "astra-00-overview": {
-      "begins": 0,
+      "begins": 30,
       "files": [
         {
-          "width": 768,
-          "h264": "astra-00-overview-768-c49ca587.mp4"
+          "width": 960,
+          "h264": "astra-00-overview-960-b4cdb7d5.mp4",
+          "av1": "astra-00-overview-960-d60fbaef.mp4"
         }
       ]
     },
     "astra-00-right": {
-      "begins": 0,
+      "begins": 30,
       "files": [
         {
-          "width": 426,
-          "h264": "astra-00-right-426-e8db13f1.mp4"
+          "width": 576,
+          "h264": "astra-00-right-576-be95c455.mp4",
+          "av1": "astra-00-right-576-bed6fb03.mp4"
+        }
+      ]
+    },
+    "astra-00-sim-left": {
+      "begins": 30,
+      "files": [
+        {
+          "width": 576,
+          "h264": "astra-00-sim-left-576-48cc6a01.mp4",
+          "av1": "astra-00-sim-left-576-965a3b27.mp4"
+        }
+      ]
+    },
+    "astra-00-sim-overview": {
+      "begins": 30,
+      "files": [
+        {
+          "width": 960,
+          "h264": "astra-00-sim-overview-960-68ce4661.mp4",
+          "av1": "astra-00-sim-overview-960-5bcb63b7.mp4"
+        }
+      ]
+    },
+    "astra-00-sim-right": {
+      "begins": 30,
+      "files": [
+        {
+          "width": 576,
+          "h264": "astra-00-sim-right-576-4ccdff84.mp4",
+          "av1": "astra-00-sim-right-576-12c424a7.mp4"
         }
       ]
     },
     "astra-08-left": {
-      "begins": 0,
+      "begins": 72,
       "files": [
         {
-          "width": 426,
-          "h264": "astra-08-left-426-52d7581c.mp4"
+          "width": 576,
+          "h264": "astra-08-left-576-a67a4b08.mp4",
+          "av1": "astra-08-left-576-43405038.mp4"
         }
       ]
     },
     "astra-08-overview": {
-      "begins": 0,
+      "begins": 72,
       "files": [
         {
-          "width": 768,
-          "h264": "astra-08-overview-768-89de3b36.mp4"
+          "width": 960,
+          "h264": "astra-08-overview-960-aade6c98.mp4",
+          "av1": "astra-08-overview-960-05e0879b.mp4"
         }
       ]
     },
     "astra-08-right": {
-      "begins": 0,
+      "begins": 72,
       "files": [
         {
-          "width": 426,
-          "h264": "astra-08-right-426-1978633d.mp4"
+          "width": 576,
+          "h264": "astra-08-right-576-0e957261.mp4",
+          "av1": "astra-08-right-576-06b675b9.mp4"
+        }
+      ]
+    },
+    "astra-08-sim-left": {
+      "begins": 72,
+      "files": [
+        {
+          "width": 576,
+          "h264": "astra-08-sim-left-576-efd583ba.mp4",
+          "av1": "astra-08-sim-left-576-43286b61.mp4"
+        }
+      ]
+    },
+    "astra-08-sim-overview": {
+      "begins": 72,
+      "files": [
+        {
+          "width": 960,
+          "h264": "astra-08-sim-overview-960-7f518b41.mp4",
+          "av1": "astra-08-sim-overview-960-cf6e68e9.mp4"
+        }
+      ]
+    },
+    "astra-08-sim-right": {
+      "begins": 72,
+      "files": [
+        {
+          "width": 576,
+          "h264": "astra-08-sim-right-576-8c38dc56.mp4",
+          "av1": "astra-08-sim-right-576-f9377131.mp4"
         }
       ]
     },
     "astra-11-left": {
-      "begins": 0,
+      "begins": 30,
       "files": [
         {
-          "width": 426,
-          "h264": "astra-11-left-426-8232c012.mp4"
+          "width": 576,
+          "h264": "astra-11-left-576-1320d504.mp4",
+          "av1": "astra-11-left-576-640a0fe1.mp4"
         }
       ]
     },
     "astra-11-overview": {
-      "begins": 0,
+      "begins": 30,
       "files": [
         {
-          "width": 768,
-          "h264": "astra-11-overview-768-302e4752.mp4"
+          "width": 960,
+          "h264": "astra-11-overview-960-a7707eae.mp4",
+          "av1": "astra-11-overview-960-2da8abb2.mp4"
         }
       ]
     },
     "astra-11-right": {
-      "begins": 0,
+      "begins": 30,
       "files": [
         {
-          "width": 426,
-          "h264": "astra-11-right-426-e228b620.mp4"
+          "width": 576,
+          "h264": "astra-11-right-576-bc079b6a.mp4",
+          "av1": "astra-11-right-576-536f0e34.mp4"
+        }
+      ]
+    },
+    "astra-11-sim-left": {
+      "begins": 30,
+      "files": [
+        {
+          "width": 576,
+          "h264": "astra-11-sim-left-576-fc573194.mp4",
+          "av1": "astra-11-sim-left-576-86338fa8.mp4"
+        }
+      ]
+    },
+    "astra-11-sim-overview": {
+      "begins": 30,
+      "files": [
+        {
+          "width": 960,
+          "h264": "astra-11-sim-overview-960-dc915839.mp4",
+          "av1": "astra-11-sim-overview-960-e9586fc3.mp4"
+        }
+      ]
+    },
+    "astra-11-sim-right": {
+      "begins": 30,
+      "files": [
+        {
+          "width": 576,
+          "h264": "astra-11-sim-right-576-6a0893ec.mp4",
+          "av1": "astra-11-sim-right-576-48c794f9.mp4"
         }
       ]
     },
     "astra-16-left": {
-      "begins": 0,
+      "begins": 78,
       "files": [
         {
-          "width": 426,
-          "h264": "astra-16-left-426-2d8d8ba1.mp4"
+          "width": 576,
+          "h264": "astra-16-left-576-580cb2cf.mp4",
+          "av1": "astra-16-left-576-c06aad4a.mp4"
         }
       ]
     },
     "astra-16-overview": {
-      "begins": 0,
+      "begins": 78,
       "files": [
         {
-          "width": 768,
-          "h264": "astra-16-overview-768-320c92ef.mp4"
+          "width": 960,
+          "h264": "astra-16-overview-960-9c6152b9.mp4",
+          "av1": "astra-16-overview-960-361edaec.mp4"
         }
       ]
     },
     "astra-16-right": {
-      "begins": 0,
+      "begins": 78,
       "files": [
         {
-          "width": 426,
-          "h264": "astra-16-right-426-718cc523.mp4"
+          "width": 576,
+          "h264": "astra-16-right-576-c4751f34.mp4",
+          "av1": "astra-16-right-576-2a9bb372.mp4"
+        }
+      ]
+    },
+    "astra-16-sim-left": {
+      "begins": 78,
+      "files": [
+        {
+          "width": 576,
+          "h264": "astra-16-sim-left-576-06af2d7b.mp4",
+          "av1": "astra-16-sim-left-576-fb3b438b.mp4"
+        }
+      ]
+    },
+    "astra-16-sim-overview": {
+      "begins": 78,
+      "files": [
+        {
+          "width": 960,
+          "h264": "astra-16-sim-overview-960-727118d6.mp4",
+          "av1": "astra-16-sim-overview-960-5b608e79.mp4"
+        }
+      ]
+    },
+    "astra-16-sim-right": {
+      "begins": 78,
+      "files": [
+        {
+          "width": 576,
+          "h264": "astra-16-sim-right-576-c8e68468.mp4",
+          "av1": "astra-16-sim-right-576-11ebf4c6.mp4"
         }
       ]
     },
@@ -435,191 +567,422 @@
       ]
     },
     "trial-01-left": {
-      "begins": 0,
+      "begins": 16,
       "files": [
         {
-          "width": 426,
-          "h264": "trial-01-left-426-e886e2bf.mp4"
+          "width": 576,
+          "h264": "trial-01-left-576-13214360.mp4",
+          "av1": "trial-01-left-576-6468bc2a.mp4"
         }
       ]
     },
     "trial-01-overview": {
-      "begins": 0,
+      "begins": 16,
       "files": [
         {
-          "width": 768,
-          "h264": "trial-01-overview-768-317c76a4.mp4"
+          "width": 960,
+          "h264": "trial-01-overview-960-15b88e19.mp4",
+          "av1": "trial-01-overview-960-1d9deab0.mp4"
         }
       ]
     },
     "trial-01-right": {
-      "begins": 0,
+      "begins": 16,
       "files": [
         {
-          "width": 426,
-          "h264": "trial-01-right-426-a60f1eaa.mp4"
+          "width": 576,
+          "h264": "trial-01-right-576-2f50ad4a.mp4",
+          "av1": "trial-01-right-576-59542724.mp4"
+        }
+      ]
+    },
+    "trial-01-sim-left": {
+      "begins": 16,
+      "files": [
+        {
+          "width": 576,
+          "h264": "trial-01-sim-left-576-87677274.mp4",
+          "av1": "trial-01-sim-left-576-8c218c27.mp4"
+        }
+      ]
+    },
+    "trial-01-sim-overview": {
+      "begins": 16,
+      "files": [
+        {
+          "width": 960,
+          "h264": "trial-01-sim-overview-960-f28cc868.mp4",
+          "av1": "trial-01-sim-overview-960-bd494146.mp4"
+        }
+      ]
+    },
+    "trial-01-sim-right": {
+      "begins": 16,
+      "files": [
+        {
+          "width": 576,
+          "h264": "trial-01-sim-right-576-471b3c94.mp4",
+          "av1": "trial-01-sim-right-576-c322b1af.mp4"
         }
       ]
     },
     "trial-04-left": {
-      "begins": 0,
+      "begins": 24,
       "files": [
         {
-          "width": 426,
-          "h264": "trial-04-left-426-82f838df.mp4"
+          "width": 576,
+          "h264": "trial-04-left-576-100dae4c.mp4",
+          "av1": "trial-04-left-576-accb78f8.mp4"
         }
       ]
     },
     "trial-04-overview": {
-      "begins": 0,
+      "begins": 24,
       "files": [
         {
-          "width": 768,
-          "h264": "trial-04-overview-768-e1bd3205.mp4"
+          "width": 960,
+          "h264": "trial-04-overview-960-326383b7.mp4",
+          "av1": "trial-04-overview-960-7a767fda.mp4"
         }
       ]
     },
     "trial-04-right": {
-      "begins": 0,
+      "begins": 24,
       "files": [
         {
-          "width": 426,
-          "h264": "trial-04-right-426-19b524b6.mp4"
+          "width": 576,
+          "h264": "trial-04-right-576-8db53d66.mp4",
+          "av1": "trial-04-right-576-5a4e34a2.mp4"
+        }
+      ]
+    },
+    "trial-04-sim-left": {
+      "begins": 24,
+      "files": [
+        {
+          "width": 576,
+          "h264": "trial-04-sim-left-576-7c7b40db.mp4",
+          "av1": "trial-04-sim-left-576-8066a405.mp4"
+        }
+      ]
+    },
+    "trial-04-sim-overview": {
+      "begins": 24,
+      "files": [
+        {
+          "width": 960,
+          "h264": "trial-04-sim-overview-960-9479d09e.mp4",
+          "av1": "trial-04-sim-overview-960-2ca9f8f6.mp4"
+        }
+      ]
+    },
+    "trial-04-sim-right": {
+      "begins": 24,
+      "files": [
+        {
+          "width": 576,
+          "h264": "trial-04-sim-right-576-6155fcf4.mp4",
+          "av1": "trial-04-sim-right-576-e028d7b0.mp4"
         }
       ]
     },
     "trial-05-left": {
-      "begins": 0,
+      "begins": 40,
       "files": [
         {
-          "width": 426,
-          "h264": "trial-05-left-426-e58e7300.mp4"
+          "width": 576,
+          "h264": "trial-05-left-576-9251c8ad.mp4",
+          "av1": "trial-05-left-576-4daca99e.mp4"
         }
       ]
     },
     "trial-05-overview": {
-      "begins": 0,
+      "begins": 40,
       "files": [
         {
-          "width": 768,
-          "h264": "trial-05-overview-768-af3766f6.mp4"
+          "width": 960,
+          "h264": "trial-05-overview-960-48eb51b9.mp4",
+          "av1": "trial-05-overview-960-8ccebeec.mp4"
         }
       ]
     },
     "trial-05-right": {
-      "begins": 0,
+      "begins": 40,
       "files": [
         {
-          "width": 426,
-          "h264": "trial-05-right-426-646204fe.mp4"
+          "width": 576,
+          "h264": "trial-05-right-576-118ac25f.mp4",
+          "av1": "trial-05-right-576-cdca9be4.mp4"
+        }
+      ]
+    },
+    "trial-05-sim-left": {
+      "begins": 40,
+      "files": [
+        {
+          "width": 576,
+          "h264": "trial-05-sim-left-576-b38a275a.mp4",
+          "av1": "trial-05-sim-left-576-364f946b.mp4"
+        }
+      ]
+    },
+    "trial-05-sim-overview": {
+      "begins": 40,
+      "files": [
+        {
+          "width": 960,
+          "h264": "trial-05-sim-overview-960-1277f0ba.mp4",
+          "av1": "trial-05-sim-overview-960-376c54ca.mp4"
+        }
+      ]
+    },
+    "trial-05-sim-right": {
+      "begins": 40,
+      "files": [
+        {
+          "width": 576,
+          "h264": "trial-05-sim-right-576-9d631b87.mp4",
+          "av1": "trial-05-sim-right-576-17c1ef88.mp4"
         }
       ]
     },
     "trial-09-left": {
-      "begins": 0,
+      "begins": 76,
       "files": [
         {
-          "width": 426,
-          "h264": "trial-09-left-426-9b3b514a.mp4"
+          "width": 576,
+          "h264": "trial-09-left-576-b339b825.mp4",
+          "av1": "trial-09-left-576-a46fbb50.mp4"
         }
       ]
     },
     "trial-09-overview": {
-      "begins": 0,
+      "begins": 76,
       "files": [
         {
-          "width": 768,
-          "h264": "trial-09-overview-768-078f2ec9.mp4"
+          "width": 960,
+          "h264": "trial-09-overview-960-0aff2496.mp4",
+          "av1": "trial-09-overview-960-14e53925.mp4"
         }
       ]
     },
     "trial-09-right": {
-      "begins": 0,
+      "begins": 76,
       "files": [
         {
-          "width": 426,
-          "h264": "trial-09-right-426-bfa3cc52.mp4"
+          "width": 576,
+          "h264": "trial-09-right-576-fcf1d6a6.mp4",
+          "av1": "trial-09-right-576-8d04cf38.mp4"
+        }
+      ]
+    },
+    "trial-09-sim-left": {
+      "begins": 76,
+      "files": [
+        {
+          "width": 576,
+          "h264": "trial-09-sim-left-576-bf9ea52d.mp4",
+          "av1": "trial-09-sim-left-576-b6ccf19c.mp4"
+        }
+      ]
+    },
+    "trial-09-sim-overview": {
+      "begins": 76,
+      "files": [
+        {
+          "width": 960,
+          "h264": "trial-09-sim-overview-960-6a34af86.mp4",
+          "av1": "trial-09-sim-overview-960-5794a0ce.mp4"
+        }
+      ]
+    },
+    "trial-09-sim-right": {
+      "begins": 76,
+      "files": [
+        {
+          "width": 576,
+          "h264": "trial-09-sim-right-576-25dacd0f.mp4",
+          "av1": "trial-09-sim-right-576-cd9ffbdf.mp4"
         }
       ]
     },
     "trial-10-left": {
-      "begins": 0,
+      "begins": 53,
       "files": [
         {
-          "width": 426,
-          "h264": "trial-10-left-426-0c1f55ef.mp4"
+          "width": 576,
+          "h264": "trial-10-left-576-530da186.mp4",
+          "av1": "trial-10-left-576-844b62a3.mp4"
         }
       ]
     },
     "trial-10-overview": {
-      "begins": 0,
+      "begins": 53,
       "files": [
         {
-          "width": 768,
-          "h264": "trial-10-overview-768-e354c5e9.mp4"
+          "width": 960,
+          "h264": "trial-10-overview-960-384d017c.mp4",
+          "av1": "trial-10-overview-960-a416556c.mp4"
         }
       ]
     },
     "trial-10-right": {
-      "begins": 0,
+      "begins": 53,
       "files": [
         {
-          "width": 426,
-          "h264": "trial-10-right-426-86f9ca2e.mp4"
+          "width": 576,
+          "h264": "trial-10-right-576-543f76f6.mp4",
+          "av1": "trial-10-right-576-01edb738.mp4"
+        }
+      ]
+    },
+    "trial-10-sim-left": {
+      "begins": 53,
+      "files": [
+        {
+          "width": 576,
+          "h264": "trial-10-sim-left-576-138868ea.mp4",
+          "av1": "trial-10-sim-left-576-600af390.mp4"
+        }
+      ]
+    },
+    "trial-10-sim-overview": {
+      "begins": 53,
+      "files": [
+        {
+          "width": 960,
+          "h264": "trial-10-sim-overview-960-9294beea.mp4",
+          "av1": "trial-10-sim-overview-960-dd1e70bc.mp4"
+        }
+      ]
+    },
+    "trial-10-sim-right": {
+      "begins": 53,
+      "files": [
+        {
+          "width": 576,
+          "h264": "trial-10-sim-right-576-66c3e4fa.mp4",
+          "av1": "trial-10-sim-right-576-908b6548.mp4"
         }
       ]
     },
     "trial-13-left": {
-      "begins": 0,
+      "begins": 54,
       "files": [
         {
-          "width": 426,
-          "h264": "trial-13-left-426-6be52f5f.mp4"
+          "width": 576,
+          "h264": "trial-13-left-576-ee9f1981.mp4",
+          "av1": "trial-13-left-576-b40b48ef.mp4"
         }
       ]
     },
     "trial-13-overview": {
-      "begins": 0,
+      "begins": 54,
       "files": [
         {
-          "width": 768,
-          "h264": "trial-13-overview-768-3968fb1d.mp4"
+          "width": 960,
+          "h264": "trial-13-overview-960-3216d235.mp4",
+          "av1": "trial-13-overview-960-def1a455.mp4"
         }
       ]
     },
     "trial-13-right": {
-      "begins": 0,
+      "begins": 54,
       "files": [
         {
-          "width": 426,
-          "h264": "trial-13-right-426-68d069cd.mp4"
+          "width": 576,
+          "h264": "trial-13-right-576-ffeb0a84.mp4",
+          "av1": "trial-13-right-576-186def4b.mp4"
+        }
+      ]
+    },
+    "trial-13-sim-left": {
+      "begins": 54,
+      "files": [
+        {
+          "width": 576,
+          "h264": "trial-13-sim-left-576-0bc1b157.mp4",
+          "av1": "trial-13-sim-left-576-f6d2d4b3.mp4"
+        }
+      ]
+    },
+    "trial-13-sim-overview": {
+      "begins": 54,
+      "files": [
+        {
+          "width": 960,
+          "h264": "trial-13-sim-overview-960-8a1d7b1b.mp4",
+          "av1": "trial-13-sim-overview-960-abeb45d6.mp4"
+        }
+      ]
+    },
+    "trial-13-sim-right": {
+      "begins": 54,
+      "files": [
+        {
+          "width": 576,
+          "h264": "trial-13-sim-right-576-2eceab29.mp4",
+          "av1": "trial-13-sim-right-576-4313134c.mp4"
         }
       ]
     },
     "trial-14-left": {
-      "begins": 0,
+      "begins": 46,
       "files": [
         {
-          "width": 426,
-          "h264": "trial-14-left-426-2b2d44ac.mp4"
+          "width": 576,
+          "h264": "trial-14-left-576-f09141b4.mp4",
+          "av1": "trial-14-left-576-c97d800d.mp4"
         }
       ]
     },
     "trial-14-overview": {
-      "begins": 0,
+      "begins": 46,
       "files": [
         {
-          "width": 768,
-          "h264": "trial-14-overview-768-1875c421.mp4"
+          "width": 960,
+          "h264": "trial-14-overview-960-ae400456.mp4",
+          "av1": "trial-14-overview-960-92c4e025.mp4"
         }
       ]
     },
     "trial-14-right": {
-      "begins": 0,
+      "begins": 46,
       "files": [
         {
-          "width": 426,
-          "h264": "trial-14-right-426-a2499605.mp4"
+          "width": 576,
+          "h264": "trial-14-right-576-9373fc80.mp4",
+          "av1": "trial-14-right-576-3e37e43f.mp4"
+        }
+      ]
+    },
+    "trial-14-sim-left": {
+      "begins": 46,
+      "files": [
+        {
+          "width": 576,
+          "h264": "trial-14-sim-left-576-b19b3dc5.mp4",
+          "av1": "trial-14-sim-left-576-7d9829cd.mp4"
+        }
+      ]
+    },
+    "trial-14-sim-overview": {
+      "begins": 46,
+      "files": [
+        {
+          "width": 960,
+          "h264": "trial-14-sim-overview-960-ae917f65.mp4",
+          "av1": "trial-14-sim-overview-960-ceba4c4a.mp4"
+        }
+      ]
+    },
+    "trial-14-sim-right": {
+      "begins": 46,
+      "files": [
+        {
+          "width": 576,
+          "h264": "trial-14-sim-right-576-bdae0b9b.mp4",
+          "av1": "trial-14-sim-right-576-3f1b0da0.mp4"
         }
       ]
     },

@@ -13,7 +13,7 @@ import {
   Themed,
   usePlayer,
 } from './Film'
-import { Rollout, type Run } from './Rollout'
+import { Rollout, type Run, type View } from './Rollout'
 import styles from './figures.module.css'
 
 /** The robot opens the box, filmed and drawn. Both follow the log of trial 14. */
@@ -98,6 +98,7 @@ const FILMED: Record<number, { name: string; what: string; run: Run }> = {
 /** All 17 of Astra's own tries as small boxes, and four of them on film. */
 export function SeventeenTries() {
   const [chosen, setChosen] = useState(0)
+  const [view, setView] = useState<View>('real robot')
   const { what, run } = FILMED[chosen]
   return (
     <Figure wide>
@@ -135,7 +136,7 @@ export function SeventeenTries() {
       <div className="mt-3 mb-6">
         Astra’s 17 tries. One opened. Tap a name to see it.
       </div>
-      <Rollout key={chosen} run={run} what={what}>
+      <Rollout key={chosen} run={run} what={what} view={view} onView={setView}>
         {what}
       </Rollout>
     </Figure>

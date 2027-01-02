@@ -9,10 +9,7 @@ const FROM = 46.653
 const RATE = 3.054
 const LENGTH = 88 / 15
 const FIRST = 5.2
-const SPEEDS = [
-  ['real time', 1 / RATE],
-  ['3× speed', 1],
-] as const
+const SPEEDS = { 'real time': 1 / RATE, '3× speed': 1 }
 
 /**
  * The gap between the right gripper's fingers during the film, from the robot's log. Across is the
@@ -59,7 +56,7 @@ export function Recovery() {
       <div className="mt-5 flex items-center">
         <PlayButton className="my-0" />
         <Clock from={FROM} rate={RATE} at={FIRST} />
-        <Speeds choices={SPEEDS} />
+        <Speeds choices={SPEEDS} className="ml-auto" />
       </div>
       <div className="mt-1">
         Trial 14. The line is the gap between the fingers, thick when something

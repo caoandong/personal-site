@@ -14,8 +14,8 @@ interface Film {
   start: number
   near: boolean
   seen: boolean
-  /** The latest time asked for while the browser was still finding an earlier one. */
-  next: number | null
+  /** Where to go once the browser has found the place it is looking for. */
+  next: (() => number) | null
 }
 
 /** Drift, in seconds, at which a film jumps to its leader, starts to catch up, and is in step. */
@@ -38,8 +38,8 @@ export class Player {
   /** Whether the reader wants the figure to move. The play button shows this. */
   on: boolean
   private films: Film[] = []
-  /** Whether films may download. */
-  private live = true
+  /** Whether films may download. Settled when the first film arrives, then up to the reader. */
+  private live?: boolean
   private moving = false
   private held = false
   private speed = 1
@@ -53,9 +53,9 @@ export class Player {
   }
 
   add(video: HTMLVideoElement, clock: string, long: boolean) {
-    if (this.films.length === 0 && wantsStill()) {
-      this.live = false
-      if (this.on) this.turn(false)
+    if (this.live === undefined) {
+      this.live = !wantsStill()
+      if (!this.live && this.on) this.turn(false)
     }
     const film: Film = {
       video,
@@ -77,12 +77,18 @@ export class Player {
       video.addEventListener(type, listener, { signal: events.signal })
     on('loadedmetadata', () => {
       video.playbackRate = this.speed
-      this.show(film, film.start)
+      const { video: lead } = this.leader(film)
+      if (video === lead || lead.readyState === 0) this.show(film, film.start)
+      else {
+        // The leader plays on while the browser finds its place, so look for it twice.
+        this.show(film, lead.currentTime)
+        film.next = () => lead.currentTime
+      }
       // Once asked to play, Chrome loads all of a film.
-      if (!this.moving && !film.long) this.prime(film)
+      if (!this.moving && (film.seen || !film.long)) this.prime(film)
     })
     on('seeked', () => {
-      if (film.next !== null) this.show(film, film.next)
+      if (film.next) this.show(film, film.next())
       else video.style.opacity = '1'
     })
     on('canplaythrough', refresh)
@@ -121,6 +127,12 @@ export class Player {
   toggle = () => {
     this.live = true
     this.turn(!this.on)
+  }
+
+  /** Lets films load for a reader who wanted stillness but then asked to see something. */
+  wake() {
+    this.live = true
+    refresh()
   }
 
   /** Pauses while the reader is dragging, without changing what the play button says. */
@@ -222,9 +234,7 @@ export class Player {
   private open(film: Film) {
     const { video, src } = film
     if (!this.live || !src || video.getAttribute('src') === src) return
-    const { video: lead } = this.leader(film)
     if (video.readyState > 0) film.start = video.currentTime
-    else if (lead.readyState > 0) film.start = lead.currentTime
     video.style.opacity = '0'
     video.src = src
   }
@@ -266,8 +276,9 @@ export class Player {
     film.start = time
     film.next = null
     if (video.readyState === 0) return
-    if (video.seeking) film.next = time
-    else video.currentTime = time < 0 ? time + video.duration : time
+    if (video.seeking) film.next = () => time
+    // The sum can come out a hair short of the picture meant, so aim just past its beginning.
+    else video.currentTime = time < 0 ? time + video.duration + 0.001 : time
   }
 }
 

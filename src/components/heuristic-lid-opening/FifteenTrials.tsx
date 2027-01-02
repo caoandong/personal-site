@@ -5,7 +5,7 @@ import { cn } from '@/lib/utils'
 import { Diff, Figure } from './Film'
 import { Box } from './Films'
 import { useDrag } from './motion'
-import { NoRollout, Rollout } from './Rollout'
+import { NoRollout, Rollout, type View } from './Rollout'
 import { STEPS, TRIALS } from './trials'
 import styles from './figures.module.css'
 
@@ -14,6 +14,7 @@ const MOST_LINES = Math.max(...TRIALS.map(({ lines = 0 }) => lines))
 /** Every try on the real robot: how far it got, what changed after it, and its film. */
 export function FifteenTrials() {
   const [chosen, setChosen] = useState(12)
+  const [view, setView] = useState<View>('real robot')
   const drag = useDrag((along) =>
     setChosen(Math.min(TRIALS.length - 1, Math.floor(along * TRIALS.length)))
   )
@@ -82,17 +83,24 @@ export function FifteenTrials() {
         </div>
       </div>
       <div className="mt-1 lg:hidden">Bars: lines of code changed after it</div>
-      <Details key={chosen} n={chosen} />
+      <Details key={chosen} n={chosen} view={view} onView={setView} />
     </Figure>
   )
 }
 
-function Details({ n }: { n: number }) {
+function Details({
+  n,
+  ...look
+}: {
+  n: number
+  view: View
+  onView: (view: View) => void
+}) {
   const { what, next, lines, diff, run } = TRIALS[n]
   return (
     <div className="mt-6 grid gap-x-12 gap-y-4 md:grid-cols-2 lg:mt-10">
       {run ? (
-        <Rollout run={run} what={`Trial ${n + 1}. ${what}`} />
+        <Rollout run={run} what={`Trial ${n + 1}. ${what}`} {...look} />
       ) : (
         <NoRollout />
       )}
