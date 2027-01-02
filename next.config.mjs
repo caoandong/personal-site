@@ -7,6 +7,11 @@ const __dirname = path.dirname(fileURLToPath(import.meta.url))
 
 const { release } = JSON.parse(readFileSync(new URL('./game/release.json', import.meta.url), 'utf8'))
 const gamePath = '/return-of-the-king'
+
+/** Essay films are too heavy for the site's own hosting. scripts/films.mjs puts them here. */
+const { from: films } = JSON.parse(
+  readFileSync(new URL('./src/components/heuristic-lid-opening/films.json', import.meta.url), 'utf8')
+)
 const gamePolicy = [
   "default-src 'self'",
   "script-src 'self' 'wasm-unsafe-eval'",
@@ -40,6 +45,7 @@ const nextConfig = {
               "worker-src 'self' blob:",
               "style-src 'self' 'unsafe-inline'",
               "img-src 'self' data: blob:",
+              `media-src 'self' ${new URL(films).origin}`,
               "font-src 'self'",
               "connect-src 'self' blob:",
               "frame-ancestors 'none'",
