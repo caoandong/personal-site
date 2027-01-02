@@ -1,6 +1,6 @@
 'use client'
 
-import { useEffect, useRef } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { cn } from '@/lib/utils'
 import {
   Caption,
@@ -13,6 +13,7 @@ import {
   Themed,
   usePlayer,
 } from './Film'
+import { Rollout, type Run } from './Rollout'
 import styles from './figures.module.css'
 
 /** The robot opens the box, filmed and drawn. Both follow the log of trial 14. */
@@ -70,39 +71,73 @@ export function NailAndGripper() {
 const TRIES = 17
 const OPENED = 2
 
-/** Four of Astra's own tries on film, and all 17 as small boxes. */
+/** The tries of Astra's that are on film, by their place in the row. */
+const FILMED: Record<number, { name: string; what: string; run: Run }> = {
+  0: {
+    name: 'lifted',
+    what: 'Astra lifted the whole box.',
+    run: { name: 'astra-00', seconds: 65.1, at: 30 },
+  },
+  8: {
+    name: 'missed',
+    what: 'Astra missed the tab three times.',
+    run: { name: 'astra-08', seconds: 90.1, at: 72 },
+  },
+  11: {
+    name: 'jammed',
+    what: 'Astra jammed the tab.',
+    run: { name: 'astra-11', seconds: 52.1, at: 30 },
+  },
+  16: {
+    name: 'slipped',
+    what: 'Astra squeezed too hard and slipped.',
+    run: { name: 'astra-16', seconds: 90.1, at: 78 },
+  },
+}
+
+/** All 17 of Astra's own tries as small boxes, and four of them on film. */
 export function SeventeenTries() {
-  const films = [
-    { name: 'astra-lifted', at: 4.4, text: 'Lifted the whole box.' },
-    { name: 'astra-missed', at: 7.4, text: 'Missed the tab three times.' },
-    { name: 'astra-jammed', at: 3.4, text: 'Jammed the tab.' },
-    { name: 'astra-slipped', at: 10.2, text: 'Squeezed too hard and slipped.' },
-  ]
+  const [chosen, setChosen] = useState(0)
+  const { what, run } = FILMED[chosen]
   return (
     <Figure wide>
-      <div className="grid grid-cols-2 gap-x-4 gap-y-6 lg:grid-cols-4">
-        {films.map(({ name, at, text }, i) => (
-          <div key={name}>
-            <Film
-              name={name}
-              at={at}
-              clock={name}
-              label={`Real footage of Astra driving the arms. ${text}`}
-            />
-            <Caption play={i === 0}>{text}</Caption>
-          </div>
-        ))}
+      <fieldset className={styles.tries}>
+        <legend className="sr-only">
+          Astra’s 17 tries. Only the third opened the box.
+        </legend>
+        {Array.from({ length: TRIES }, (_, i) => {
+          const film = FILMED[i]
+          if (!film)
+            return (
+              <div key={i} className={styles.try}>
+                <Box open={i === OPENED} />
+                {i === OPENED && <span>opened</span>}
+              </div>
+            )
+          return (
+            <label key={i} className={cn(styles.try, 'cursor-pointer')}>
+              <input
+                type="radio"
+                name="astra"
+                checked={i === chosen}
+                onChange={() => setChosen(i)}
+                aria-label={`Try ${i + 1}. ${film.what}`}
+                className="peer sr-only"
+              />
+              <Box open={false} />
+              <span className="peer-checked:text-heading peer-focus-visible:outline-heading rounded-sm underline underline-offset-[5px] outline-offset-2 peer-checked:decoration-2 peer-focus-visible:outline-2">
+                {film.name}
+              </span>
+            </label>
+          )
+        })}
+      </fieldset>
+      <div className="mt-3 mb-6">
+        Astra’s 17 tries. One opened. Tap a name to see it.
       </div>
-      <div
-        role="img"
-        aria-label="Seventeen small boxes. Only the third is open."
-        className={cn(styles.tries, 'mt-10')}
-      >
-        {Array.from({ length: TRIES }, (_, i) => (
-          <Box key={i} open={i === OPENED} />
-        ))}
-      </div>
-      <Caption>Astra’s 17 tries. One opened.</Caption>
+      <Rollout key={chosen} run={run} what={what}>
+        {what}
+      </Rollout>
     </Figure>
   )
 }

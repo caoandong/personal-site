@@ -117,6 +117,7 @@ export function Film({
   clock = 'main',
   drawn = false,
   eager = false,
+  long = false,
   className,
   crop,
 }: {
@@ -128,6 +129,8 @@ export function Film({
   clock?: string
   drawn?: boolean
   eager?: boolean
+  /** A film of a minute or so loads only its first picture until it is on screen. */
+  long?: boolean
   className?: string
   /** Which part to keep when the box has another shape than the film. */
   crop?: string
@@ -137,7 +140,7 @@ export function Film({
   const { resolvedTheme } = useTheme()
   const file = drawn ? themed(name, resolvedTheme) : name
 
-  useEffect(() => player.add(ref.current!, clock), [player, clock])
+  useEffect(() => player.add(ref.current!, clock, long), [player, clock, long])
   useEffect(() => {
     if (!file) return
     const video = ref.current!
@@ -274,6 +277,36 @@ export function Clock({
 function minutes(seconds: number) {
   const whole = Math.floor(seconds)
   return `${Math.floor(whole / 60)}:${String(whole % 60).padStart(2, '0')}`
+}
+
+/** Two speeds to choose from. The films start at the second one. */
+export function Speeds({
+  choices,
+}: {
+  choices: readonly (readonly [name: string, speed: number])[]
+}) {
+  const player = usePlayer()
+  const [chosen, setChosen] = useState(1)
+  const speed = choices[chosen][1]
+  useEffect(() => player.setSpeed(speed), [player, speed])
+  return (
+    <div className="ml-auto flex gap-5">
+      {choices.map(([name], i) => (
+        <button
+          key={name}
+          type="button"
+          aria-pressed={i === chosen}
+          onClick={() => setChosen(i)}
+          className={cn(
+            'h-11 cursor-pointer whitespace-nowrap underline-offset-[5px]',
+            i === chosen && 'text-heading underline'
+          )}
+        >
+          {name}
+        </button>
+      ))}
+    </div>
+  )
 }
 
 type Point = readonly [x: number, y: number]

@@ -3,7 +3,8 @@ import FILMS from './films.json'
 /** What scripts/films.mjs wrote down about a film. */
 interface Film {
   begins: number
-  files: { width: number; av1: string; h264: string }[]
+  /** Films that were small to begin with come in H.264 alone. */
+  files: { width: number; av1?: string; h264: string }[]
 }
 
 export interface FilmFile {
@@ -30,8 +31,8 @@ export async function fileFor(
   const sharp = files.find(({ width }) => width >= pixels * 0.95)
   const file = onSlowNetwork() ? files[0] : (sharp ?? files[files.length - 1])
   const spare = `${FILMS_FROM}/${file.h264}`
-  const light = `${FILMS_FROM}/${file.av1}`
-  return { src: (await playsAv1()) ? light : spare, spare, begins }
+  const light = file.av1 && (await playsAv1())
+  return { src: light ? `${FILMS_FROM}/${file.av1}` : spare, spare, begins }
 }
 
 let answer: Promise<boolean> | undefined

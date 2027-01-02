@@ -2,9 +2,10 @@
 
 import { Fragment, useState } from 'react'
 import { cn } from '@/lib/utils'
-import { Diff, Figure, Film, PlayButton, Still } from './Film'
+import { Diff, Figure } from './Film'
 import { Box } from './Films'
 import { useDrag } from './motion'
+import { NoRollout, Rollout } from './Rollout'
 import { STEPS, TRIALS } from './trials'
 import styles from './figures.module.css'
 
@@ -87,36 +88,17 @@ export function FifteenTrials() {
 }
 
 function Details({ n }: { n: number }) {
-  const { what, next, lines, diff, film, photo } = TRIALS[n]
+  const { what, next, lines, diff, run } = TRIALS[n]
   return (
     <div className="mt-6 grid gap-x-12 gap-y-4 md:grid-cols-2 lg:mt-10">
-      <div>
-        {film ? (
-          <Film
-            name={film[0]}
-            at={film[1]}
-            label={`Real footage of trial ${n + 1}. ${what}`}
-          />
-        ) : photo ? (
-          <div
-            role="img"
-            aria-label={`Real photo from trial ${n + 1}. ${what}`}
-            className="bg-muted relative aspect-8/5 overflow-hidden rounded-lg"
-          >
-            <Still name={photo} />
-          </div>
-        ) : (
-          <div className="border-border flex aspect-8/5 items-center justify-center rounded-lg border">
-            Film to come
-          </div>
-        )}
-      </div>
+      {run ? (
+        <Rollout run={run} what={`Trial ${n + 1}. ${what}`} />
+      ) : (
+        <NoRollout />
+      )}
       <div className="min-h-[304px] md:min-h-0">
-        <div className="flex items-center">
-          <div className="text-heading text-xl leading-8 lg:text-2xl">
-            Trial {n + 1}
-          </div>
-          {film && <PlayButton className="my-0 ml-1" />}
+        <div className="text-heading text-xl leading-8 lg:text-2xl">
+          Trial {n + 1}
         </div>
         <div className="text-body mt-2 text-xl leading-relaxed">{what}</div>
         <div className="mt-6">

@@ -9,8 +9,9 @@
 //
 // `start` is the second at which the film begins to play, and its poster shows that moment. The
 // film is a loop, so the file begins right there and ends with what came before: it can play from
-// its first bytes. `every` is for films that readers drag through. Their files keep the order of
-// the original and hold a full picture every so many frames.
+// its first bytes. `every` is for films that readers drag through, which find their place faster
+// with a full picture every so many frames. `copy` is for H.264 films that are already small, which
+// another round of compression would only make worse. They stay as they are, from their own start.
 //
 // src/components/<essay>/films.json lists what was made. Its `from` is the address of the films.
 //
@@ -42,8 +43,7 @@ const CODECS = {
     words`-c:v libsvtav1 -preset 3 -crf ${drawn ? 36 : 24} -svtav1-params tune=0
       -bsf:v av1_metadata=color_primaries=1:transfer_characteristics=13:matrix_coefficients=1:color_range=tv`,
   h264: (drawn) =>
-    words`-c:v libx264 -preset slower -refs 4 -crf ${drawn ? 22 : 20}
-      -bsf:v h264_metadata=colour_primaries=1:transfer_characteristics=13:matrix_coefficients=1:video_full_range_flag=0`,
+    words`-c:v libx264 -preset slower -refs 4 -crf ${drawn ? 22 : 20} ${tagH264(1)}`,
 }
 const TAGS = words`-color_primaries bt709 -color_trc iec61966-2-1 -colorspace bt709 -color_range tv`
 
@@ -61,23 +61,31 @@ async function encode() {
   for (const made of [out, posters]) await mkdir(made, { recursive: true })
 
   const jobs = []
-  for (const [name, { start, every }] of wanted) {
+  for (const [name, { start, every, copy }] of wanted) {
     const file = originals.find((other) => path.parse(other).name === name)
     if (!file) throw new Error(`No original for ${name} in ${folder}`)
     const original = `${folder}/${file}`
     const { width, fps } = await measure(original)
     const first = Math.floor(start * fps + 0.01)
+    jobs.push(() => makePoster(name, original, first))
+    if (copy) {
+      const file = { width }
+      films[name] = { begins: 0, files: [file] }
+      jobs.push(async () => {
+        file.h264 = await copyOne(name, original, width)
+      })
+      continue
+    }
     const widest = Math.min(width, LARGE)
     const sizes = widest > SMALL * 1.25 ? [SMALL, widest] : [widest]
     const files = sizes.map((size) => ({ width: size }))
-    films[name] = { begins: every ? 0 : round(first / fps), files }
+    films[name] = { begins: round(first / fps), files }
     for (const file of files)
       for (const codec of Object.keys(CODECS))
         jobs.push(async () => {
           const cut = { width: file.width, fps, first, every }
           file[codec] = await encodeOne(name, original, codec, cut)
         })
-    jobs.push(() => makePoster(name, original, first))
   }
   await inParallel(4, jobs)
 
@@ -89,14 +97,27 @@ async function encode() {
 
 async function encodeOne(name, original, codec, { width, fps, first, every }) {
   const draft = `${out}/${name}-${width}-${codec}.draft.mp4`
+  const order = `split[a][b];[a]trim=start_frame=${first}[from];[b]trim=end_frame=${first}[to];[from][to]concat,setpts=N/${fps}/TB`
   const picture = `scale=${width}:-2:flags=lanczos+accurate_rnd+full_chroma_int:out_color_matrix=bt709:out_range=tv,format=yuv420p`
-  const order = every
-    ? picture
-    : `split[a][b];[a]trim=start_frame=${first}[from];[b]trim=end_frame=${first}[to];[from][to]concat,setpts=N/${fps}/TB,${picture}`
   // Full pictures cost the most, so there is one at the start and then one every five seconds.
-  await run`ffmpeg -v error -y -i ${original} -an -filter_complex ${order} -r ${fps} -g ${every ?? Math.round(5 * fps)}
+  await run`ffmpeg -v error -y -i ${original} -an -filter_complex ${`${order},${picture}`} -r ${fps} -g ${every ?? Math.round(5 * fps)}
     ${CODECS[codec](/-(light|dark)$/.test(name))} ${TAGS} -movflags +faststart ${draft}`
-  // Named after its content, a film can stay in every cache for good. A new cut gets a new name.
+  return keep(draft, name, width)
+}
+
+/** Small films without a tag hold their colours the way old television did, which is matrix 6. */
+async function copyOne(name, original, width) {
+  const draft = `${out}/${name}.draft.mp4`
+  await run`ffmpeg -v error -y -i ${original} -an -c:v copy ${tagH264(6)} -movflags +faststart ${draft}`
+  return keep(draft, name, width)
+}
+
+function tagH264(matrix) {
+  return words`-bsf:v ${`h264_metadata=colour_primaries=1:transfer_characteristics=13:matrix_coefficients=${matrix}:video_full_range_flag=0`}`
+}
+
+/** Named after its content, a film can stay in every cache for good. A new cut gets a new name. */
+async function keep(draft, name, width) {
   const hash = createHash('sha256').update(await readFile(draft))
   const file = `${name}-${width}-${hash.digest('hex').slice(0, 8)}.mp4`
   await rename(draft, `${out}/${file}`)
@@ -120,7 +141,7 @@ async function measure(original) {
 async function upload() {
   const { from, films } = await readJson(list)
   const names = Object.values(films).flatMap(({ files }) =>
-    files.flatMap(({ av1, h264 }) => [av1, h264])
+    files.flatMap(({ av1, h264 }) => (av1 ? [av1, h264] : [h264]))
   )
   const jobs = names.map((file) => async () => {
     if ((await fetch(`${from}/${file}`, { method: 'HEAD' })).ok) return

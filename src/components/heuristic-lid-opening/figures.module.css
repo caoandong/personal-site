@@ -40,14 +40,52 @@
   display: grid;
   grid-template-columns: repeat(9, var(--box));
   justify-content: space-between;
-  row-gap: 0.5rem;
+  row-gap: 0.75rem;
   margin-left: calc(-0.177 * var(--box));
+}
+
+/* The word under a box stands below its middle and may be wider than it. */
+.try {
+  position: relative;
+  padding-bottom: 1.75rem;
+}
+
+.try > span {
+  position: absolute;
+  bottom: 0;
+  left: 58.7%;
+  font-size: 0.875rem;
+  transform: translateX(-50%);
+}
+
+/* The words at the ends of a row stay inside it. The first child is the legend. */
+.try:nth-child(2) > span {
+  left: 17.7%;
+  transform: none;
+}
+
+.try:nth-child(10) > span {
+  right: 0;
+  left: auto;
+  transform: none;
 }
 
 @media (min-width: 40rem) {
   .tries {
     --box: min(52px, 4.3%);
     grid-template-columns: repeat(17, var(--box));
+  }
+
+  .try:nth-child(10) > span {
+    right: auto;
+    left: 58.7%;
+    transform: translateX(-50%);
+  }
+
+  .try:last-child > span {
+    right: 0;
+    left: auto;
+    transform: none;
   }
 }
 

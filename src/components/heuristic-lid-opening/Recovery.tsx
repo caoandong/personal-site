@@ -1,15 +1,18 @@
 'use client'
 
-import { useEffect, useRef, useState } from 'react'
 import { cn } from '@/lib/utils'
-import { Clock, Figure, Film, PlayButton, usePlayer } from './Film'
-import { useDrag } from './motion'
+import { Clock, Figure, Film, PlayButton, Speeds } from './Film'
+import { Handle, Track } from './Track'
 
 /** The film shows seconds 46.65 to 64.57 of trial 14, 15 pictures to the second. */
 const FROM = 46.653
 const RATE = 3.054
 const LENGTH = 88 / 15
 const FIRST = 5.2
+const SPEEDS = [
+  ['real time', 1 / RATE],
+  ['3× speed', 1],
+] as const
 
 /**
  * The gap between the right gripper's fingers during the film, from the robot's log. Across is the
@@ -56,7 +59,7 @@ export function Recovery() {
       <div className="mt-5 flex items-center">
         <PlayButton className="my-0" />
         <Clock from={FROM} rate={RATE} at={FIRST} />
-        <Speed />
+        <Speeds choices={SPEEDS} />
       </div>
       <div className="mt-1">
         Trial 14. The line is the gap between the fingers, thick when something
@@ -67,43 +70,13 @@ export function Recovery() {
 }
 
 function Timeline() {
-  const player = usePlayer()
-  const chart = useRef<HTMLDivElement>(null)
-  const range = useRef<HTMLInputElement>(null)
-
-  useEffect(
-    () =>
-      player.onTime((time) => {
-        const share = Math.min(1, time / LENGTH)
-        chart.current!.style.setProperty('--now', `${share * 100}%`)
-        range.current!.value = String(share)
-      }),
-    [player]
-  )
-
-  const drag = useDrag(
-    (along) => player.seek(along * LENGTH),
-    (held) => player.hold(held)
-  )
-
   return (
-    <div
-      ref={chart}
-      {...drag}
-      className="text-heading relative mt-7 h-[130px] cursor-ew-resize touch-pan-y select-none sm:h-[150px]"
-      style={{ '--now': `${(FIRST / LENGTH) * 100}%` } as React.CSSProperties}
+    <Track
+      seconds={LENGTH}
+      at={FIRST}
+      label="Time in trial 14"
+      className="mt-7 h-[130px] sm:h-[150px]"
     >
-      <input
-        ref={range}
-        type="range"
-        min="0"
-        max="1"
-        step="0.01"
-        defaultValue={FIRST / LENGTH}
-        aria-label="Time in trial 14"
-        onChange={(event) => player.seek(event.target.valueAsNumber * LENGTH)}
-        className="peer sr-only"
-      />
       <div className="absolute inset-x-0 top-[18px] bottom-[22px]">
         <svg
           viewBox="0 0 100 100"
@@ -144,8 +117,8 @@ function Timeline() {
         </Moment>
       </div>
       <div className="absolute inset-y-0 left-(--now) -ml-px w-px bg-current" />
-      <div className="peer-focus-visible:outline-heading absolute bottom-0 left-(--now) size-[13px] -translate-x-1/2 translate-y-1/2 rounded-full bg-current outline-offset-4 peer-focus-visible:outline-2" />
-    </div>
+      <Handle className="bottom-0 translate-y-1/2" />
+    </Track>
   )
 }
 
@@ -173,37 +146,6 @@ function Moment({
       style={{ left: `${at}%`, top: `${gap}%` }}
     >
       {children}
-    </div>
-  )
-}
-
-const SPEEDS = [
-  { name: 'real time', speed: 1 / RATE },
-  { name: '3× speed', speed: 1 },
-]
-
-function Speed() {
-  const player = usePlayer()
-  const [chosen, setChosen] = useState(1)
-  return (
-    <div className="ml-auto flex gap-5">
-      {SPEEDS.map(({ name, speed }, i) => (
-        <button
-          key={name}
-          type="button"
-          aria-pressed={i === chosen}
-          onClick={() => {
-            setChosen(i)
-            player.setSpeed(speed)
-          }}
-          className={cn(
-            'h-11 cursor-pointer underline-offset-[5px]',
-            i === chosen && 'text-heading underline'
-          )}
-        >
-          {name}
-        </button>
-      ))}
     </div>
   )
 }

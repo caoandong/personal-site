@@ -4,6 +4,8 @@ interface Film {
   video: HTMLVideoElement
   /** Films that name the same clock run frame for frame. The first of them leads. */
   clock: string
+  /** Too long to load ahead. While it is off screen it gets no more than its first picture. */
+  long: boolean
   src: string
   spare: string
   /** The second of the original at which the file begins. It ends with what came before. */
@@ -50,7 +52,7 @@ export class Player {
     this.on = autoplay
   }
 
-  add(video: HTMLVideoElement, clock: string) {
+  add(video: HTMLVideoElement, clock: string, long: boolean) {
     if (this.films.length === 0 && wantsStill()) {
       this.live = false
       if (this.on) this.turn(false)
@@ -58,6 +60,7 @@ export class Player {
     const film: Film = {
       video,
       clock,
+      long,
       src: '',
       spare: '',
       begins: 0,
@@ -75,7 +78,8 @@ export class Player {
     on('loadedmetadata', () => {
       video.playbackRate = this.speed
       this.show(film, film.start)
-      if (!this.moving) this.prime(film)
+      // Once asked to play, Chrome loads all of a film.
+      if (!this.moving && !film.long) this.prime(film)
     })
     on('seeked', () => {
       if (film.next !== null) this.show(film, film.next)
@@ -130,12 +134,13 @@ export class Player {
     for (const { video } of this.films) video.playbackRate = speed
   }
 
-  /** Moves every film on the leading clock to the same time. */
+  /** Moves every film on the leading clock to the same second of the original. */
   seek(time: number) {
     this.live = true
     this.update()
     for (const film of this.films)
-      if (film.clock === this.films[0].clock) this.show(film, time)
+      if (film.clock === this.films[0].clock)
+        this.show(film, time - film.begins)
     this.tell(time)
   }
 
@@ -174,6 +179,9 @@ export class Player {
   update() {
     this.moving = this.on && !this.held && this.films.some((film) => film.seen)
     for (const film of this.films) {
+      // Chrome stops a download at once when a paused film is to keep only its metadata.
+      const preload = film.long && !film.seen ? 'metadata' : 'auto'
+      if (film.video.preload !== preload) film.video.preload = preload
       if (!film.near) this.close(film)
       else if (film.seen) this.open(film)
       if (!this.moving) this.rest(film)
@@ -218,7 +226,6 @@ export class Player {
     if (video.readyState > 0) film.start = video.currentTime
     else if (lead.readyState > 0) film.start = lead.currentTime
     video.style.opacity = '0'
-    video.preload = 'auto'
     video.src = src
   }
 
@@ -253,13 +260,14 @@ export class Player {
       this.show(film, lead.currentTime)
   }
 
+  /** Finds a second of the file. What came before its beginning stands at its end. */
   private show(film: Film, time: number) {
     const { video } = film
     film.start = time
     film.next = null
     if (video.readyState === 0) return
     if (video.seeking) film.next = time
-    else video.currentTime = time
+    else video.currentTime = time < 0 ? time + video.duration : time
   }
 }
 
