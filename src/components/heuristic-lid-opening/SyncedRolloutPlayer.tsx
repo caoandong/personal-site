@@ -15,9 +15,17 @@ export interface SyncedRolloutSpec {
   cardSummary: string
   defaultRate?: 1 | 2 | 4
   markers?: RolloutMarker[]
+  hasSim?: boolean
 }
 
+type ViewMode = 'real' | 'sim' | 'compare'
+
 const SPEEDS: Array<1 | 2 | 4> = [1, 2, 4]
+const VIEW_MODES: Array<{ id: ViewMode; label: string }> = [
+  { id: 'real', label: 'Real' },
+  { id: 'sim', label: 'Sim' },
+  { id: 'compare', label: 'Real vs Sim' },
+]
 
 function fmtTime(sec: number): string {
   if (!Number.isFinite(sec) || sec < 0) return '0:00.0'
@@ -47,21 +55,36 @@ export function SyncedRolloutPlayer({
   autoPlay?: boolean
 }) {
   const base = `/writing/heuristic-lid-opening/rollouts/${spec.id}`
-  const overviewRef = useRef<HTMLVideoElement | null>(null)
-  const metalRef = useRef<HTMLVideoElement | null>(null)
-  const piperRef = useRef<HTMLVideoElement | null>(null)
+  const hasSim = spec.hasSim !== false
 
+  const [viewMode, setViewMode] = useState<ViewMode>('real')
   const [playing, setPlaying] = useState(autoPlay)
   const [rate, setRate] = useState<1 | 2 | 4>(spec.defaultRate ?? 2)
   const [time, setTime] = useState(0)
   const [duration, setDuration] = useState(0)
   const [hasStarted, setHasStarted] = useState(autoPlay)
 
+  const realOvRef = useRef<HTMLVideoElement | null>(null)
+  const realMwRef = useRef<HTMLVideoElement | null>(null)
+  const realPwRef = useRef<HTMLVideoElement | null>(null)
+  const simOvRef = useRef<HTMLVideoElement | null>(null)
+  const simMwRef = useRef<HTMLVideoElement | null>(null)
+  const simPwRef = useRef<HTMLVideoElement | null>(null)
+
+  const getMaster = useCallback(() => {
+    if (viewMode === 'sim') return simOvRef.current
+    return realOvRef.current
+  }, [viewMode])
+
+  const getSlaves = useCallback(() => {
+    const all = [realOvRef.current, realMwRef.current, realPwRef.current, simOvRef.current, simMwRef.current, simPwRef.current]
+    const master = getMaster()
+    return all.filter((v): v is HTMLVideoElement => Boolean(v) && v !== master)
+  }, [getMaster])
+
   const syncSlaves = useCallback(
     (targetTime: number, targetRate: number, shouldPlay: boolean) => {
-      for (const ref of [metalRef, piperRef]) {
-        const v = ref.current
-        if (!v) continue
+      for (const v of getSlaves()) {
         if (v.playbackRate !== targetRate) v.playbackRate = targetRate
         if (Math.abs(v.currentTime - targetTime) > 0.08) {
           try {
@@ -77,37 +100,35 @@ export function SyncedRolloutPlayer({
         }
       }
     },
-    []
+    [getSlaves]
   )
 
   const togglePlay = useCallback(() => {
-    const ov = overviewRef.current
-    if (!ov) return
-    if (ov.paused) {
-      ov.playbackRate = rate
-      ov.play()
+    const master = getMaster()
+    if (!master) return
+    if (master.paused) {
+      master.playbackRate = rate
+      master
+        .play()
         .then(() => {
           setPlaying(true)
           setHasStarted(true)
-          syncSlaves(ov.currentTime, rate, true)
+          syncSlaves(master.currentTime, rate, true)
         })
         .catch(() => {})
     } else {
-      ov.pause()
+      master.pause()
       setPlaying(false)
-      syncSlaves(ov.currentTime, rate, false)
+      syncSlaves(master.currentTime, rate, false)
     }
-  }, [rate, syncSlaves])
+  }, [getMaster, rate, syncSlaves])
 
   const seekTo = useCallback(
     (nextTime: number) => {
-      const ov = overviewRef.current
-      if (!ov) return
       const clamped = Math.max(0, Math.min(duration || nextTime, nextTime))
-      ov.currentTime = clamped
       setTime(clamped)
-      for (const ref of [metalRef, piperRef]) {
-        const v = ref.current
+      const all = [realOvRef.current, realMwRef.current, realPwRef.current, simOvRef.current, simMwRef.current, simPwRef.current]
+      for (const v of all) {
         if (!v) continue
         try {
           v.currentTime = clamped
@@ -122,148 +143,190 @@ export function SyncedRolloutPlayer({
   const changeRate = useCallback(
     (nextRate: 1 | 2 | 4) => {
       setRate(nextRate)
-      const ov = overviewRef.current
-      if (ov) {
-        ov.playbackRate = nextRate
-        syncSlaves(ov.currentTime, nextRate, !ov.paused)
+      const master = getMaster()
+      if (master) {
+        master.playbackRate = nextRate
+        syncSlaves(master.currentTime, nextRate, !master.paused)
       }
     },
-    [syncSlaves]
+    [getMaster, syncSlaves]
+  )
+
+  const switchView = useCallback(
+    (next: ViewMode) => {
+      const curMaster = getMaster()
+      const savedTime = curMaster ? curMaster.currentTime : time
+      const wasPlaying = curMaster ? !curMaster.paused : playing
+      setViewMode(next)
+      requestAnimationFrame(() => {
+        const nextMaster = next === 'sim' ? simOvRef.current : realOvRef.current
+        const all = [realOvRef.current, realMwRef.current, realPwRef.current, simOvRef.current, simMwRef.current, simPwRef.current]
+        for (const v of all) {
+          if (!v) continue
+          v.playbackRate = rate
+          try {
+            v.currentTime = savedTime
+          } catch {
+            // ignore before metadata loaded
+          }
+          if (wasPlaying) {
+            v.play().catch(() => {})
+          } else {
+            v.pause()
+          }
+        }
+        if (nextMaster && wasPlaying) {
+          setPlaying(true)
+          setHasStarted(true)
+        }
+      })
+    },
+    [getMaster, playing, rate, time]
   )
 
   useEffect(() => {
-    const ov = overviewRef.current
-    if (!ov) return
-    ov.playbackRate = rate
+    const master = getMaster()
+    if (!master) return
+    master.playbackRate = rate
     if (autoPlay) {
-      ov.play()
+      master
+        .play()
         .then(() => {
           setPlaying(true)
           setHasStarted(true)
-          syncSlaves(ov.currentTime, rate, true)
+          syncSlaves(master.currentTime, rate, true)
         })
         .catch(() => setPlaying(false))
     }
-  }, [autoPlay, rate, syncSlaves])
+  }, [autoPlay, getMaster, rate, syncSlaves])
 
   useEffect(() => {
     let raf = 0
     const tick = () => {
-      const ov = overviewRef.current
-      if (ov) {
-        setTime(ov.currentTime)
-        if (ov.duration && Number.isFinite(ov.duration)) {
-          setDuration(ov.duration)
+      const master = getMaster()
+      if (master) {
+        setTime(master.currentTime)
+        if (master.duration && Number.isFinite(master.duration)) {
+          setDuration(master.duration)
         }
-        if (!ov.paused) {
-          syncSlaves(ov.currentTime, rate, true)
+        if (!master.paused) {
+          syncSlaves(master.currentTime, rate, true)
         }
       }
       raf = requestAnimationFrame(tick)
     }
     raf = requestAnimationFrame(tick)
     return () => cancelAnimationFrame(raf)
-  }, [rate, syncSlaves])
+  }, [getMaster, rate, syncSlaves])
 
-  // Determine active phase marker for the top-right status card
   const markers = spec.markers ?? []
   let activeMarker: RolloutMarker | null = null
   for (const m of markers) {
     if (time >= m.time - 0.15) activeMarker = m
   }
-
   const pct = duration > 0 ? Math.min(100, (time / duration) * 100) : 0
 
-  return (
-    <div className="space-y-2.5">
-      {/* Main 16:9 synchronized stage (overview + overlaid wrist PiPs & status card) */}
+  const renderStage = (kind: 'real' | 'sim', compact: boolean) => {
+    const prefix = kind === 'sim' ? 'sim-' : ''
+    const ovRef = kind === 'sim' ? simOvRef : realOvRef
+    const mwRef = kind === 'sim' ? simMwRef : realMwRef
+    const pwRef = kind === 'sim' ? simPwRef : realPwRef
+    const stageBadge = kind === 'sim' ? 'MuJoCo 3.6 twin' : 'Real robot'
+
+    return (
       <div
         className="group relative aspect-[16/9] w-full cursor-pointer overflow-hidden rounded-xl border border-border/70 bg-[#0d0d0c]"
         onClick={togglePlay}
       >
         <video
-          ref={overviewRef}
-          src={`${base}/overview.mp4`}
-          poster={`${base}/overview.webp`}
+          ref={ovRef}
+          src={`${base}/${prefix}overview.mp4`}
+          poster={`${base}/${prefix}overview.webp`}
           muted
           playsInline
           loop
           preload="metadata"
           onLoadedMetadata={(e) => {
             const d = e.currentTarget.duration
-            if (d && Number.isFinite(d)) setDuration(d)
+            if (d && Number.isFinite(d) && !duration) setDuration(d)
             e.currentTarget.playbackRate = rate
           }}
           className="block h-full w-full object-cover"
         />
 
-        {/* Desktop pi1-style top 3-tile PiP strip (left wrist | right wrist | rollout card) */}
-        <div className="pointer-events-none absolute inset-x-[2.5%] top-[3%] z-10 hidden grid-cols-3 gap-[2.2%] sm:grid">
+        {/* pi1-style top PiP strip */}
+        <div
+          className={`pointer-events-none absolute inset-x-[2.5%] top-[3%] z-10 hidden gap-[2.2%] sm:grid ${
+            compact ? 'grid-cols-2' : 'grid-cols-3'
+          }`}
+        >
           <div className="relative aspect-[16/9] overflow-hidden rounded-lg border-[1.5px] border-white/90 bg-black shadow-[0_2px_10px_rgba(0,0,0,0.35)]">
             <video
-              ref={metalRef}
-              src={`${base}/metal.mp4`}
-              poster={`${base}/metal.webp`}
+              ref={mwRef}
+              src={`${base}/${prefix}metal.mp4`}
+              poster={`${base}/${prefix}metal.webp`}
               muted
               playsInline
               loop
               preload="metadata"
               className="block h-full w-full object-cover"
             />
-            <span className="absolute bottom-1 left-1.5 rounded bg-black/60 px-1.5 py-0.5 font-mono text-[9px] tracking-wider text-white/95 uppercase backdrop-blur-xs">
+            <span className="absolute bottom-1 left-1.5 rounded bg-black/60 px-1.5 py-0.5 font-mono text-[8.5px] tracking-wider text-white/95 uppercase backdrop-blur-xs">
               Left wrist
             </span>
           </div>
 
           <div className="relative aspect-[16/9] overflow-hidden rounded-lg border-[1.5px] border-white/90 bg-black shadow-[0_2px_10px_rgba(0,0,0,0.35)]">
             <video
-              ref={piperRef}
-              src={`${base}/piper.mp4`}
-              poster={`${base}/piper.webp`}
+              ref={pwRef}
+              src={`${base}/${prefix}piper.mp4`}
+              poster={`${base}/${prefix}piper.webp`}
               muted
               playsInline
               loop
               preload="metadata"
               className="block h-full w-full object-cover"
             />
-            <span className="absolute bottom-1 left-1.5 rounded bg-black/60 px-1.5 py-0.5 font-mono text-[9px] tracking-wider text-white/95 uppercase backdrop-blur-xs">
+            <span className="absolute bottom-1 left-1.5 rounded bg-black/60 px-1.5 py-0.5 font-mono text-[8.5px] tracking-wider text-white/95 uppercase backdrop-blur-xs">
               Right wrist
             </span>
           </div>
 
-          <div className="flex aspect-[16/9] flex-col justify-between overflow-hidden rounded-lg border-[1.5px] border-white/90 bg-white/95 px-2.5 py-2 text-[#171717] shadow-[0_2px_10px_rgba(0,0,0,0.32)] backdrop-blur-xs dark:border-white/25 dark:bg-[#141416]/95 dark:text-[#f4f2ed]">
-            <div className="flex items-center justify-between gap-1 font-mono text-[9px] tracking-wider text-[#71717a] uppercase dark:text-[#a1a1aa]">
-              <span className="truncate">{spec.cardHeader}</span>
-              <span className="shrink-0 tabular-nums">{rate}×</span>
-            </div>
-            <div className="my-auto text-[11px] leading-snug font-normal">
-              {activeMarker ? (
-                <>
-                  <div className="font-mono text-[10px] font-medium text-[#171717] dark:text-[#f4f2ed]">
-                    {activeMarker.label}
-                  </div>
-                  {activeMarker.detail && (
-                    <div className="mt-0.5 line-clamp-2 text-[10px] text-[#52525b] dark:text-[#a1a1aa]">
-                      {activeMarker.detail}
+          {!compact && (
+            <div className="flex aspect-[16/9] flex-col justify-between overflow-hidden rounded-lg border-[1.5px] border-white/90 bg-white/95 px-2.5 py-2 text-[#171717] shadow-[0_2px_10px_rgba(0,0,0,0.32)] backdrop-blur-xs dark:border-white/25 dark:bg-[#141416]/95 dark:text-[#f4f2ed]">
+              <div className="flex items-center justify-between gap-1 font-mono text-[9px] tracking-wider text-[#71717a] uppercase dark:text-[#a1a1aa]">
+                <span className="truncate">
+                  {spec.cardHeader} · {kind === 'sim' ? 'SIM' : 'REAL'}
+                </span>
+                <span className="shrink-0 tabular-nums">{rate}×</span>
+              </div>
+              <div className="my-auto text-[11px] leading-snug font-normal">
+                {activeMarker ? (
+                  <>
+                    <div className="font-mono text-[10px] font-medium text-[#171717] dark:text-[#f4f2ed]">
+                      {activeMarker.label}
                     </div>
-                  )}
-                </>
-              ) : (
-                <div className="line-clamp-3 text-[10.5px] text-[#27272a] dark:text-[#e4e4e7]">
-                  {spec.cardSummary}
-                </div>
-              )}
+                    {activeMarker.detail && (
+                      <div className="mt-0.5 line-clamp-2 text-[10px] text-[#52525b] dark:text-[#a1a1aa]">
+                        {activeMarker.detail}
+                      </div>
+                    )}
+                  </>
+                ) : (
+                  <div className="line-clamp-3 text-[10.5px] text-[#27272a] dark:text-[#e4e4e7]">
+                    {spec.cardSummary}
+                  </div>
+                )}
+              </div>
             </div>
-          </div>
+          )}
         </div>
 
-        {/* Subtle bottom-left main camera badge */}
         <span className="pointer-events-none absolute bottom-2.5 left-3 rounded bg-black/55 px-2 py-0.5 font-mono text-[10px] tracking-wider text-white/90 uppercase backdrop-blur-xs">
-          Overview
+          {stageBadge}
         </span>
 
-        {/* Center play button when paused before first start */}
-        {!playing && !hasStarted && (
+        {!playing && !hasStarted && (!compact || kind === 'real') && (
           <div className="pointer-events-none absolute inset-0 flex items-center justify-center bg-black/15 transition-opacity group-hover:bg-black/20">
             <div className="flex h-12 w-12 items-center justify-center rounded-full border border-white/40 bg-black/60 text-white shadow-lg backdrop-blur-xs">
               <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" className="ml-0.5">
@@ -273,12 +336,25 @@ export function SyncedRolloutPlayer({
           </div>
         )}
       </div>
+    )
+  }
 
-      {/* Mobile-only wrist camera strip below main overview so small screens stay legible */}
+  return (
+    <div className="space-y-2.5">
+      {viewMode === 'compare' && hasSim ? (
+        <div className="grid gap-2.5 md:grid-cols-2">
+          {renderStage('real', true)}
+          {renderStage('sim', true)}
+        </div>
+      ) : (
+        renderStage(viewMode === 'sim' && hasSim ? 'sim' : 'real', false)
+      )}
+
+      {/* Mobile-only wrist camera strip */}
       <div className="grid grid-cols-2 gap-2 sm:hidden">
         <div className="relative aspect-[16/9] overflow-hidden rounded-lg border border-border/70 bg-black">
           <img
-            src={`${base}/metal.webp`}
+            src={`${base}/${viewMode === 'sim' && hasSim ? 'sim-' : ''}metal.webp`}
             alt="Left wrist camera"
             className="h-full w-full object-cover"
           />
@@ -288,7 +364,7 @@ export function SyncedRolloutPlayer({
         </div>
         <div className="relative aspect-[16/9] overflow-hidden rounded-lg border border-border/70 bg-black">
           <img
-            src={`${base}/piper.webp`}
+            src={`${base}/${viewMode === 'sim' && hasSim ? 'sim-' : ''}piper.webp`}
             alt="Right wrist camera"
             className="h-full w-full object-cover"
           />
@@ -298,8 +374,8 @@ export function SyncedRolloutPlayer({
         </div>
       </div>
 
-      {/* pi1-style minimalist playback bar: Play/Pause | 1x 2x 4x | Scrubber with ticks | Timestamp */}
-      <div className="flex flex-wrap items-center gap-2.5 rounded-lg border border-border/60 bg-foreground/[0.03] px-2.5 py-1.5">
+      {/* pi1-style playback bar: Play/Pause | Real/Sim/Compare | 1x 2x 4x | Scrubber | Time */}
+      <div className="flex flex-wrap items-center gap-2 rounded-lg border border-border/60 bg-foreground/[0.03] px-2.5 py-1.5">
         <button
           type="button"
           onClick={togglePlay}
@@ -323,6 +399,25 @@ export function SyncedRolloutPlayer({
           )}
         </button>
 
+        {hasSim && (
+          <div className="inline-flex items-center rounded-md border border-border/70 bg-background/70 p-0.5">
+            {VIEW_MODES.map((m) => (
+              <button
+                key={m.id}
+                type="button"
+                onClick={() => switchView(m.id)}
+                className={`rounded px-2 py-0.5 font-mono text-[11px] transition-colors ${
+                  viewMode === m.id
+                    ? 'bg-foreground text-background font-medium'
+                    : 'text-muted-foreground hover:text-heading'
+                }`}
+              >
+                {m.label}
+              </button>
+            ))}
+          </div>
+        )}
+
         <div className="inline-flex items-center rounded-md border border-border/70 bg-background/70 p-0.5">
           {SPEEDS.map((s) => (
             <button
@@ -340,8 +435,7 @@ export function SyncedRolloutPlayer({
           ))}
         </div>
 
-        {/* Timeline scrubber with event tick marks */}
-        <div className="relative flex h-6 min-w-[140px] flex-1 items-center">
+        <div className="relative flex h-6 min-w-[120px] flex-1 items-center">
           <div className="relative h-1 w-full rounded-full bg-foreground/[0.12]">
             <div
               className="absolute inset-y-0 left-0 rounded-full bg-foreground/75"
